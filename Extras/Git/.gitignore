@@ -1,0 +1,24 @@
+# Unreal project source-control template. Build/ is kept for icons and platform settings.
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+.vs/
+.idea/
+node_modules/
+*.sln
+*.suo
+*.user
+*.vcxproj
+*.vcxproj.filters
+*.pdb
+*.obj
+*.log
+*.tmp
+*.bak
+*.opensdf
+*.sdf
+*.VC.db
+.DS_Store
+Thumbs.db
+# Keep Config/, Source/, Content/, Plugins/, .uproject and readable snapshots.

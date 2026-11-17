@@ -1,0 +1,293 @@
+# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 292 names). One per line; lines starting with # are ignored.
+UnrealClaude.Blueprint.BatchPrevalidation
+UnrealClaude.Blueprint.EmptyAndReadonlyDefaults
+UnrealClaude.Blueprint.FailedBatchRestoresSource
+UnrealClaude.Blueprint.FailedCompileRestoresSource
+UnrealClaude.Blueprint.ForeignTransactionPreserved
+UnrealClaude.Blueprint.SchemaConnectionReplacement
+UnrealClaude.Capture.InputContract
+UnrealClaude.Capture.RenderSmoke
+UnrealClaude.ClipboardImage.Cleanup.DeletesOldFiles
+UnrealClaude.ClipboardImage.Cleanup.HandlesNonExistentDirectory
+UnrealClaude.ClipboardImage.Cleanup.IgnoresNonClipboardFiles
+UnrealClaude.ClipboardImage.ClipboardHasImage.DoesNotCrash
+UnrealClaude.ClipboardImage.Constants.ReasonableValues
+UnrealClaude.ClipboardImage.DataStructs.ConvenienceConstructorPreservesDefaults
+UnrealClaude.ClipboardImage.DataStructs.PromptOptionsHasImagePaths
+UnrealClaude.ClipboardImage.DataStructs.RequestConfigHasImagePaths
+UnrealClaude.ClipboardImage.GetScreenshotDirectory.ReturnsValidPath
+UnrealClaude.ClipboardImage.MultiImage.BuildPayloadMixedValidation
+UnrealClaude.ClipboardImage.MultiImage.BuildPayloadRespectsMaxCount
+UnrealClaude.ClipboardImage.MultiImage.BuildPayloadSkipsInvalidImages
+UnrealClaude.ClipboardImage.MultiImage.BuildPayloadTotalSizeGuard
+UnrealClaude.ClipboardImage.MultiImage.BuildPayloadWithMultipleImages
+UnrealClaude.ClipboardImage.MultiImage.ConstantsMaxImagesReasonable
+UnrealClaude.ClipboardImage.MultiImage.PromptOptionsArrayCopied
+UnrealClaude.ClipboardImage.MultiImage.RequestConfigArrayOperations
+UnrealClaude.ClipboardImage.PathValidation.ScreenshotDirIsUnderSaved
+UnrealClaude.ClipboardImage.StreamJson.BuildPayloadRejectsInvalidPath
+UnrealClaude.ClipboardImage.StreamJson.BuildPayloadRejectsOversizedImage
+UnrealClaude.ClipboardImage.StreamJson.BuildPayloadRejectsTraversal
+UnrealClaude.ClipboardImage.StreamJson.BuildPayloadWithImage
+UnrealClaude.ClipboardImage.StreamJson.BuildPayloadWithoutImage
+UnrealClaude.ClipboardImage.StreamJson.FallbackToAssistantBlocks
+UnrealClaude.ClipboardImage.StreamJson.HandleEmptyOutput
+UnrealClaude.ClipboardImage.StreamJson.HandleMalformedJson
+UnrealClaude.ClipboardImage.StreamJson.ParseFailureReturnsErrorMessage
+UnrealClaude.ClipboardImage.StreamJson.ParseResultMessage
+UnrealClaude.Diagnostics.CppLog
+UnrealClaude.Diagnostics.CrashContext
+UnrealClaude.MCP.ParamValidator.SanitizeString.strips $, (, and )
+UnrealClaude.MCP.ParamValidator.SanitizeString.strips '<' and '>' but preserves surrounding text
+UnrealClaude.MCP.ParamValidator.SanitizeString.strips backticks
+UnrealClaude.MCP.ParamValidator.ValidateActorName.accepts.a name with a dash
+UnrealClaude.MCP.ParamValidator.ValidateActorName.accepts.a name with an underscore
+UnrealClaude.MCP.ParamValidator.ValidateActorName.accepts.a name with digits
+UnrealClaude.MCP.ParamValidator.ValidateActorName.accepts.a name with spaces
+UnrealClaude.MCP.ParamValidator.ValidateActorName.accepts.a simple alphabetic name
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '!'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '$'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '&'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '*'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing ';'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '?'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '|'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '~'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '<'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '>'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing a backtick
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing braces
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing brackets
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing parentheses
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name exceeding the max length with a length-related error message
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.an empty name with a length-related error message
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintFunctionName.accepts a simple identifier
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintFunctionName.rejects a name starting with a digit
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintPath.accepts /Game/ paths
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintPath.blocks /Engine/ paths
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintPath.blocks /Script/ paths
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintPath.blocks path traversal via '..'
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.accepts a leading underscore
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.accepts a simple identifier
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.accepts trailing digits
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.rejects a name starting with a digit
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.rejects a name with a dash
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.rejects a name with a space
+UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.rejects an empty name
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.accepts safe commands.accepts 'show collision'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.accepts safe commands.accepts 'showlog'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.accepts safe commands.accepts 'stat fps'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.accepts safe commands.accepts 'stat unit'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks $() escapes
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks ${} escapes
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks '&&' chaining
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks backtick escapes
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks pipe chaining
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks semicolon chaining
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks commands by prefix
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'crash'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'exit'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'forcecrash'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'quit'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'shutdown'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.is case-insensitive for blocked commands
+UnrealClaude.MCP.ParamValidator.ValidateNumericValue.accepts a negative finite value
+UnrealClaude.MCP.ParamValidator.ValidateNumericValue.accepts a positive finite value
+UnrealClaude.MCP.ParamValidator.ValidateNumericValue.accepts zero
+UnrealClaude.MCP.ParamValidator.ValidateNumericValue.rejects NaN
+UnrealClaude.MCP.ParamValidator.ValidateNumericValue.rejects negative infinity
+UnrealClaude.MCP.ParamValidator.ValidateNumericValue.rejects positive infinity
+UnrealClaude.MCP.ParamValidator.ValidateNumericValue.rejects values exceeding the custom max bound
+UnrealClaude.MCP.ParamValidator.ValidatePropertyPath.accepts.a nested property path
+UnrealClaude.MCP.ParamValidator.ValidatePropertyPath.accepts.a property with an underscore
+UnrealClaude.MCP.ParamValidator.ValidatePropertyPath.accepts.a simple property name
+UnrealClaude.MCP.ParamValidator.ValidatePropertyPath.rejects.a path starting with '..'
+UnrealClaude.MCP.ParamValidator.ValidatePropertyPath.rejects.a path with a leading dot
+UnrealClaude.MCP.ParamValidator.ValidatePropertyPath.rejects.a path with a trailing dot
+UnrealClaude.MCP.ParamValidator.ValidatePropertyPath.rejects.a path with special characters
+UnrealClaude.MCP.ParamValidator.ValidatePropertyPath.rejects.an empty path
+UnrealClaude.MCP.Registry.AssetToolsRegistered
+UnrealClaude.MCP.Registry.CharacterToolsRegistered
+UnrealClaude.MCP.Registry.EnhancedInputRegistered
+UnrealClaude.MCP.Registry.ScriptToolsRegistered
+UnrealClaude.MCP.Registry.TaskQueueLifecycle
+UnrealClaude.MCP.Registry.TaskToolsRegistered
+UnrealClaude.MCP.Registry.ToolNotFound
+UnrealClaude.MCP.Registry.ToolsRegistered
+UnrealClaude.MCP.Registry.UtilityToolsRegistered
+UnrealClaude.MCP.ResponseFormatter.BuildErrorEnvelopeJson.emits success=false and isError=true
+UnrealClaude.MCP.ResponseFormatter.BuildErrorEnvelopeJson.emits the deprecated error alias matching message
+UnrealClaude.MCP.ResponseFormatter.BuildErrorEnvelopeJson.emits the message field
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.error result.emits success=false and isError=true
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.error result.preserves the error message
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.image result.emits contentType="image"
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.image result.emits mimeType and base64 at top level
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.image result.mirrors base64 into data.image_base64 for backward compat
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.image result.preserves metadata sidecar data alongside the legacy image_base64 mirror
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.success result.defaults contentType to "text"
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.success result.emits success=true and isError=false
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.success result.emits the message field
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.success result.emits warnings array when warnings are present
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.success result.includes the optional data object when provided
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.success result.omits mimeType and base64 for text results
+UnrealClaude.MCP.ResponseFormatter.BuildToolResultJson.success result.omits warnings field when none are present
+UnrealClaude.MCP.TaskQueue.CancelNonExistentTask
+UnrealClaude.MCP.TaskQueue.CancelPendingTask
+UnrealClaude.MCP.TaskQueue.ConfigOverride
+UnrealClaude.MCP.TaskQueue.Create
+UnrealClaude.MCP.TaskQueue.GetAllTasks
+UnrealClaude.MCP.TaskQueue.GetResultIncomplete
+UnrealClaude.MCP.TaskQueue.GetStats
+UnrealClaude.MCP.TaskQueue.StatusToString
+UnrealClaude.MCP.TaskQueue.TaskIsComplete
+UnrealClaude.MCP.TaskQueue.TaskToJson
+UnrealClaude.MCP.TaskQueue.TaskToJsonWithResult
+UnrealClaude.MCP.Tools.AnimBlueprintModify.AddConditionNodeMissingParams
+UnrealClaude.MCP.Tools.AnimBlueprintModify.AddStateMissingParams
+UnrealClaude.MCP.Tools.AnimBlueprintModify.AddTransitionMissingParams
+UnrealClaude.MCP.Tools.AnimBlueprintModify.Aliases.AddVariableVarNameWarns
+UnrealClaude.MCP.Tools.AnimBlueprintModify.Aliases.CanonicalNamesNoWarn
+UnrealClaude.MCP.Tools.AnimBlueprintModify.Aliases.RemoveVariableVarNameWarns
+UnrealClaude.MCP.Tools.AnimBlueprintModify.Aliases.SetVariableDefaultVarNameWarns
+UnrealClaude.MCP.Tools.AnimBlueprintModify.Batch.RequiresOperationsArray
+UnrealClaude.MCP.Tools.AnimBlueprintModify.Batch.SupportsComparisonChain
+UnrealClaude.MCP.Tools.AnimBlueprintModify.BulkOps.DescriptionMentionsBulkOps
+UnrealClaude.MCP.Tools.AnimBlueprintModify.BulkOps.HasRulesParam
+UnrealClaude.MCP.Tools.AnimBlueprintModify.BulkOps.RequiresRulesArray
+UnrealClaude.MCP.Tools.AnimBlueprintModify.BulkOps.RequiresStateMachine
+UnrealClaude.MCP.Tools.AnimBlueprintModify.BulkOps.Security.BlocksEnginePaths
+UnrealClaude.MCP.Tools.AnimBlueprintModify.BulkOps.Security.BlocksPathTraversal
+UnrealClaude.MCP.Tools.AnimBlueprintModify.GetInfo
+UnrealClaude.MCP.Tools.AnimBlueprintModify.InvalidBlueprintPath
+UnrealClaude.MCP.Tools.AnimBlueprintModify.InvalidOperation
+UnrealClaude.MCP.Tools.AnimBlueprintModify.MissingBlueprintPath
+UnrealClaude.MCP.Tools.AnimBlueprintModify.MissingOperation
+UnrealClaude.MCP.Tools.AnimBlueprintModify.SetStateAnimationMissingParams
+UnrealClaude.MCP.Tools.AnimBlueprintModify.ToolAnnotations
+UnrealClaude.MCP.Tools.Asset.GetAssetInfoMissingPath
+UnrealClaude.MCP.Tools.Asset.GetInfo
+UnrealClaude.MCP.Tools.Asset.InvalidOperation
+UnrealClaude.MCP.Tools.Asset.ListAssetsDefault
+UnrealClaude.MCP.Tools.Asset.MissingOperation
+UnrealClaude.MCP.Tools.Asset.MoveCanonicalNoWarn
+UnrealClaude.MCP.Tools.Asset.MoveDestinationPathAliasWarns
+UnrealClaude.MCP.Tools.Asset.MoveMissingDestNamesCanonical
+UnrealClaude.MCP.Tools.Asset.NonExistentAsset
+UnrealClaude.MCP.Tools.Asset.PathValidation
+UnrealClaude.MCP.Tools.Asset.PropertyPathValidation
+UnrealClaude.MCP.Tools.Asset.SaveAssetMissingPath
+UnrealClaude.MCP.Tools.Asset.SetPropertyMissingParams
+UnrealClaude.MCP.Tools.Asset.SetPropertyMissingValue
+UnrealClaude.MCP.Tools.AssetDependencies.GetInfo
+UnrealClaude.MCP.Tools.AssetDependencies.IncludeSoftReferences
+UnrealClaude.MCP.Tools.AssetDependencies.MissingAssetPath
+UnrealClaude.MCP.Tools.AssetDependencies.NonExistentAsset
+UnrealClaude.MCP.Tools.AssetDependencies.PathValidation
+UnrealClaude.MCP.Tools.AssetReferencers.GetInfo
+UnrealClaude.MCP.Tools.AssetReferencers.MissingAssetPath
+UnrealClaude.MCP.Tools.AssetReferencers.NonExistentAsset
+UnrealClaude.MCP.Tools.AssetReferencers.PathValidation
+UnrealClaude.MCP.Tools.Assets.ToolAnnotationsCorrect
+UnrealClaude.MCP.Tools.AssetSearch.AssetTypeAlias
+UnrealClaude.MCP.Tools.AssetSearch.CanonicalBeatsAlias
+UnrealClaude.MCP.Tools.AssetSearch.ClassNameResolution
+UnrealClaude.MCP.Tools.AssetSearch.CorrectParamsNoWarnings
+UnrealClaude.MCP.Tools.AssetSearch.DefaultPath
+UnrealClaude.MCP.Tools.AssetSearch.GetInfo
+UnrealClaude.MCP.Tools.AssetSearch.LimitBounds
+UnrealClaude.MCP.Tools.AssetSearch.NonExistentPath
+UnrealClaude.MCP.Tools.AssetSearch.Pagination
+UnrealClaude.MCP.Tools.AssetSearch.ResponseFormat
+UnrealClaude.MCP.Tools.AssetSearch.SearchAllInGame
+UnrealClaude.MCP.Tools.AssetSearch.SearchTermAlias
+UnrealClaude.MCP.Tools.AssetSearch.SearchWithClassFilter
+UnrealClaude.MCP.Tools.AssetSearch.SearchWithNamePattern
+UnrealClaude.MCP.Tools.AssetSearch.UnknownParamWarning
+UnrealClaude.MCP.Tools.BlueprintModify.GetInfo
+UnrealClaude.MCP.Tools.BlueprintQuery.GetInfo
+UnrealClaude.MCP.Tools.BlueprintQuery.MissingRequiredParams
+UnrealClaude.MCP.Tools.BlueprintQuery.NewOperationParams
+UnrealClaude.MCP.Tools.BlueprintQuery.UnknownOperation
+UnrealClaude.MCP.Tools.CaptureViewport.GetInfo
+UnrealClaude.MCP.Tools.Character.GetCharacterInfoMissingName
+UnrealClaude.MCP.Tools.Character.GetInfo
+UnrealClaude.MCP.Tools.Character.GetMovementParamsMissingName
+UnrealClaude.MCP.Tools.Character.InvalidOperation
+UnrealClaude.MCP.Tools.Character.MissingOperation
+UnrealClaude.MCP.Tools.Character.SetMovementParamsMissingName
+UnrealClaude.MCP.Tools.Character.ToolAnnotations
+UnrealClaude.MCP.Tools.CharacterData.AddRowMissingParams
+UnrealClaude.MCP.Tools.CharacterData.CreateMissingAssetName
+UnrealClaude.MCP.Tools.CharacterData.CreateStatsTableMissingName
+UnrealClaude.MCP.Tools.CharacterData.GetInfo
+UnrealClaude.MCP.Tools.CharacterData.InvalidOperation
+UnrealClaude.MCP.Tools.CharacterData.MissingOperation
+UnrealClaude.MCP.Tools.CharacterData.QueryMissingTablePath
+UnrealClaude.MCP.Tools.CharacterData.ToolAnnotations
+UnrealClaude.MCP.Tools.CleanupScripts.GetInfo
+UnrealClaude.MCP.Tools.DeleteActors.GetInfo
+UnrealClaude.MCP.Tools.EnhancedInput.AddMappingMissingParams
+UnrealClaude.MCP.Tools.EnhancedInput.CreateInputActionMissingName
+UnrealClaude.MCP.Tools.EnhancedInput.CreateMappingContextMissingName
+UnrealClaude.MCP.Tools.EnhancedInput.GetInfo
+UnrealClaude.MCP.Tools.EnhancedInput.InvalidOperation
+UnrealClaude.MCP.Tools.EnhancedInput.MissingOperation
+UnrealClaude.MCP.Tools.EnhancedInput.QueryActionAcceptsActionName
+UnrealClaude.MCP.Tools.EnhancedInput.QueryActionCanonicalNoWarn
+UnrealClaude.MCP.Tools.EnhancedInput.QueryContextAcceptsContextName
+UnrealClaude.MCP.Tools.EnhancedInput.QueryContextMissingPath
+UnrealClaude.MCP.Tools.EnhancedInput.ToolAnnotations
+UnrealClaude.MCP.Tools.ExecuteScript.DropsEditorUtility
+UnrealClaude.MCP.Tools.ExecuteScript.GetInfo
+UnrealClaude.MCP.Tools.GetLevelActors.GetInfo
+UnrealClaude.MCP.Tools.GetOutputLog.GetInfo
+UnrealClaude.MCP.Tools.GetScriptHistory.DropsEditorUtility
+UnrealClaude.MCP.Tools.GetScriptHistory.GetInfo
+UnrealClaude.MCP.Tools.Material.CreateMaterialInstanceInvalidParent
+UnrealClaude.MCP.Tools.Material.CreateMaterialInstanceMissingParams
+UnrealClaude.MCP.Tools.Material.GetInfo
+UnrealClaude.MCP.Tools.Material.GetMaterialInfoMissingPath
+UnrealClaude.MCP.Tools.Material.InvalidOperation
+UnrealClaude.MCP.Tools.Material.MissingOperation
+UnrealClaude.MCP.Tools.Material.PathValidation
+UnrealClaude.MCP.Tools.Material.SetSkeletalMeshMaterialMissingParams
+UnrealClaude.MCP.Tools.MoveActor.GetInfo
+UnrealClaude.MCP.Tools.MoveActor.MissingActorName
+UnrealClaude.MCP.Tools.RunConsoleCommand.GetInfo
+UnrealClaude.MCP.Tools.SetProperty.GetInfo
+UnrealClaude.MCP.Tools.SetProperty.InvalidPropertyPath
+UnrealClaude.MCP.Tools.SetProperty.MissingRequiredParams
+UnrealClaude.MCP.Tools.SpawnActor.EnginePathBlocked
+UnrealClaude.MCP.Tools.SpawnActor.GetInfo
+UnrealClaude.MCP.Tools.SpawnActor.InvalidActorName
+UnrealClaude.MCP.Tools.SpawnActor.MissingClass
+UnrealClaude.MCP.Tools.SpawnActor.TransformDefaults
+UnrealClaude.MCP.Tools.TaskCancel.GetInfo
+UnrealClaude.MCP.Tools.TaskCancel.NonExistentTask
+UnrealClaude.MCP.Tools.TaskList.GetInfo
+UnrealClaude.MCP.Tools.TaskResult.GetInfo
+UnrealClaude.MCP.Tools.TaskResult.MissingTaskId
+UnrealClaude.MCP.Tools.TaskStatus.GetInfo
+UnrealClaude.MCP.Tools.TaskStatus.InvalidTaskId
+UnrealClaude.MCP.Tools.TaskSubmit.GetInfo
+UnrealClaude.MCP.Tools.TaskSubmit.MissingToolName
+UnrealClaude.Performance.Percentiles
+UnrealClaude.Runtime.RegistryAndSeed
+UnrealClaude.ScriptType.StringToType.EditorUtilityFallsBackToConsole
+UnrealClaude.ScriptType.StringToType.KnownValues
+UnrealClaude.ScriptType.TypeToString.NoEditorUtilityCase
+UnrealClaude.Security.PermissionDefaults
+UnrealClaude.SilenceWatchdog.BuildHangDiagnostic.HandlesEmptyPayload
+UnrealClaude.SilenceWatchdog.BuildHangDiagnostic.IncludesAllFields
+UnrealClaude.SilenceWatchdog.BuildHangDiagnostic.TruncatesLongPayload
+UnrealClaude.SilenceWatchdog.Watchdog.BannerRearmsAfterActivity
+UnrealClaude.SilenceWatchdog.Watchdog.DiagnosticResetsOnLaunch
+UnrealClaude.SilenceWatchdog.Watchdog.FiresOnceAboveThreshold
+UnrealClaude.SilenceWatchdog.Watchdog.NoFireBelowThreshold
+UnrealClaude.Text.AssetProperties
+UnrealClaude.Text.BlueprintDeterminism
+UnrealClaude.Text.FileBinding
+UnrealClaude.Text.UnsavedBlueprint
+UnrealClaude.Verification.LogConcurrency
+UnrealClaude.Verification.LogCursorContract
+UnrealClaude.Verification.PlayWaitContract

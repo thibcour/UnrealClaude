@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0-unvalidated",
+  "FriendlyName": "UnrealClaude Game Test Runtime",
+  "Description": "Optional game-owned scenario runner. No MCP server; inactive without GameTest and in Shipping.",
+  "CreatedBy": "Natali Caggiano; UnrealClaude fork contributors",
+  "CreatedByURL": "https://github.com/Natfii/UnrealClaude",
+  "CanContainContent": false,
+  "EnabledByDefault": false,
+  "Modules": [{"Name":"UnrealClaudeTestRuntime","Type":"Runtime","LoadingPhase":"PreDefault"}]
+}

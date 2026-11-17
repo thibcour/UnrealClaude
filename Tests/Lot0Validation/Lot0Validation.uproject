@@ -1,0 +1,9 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.7",
+  "Category": "Testing",
+  "Description": "Clean project for UnrealClaude lot 0 validation; no game scenarios.",
+  "Plugins": [
+    { "Name": "UnrealClaude", "Enabled": true }
+  ]
+}
