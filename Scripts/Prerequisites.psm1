@@ -21,7 +21,9 @@ function Get-NodeInfo {
     $text = (& $node.Source --version 2>$null | Select-Object -First 1)
     $major = 0
     if ($text -match '^v(\d+)\.') { $major = [int]$Matches[1] }
-    $npm = Get-Command npm -ErrorAction SilentlyContinue | Select-Object -First 1
+    # npm.cmd first: npm.ps1 can be blocked by the PowerShell execution policy.
+    $npm = Get-Command npm.cmd -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $npm) { $npm = Get-Command npm -ErrorAction SilentlyContinue | Select-Object -First 1 }
     [pscustomobject]@{ Path = $node.Source; Version = $text; Major = $major; NpmPath = $(if ($npm) { $npm.Source } else { $null }) }
 }
 

@@ -13,7 +13,9 @@ param(
     # the wrapper has to kill it.
     [ValidateRange(0,3599)][int]$GameTimeoutSeconds=0,
     [string]$ReportRoot='',
-    [switch]$WithRendering
+    [switch]$WithRendering,
+    # Optional GPU index for -graphicsadapter (e.g. an integrated GPU); requires -WithRendering.
+    [ValidateRange(-1,7)][int]$GraphicsAdapter=-1
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -35,6 +37,7 @@ try{
     else{$arguments+=$Map}
     $arguments+=@(('-GameTest='+$Scenario),('-Seed='+$Seed),('-SimSpeed='+$SimSpeed.ToString('R',[Globalization.CultureInfo]::InvariantCulture)),('-GameTestTimeout='+$GameTimeoutSeconds),('-GameTestReport='+$runtime),'-unattended','-nosplash','-nop4','-stdout','-FullStdOutLogOutput')
     if(-not $WithRendering){$arguments+='-nullrhi'}
+    if($GraphicsAdapter -ge 0){if(-not $WithRendering){throw 'GraphicsAdapter requires -WithRendering.'};$arguments+=('-graphicsadapter='+$GraphicsAdapter);$report.graphics_adapter=$GraphicsAdapter}
     $report.status='failed';$report.exit_code=1;$started=[DateTime]::UtcNow
     $process=Invoke-UnrealProcess -Executable $Executable -Arguments $arguments -WorkingDirectory (Split-Path -Parent $Executable) -TimeoutSeconds $TimeoutSeconds
     $report.process=$process

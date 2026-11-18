@@ -12,7 +12,9 @@ param(
  # literal "stat <group>" commands are accepted; nothing else reaches -ExecCmds.
  [ValidatePattern('^stat [A-Za-z]+(, ?stat [A-Za-z]+){0,3}$')][string]$EditorStatCommands='',
  # Explicit, closed choice: the engine found under EngineRoot must match exactly.
- [ValidateSet('5.7.4','5.8.4')][string]$ExpectedEngineVersion='5.7.4'
+ [ValidateSet('5.7.4','5.8.4')][string]$ExpectedEngineVersion='5.7.4',
+ # Optional GPU index for -graphicsadapter (e.g. an integrated GPU).
+ [ValidateRange(-1,7)][int]$GraphicsAdapter=-1
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -35,6 +37,7 @@ try {
  $start.FileName=$exe
  $args=@($ProjectPath,'/Game/Maps/Reference','-unattended','-RenderOffScreen','-nosplash','-nosound','-nop4','-NoLiveCoding','-stdout','-FullStdOutLogOutput',('-abslog='+(Join-Path $run 'engine.log')))
  if($EditorStatCommands){$args+=('-ExecCmds='+$EditorStatCommands);$result.editor_stat_commands=$EditorStatCommands}
+ if($GraphicsAdapter -ge 0){$args+=('-graphicsadapter='+$GraphicsAdapter);$result.graphics_adapter=$GraphicsAdapter}
  $start.Arguments=(($args|ForEach-Object{ConvertTo-WindowsArgument $_}) -join ' ')
  $start.WorkingDirectory=Split-Path -Parent $ProjectPath
  $start.UseShellExecute=$false;$start.CreateNoWindow=$true;$start.RedirectStandardOutput=$true;$start.RedirectStandardError=$true
