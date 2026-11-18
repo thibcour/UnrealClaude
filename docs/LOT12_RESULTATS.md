@@ -66,6 +66,19 @@ uniquement pour lancer les tests. La seule correction proposée par npm rétrogr
 vitest de 4.1.12 à **3.1.4** (changement majeur en arrière) : décision laissée à
 l'utilisateur.
 
+**Décision (18 novembre 2026) : pas de `--force`.** Piste demandée : une section
+`overrides` du `package.json` forçant picomatch à la première version corrigée,
+avec vitest gardé en 4.1.x. **Impossible pour l'instant : aucune version corrigée
+n'existe.** L'avis GHSA-fc5q-39xc-vjpf indique `first_patched_version: null` et
+touche toutes les versions `<= 4.0.7` ; la dernière version publiée de picomatch
+est 4.0.7 (`npm view picomatch dist-tags` : latest 4.0.7). La « correction »
+proposée par npm ne met pas picomatch à jour : elle rétrograde vitest. Aucun
+override n'a donc été ajouté et le pont est inchangé (situation acceptée : la
+faille ne concerne que les outils de test, pas le pont utilisé par Claude). À
+revoir quand picomatch publiera une version corrigée : ajouter alors
+`"overrides": { "picomatch": "<version corrigée>" }`, puis `npm install`,
+`npm audit` et les tests du pont.
+
 Vérifié après mise à jour : Vitest **259 réussis + 1 ignoré** (amont) dans le plugin
 (dans un clone isolé du pont, 6 tests de parité C++ s'ignorent d'eux-mêmes : normal),
 bout en bout 5.8.4 réussi avec le SDK 1.32.2 installé (26 outils), suite MCP Play
