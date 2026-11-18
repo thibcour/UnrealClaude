@@ -51,7 +51,7 @@ s'ajoute. Détails et mesures : [résultats du lot 14](docs/LOT14_RESULTATS.md).
 
 ### Tester un jeu comme un joueur, interface, compilation C++ (lot 16, en cours)
 
-Points Q1 à Q3 faits ; Q4 à Q11 à venir. Détails, preuves et limites :
+Points Q1 à Q4 faits ; Q5 à Q11 à venir. Détails, preuves et limites :
 [résultats du lot 16](docs/LOT16_RESULTATS.md).
 
 | Ajout | Effet |
@@ -62,6 +62,7 @@ Points Q1 à Q3 faits ; Q4 à Q11 à venir. Détails, preuves et limites :
 | `unreal_widget_blueprint` | créer et modifier un Widget Blueprint (texte, bouton, image, champ, boîtes, ancrages…), compilé et enregistré à chaque étape |
 | `unreal_ui` | pendant la partie : arbre des widgets avec leurs pixels, clic et saisie de texte par le nom, capture du jeu **avec** son interface |
 | `unreal_compile_cpp` | compile le C++ : Live Coding si l'éditeur est ouvert, UBT par le pont s'il est fermé ; erreurs `{file, line, column, code, message}` ; dit si Live Coding annonce le code rechargé (exécution du nouveau code non vérifiée, voir le doc) |
+| `unreal_scene` | le niveau en fichier JSON lisible (`export`) ; `apply` fait correspondre le niveau au fichier (créer, modifier, supprimer) en une transaction annulable, `dry_run` liste les changements sans les faire, `undo` annule |
 
 ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.7-313131?style=flat&logo=unrealengine&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat&logo=c%2B%2B&logoColor=white)

@@ -9,7 +9,8 @@ Chaque point n'est poussé sur `origin` qu'une fois vérifié. Les preuves sont 
 | Q1 — entrées simulées (partie dans l'éditeur et jeu empaqueté) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
 | Q2 — interface (UMG) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
 | Q3 — compilation C++ depuis le pont | **Vérifié en partie** (5.8.4) : erreurs et compilation vérifiées par Live Coding et par UBT ; exécution du code rechargé **non vérifiée** |
-| Q4 à Q11 | **Non commencés** : arrêt après Q3 à la demande de l’utilisateur, à reprendre plus tard |
+| Q4 — scène décrite en texte et appliquée | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
+| Q5 à Q11 | **Non commencés** : l’utilisateur a demandé Q4 seul, à reprendre plus tard |
 | Revérification 5.7.4, suites complètes, paquets final57/final58 | **À faire** à la fin du lot (voir « Reste à faire ») |
 
 ## Q1 — Entrées simulées pendant une partie
@@ -199,14 +200,113 @@ l’éditeur, compiler par UBT (même outil), puis relancer l’éditeur.
   UBT.
 - Si UBT tourne déjà pour ce projet, le pont attend son tour (`-WaitMutex`).
 
-## Reste à faire (arrêt demandé après Q3)
+## Q4 — Scène décrite en texte et appliquée
 
-- Q4 (scène JSON et simulation), Q5 (paysage et végétation), Q6 (tableau de
-  maquettes), Q7 (import en lot), Q8 (compilation des matériaux), Q9 (DataTables),
-  Q10 (taille du paquet), Q11 (captures dans le jeu empaqueté) : non commencés.
-- Revérification 5.7.4 de Q1 à Q3 :
+**Ce qui existe**
+- **Outil `unreal_scene`** (nouveau) :
+  - `export` écrit le niveau ouvert dans un fichier JSON lisible (par défaut
+    `Saved/UnrealClaude/Scenes/<carte>.scene.json`, toujours dans le dossier du
+    projet) ;
+  - `apply` fait correspondre le niveau au fichier : il crée, modifie et supprime
+    des acteurs **en une seule transaction annulable** ;
+  - `apply` avec `dry_run:true` (**simulation**) liste les changements sans rien
+    modifier ;
+  - `undo` annule la dernière application, seulement si c’est bien la dernière
+    action de l’éditeur (sinon : refus, rien n’est annulé).
+- **Format** (`schema: "unrealclaude.scene"`), une entrée par acteur, repéré par son
+  **label** (le nom affiché dans l’Outliner) :
+  - `class` ;
+  - `location`, `rotation` (tangage, lacet, roulis en degrés), `scale` (arrondis au
+    millième) ;
+  - `mesh` et `material` (matériau de l’emplacement 0) ;
+  - `tags` ;
+  - `properties` : les propriétés modifiables de l’acteur qui diffèrent de la
+    valeur par défaut de sa classe ;
+  - `components` : idem pour ses composants, par nom de composant.
+- **Cohérent avec l’export texte existant** (`asset_text`) : même écriture JSON
+  (clés triées, même indentation, même fin de ligne) et même texte de valeur des
+  propriétés (ex. `"6.000000"`, `"True"`, `"(R=1,G=0,B=0,A=1)"`).
+- **Règles d’application** :
+  - un champ absent du fichier veut dire « ne pas toucher » ;
+  - un bloc `properties` (ou un composant) présent est exact : une propriété qui
+    n’y figure plus revient à sa valeur par défaut ;
+  - un acteur absent du fichier est supprimé, sauf avec `delete_missing:false` ;
+  - un acteur dont la classe change est remplacé ;
+  - `filter` limite l’export et l’application aux labels qui commencent par un
+    texte donné.
+- **Sécurités** :
+  - tout le fichier est vérifié avant de toucher au niveau (classe, maillage,
+    matériau, propriété ou composant inconnus ; label en double ; mauvais niveau) ;
+    l’erreur nomme l’acteur et le champ ;
+  - après application, le niveau est relu et comparé au fichier. S’il reste une
+    différence, **tout est annulé** et la différence est donnée
+    (`not_matching_after_apply`) ;
+  - le niveau n’est pas enregistré sur disque : on garde la main
+    (`unreal_save_level`).
+- `export` avec `compare_with` dit si le fichier produit est identique à un autre
+  (`identical`), sinon donne la première ligne différente.
+- Test C++ `UnrealClaude.Scene.FormatValidation` : fichiers invalides refusés avec
+  l’acteur et le champ en cause (299 tests attendus).
+
+**Preuves réelles (5.8.4, session `58-q4/session-20261119-003657/`, 18 étapes
+réussies, éditeur en français)**
+
+| Étape | Résultat |
+|---|---|
+| Export de la carte Reference | 6 acteurs ; deux exports successifs identiques |
+| Fichier modifié à la main : cube monté de 50 à 150 et tourné de 45°, intensité du soleil de 6 à 3, point de départ du joueur retiré, cylindre ajouté (maillage, matériau, échelle, étiquette, ombre désactivée) | — |
+| Simulation (`dry_run`) | 5 changements listés (1 création, 1 suppression, 2 acteurs modifiés), avec l’ancienne et la nouvelle valeur ; nouvel export **identique à l’original** : rien n’a bougé |
+| Application | 5 changements en une transaction ; relecture : le niveau correspond au fichier |
+| **Réexport** | **identique au fichier modifié** (`identical: true`) |
+| Liste des acteurs | `Q4Cylindre` présent, `FixturePlayerStart` absent |
+| Nouvelle application du même fichier | « rien à faire », 0 changement |
+| `undo` | nouvel export identique à l’original : tout est revenu en une étape |
+| Fichier avec un maillage inexistant | refusé : « Q4Cylindre : mesh introuvable /Engine/BasicShapes/Inexistant.Inexistant » ; niveau identique à l’original |
+
+Les fichiers de scène (original, modifié, exports après chaque étape) sont copiés
+dans `scenes/` du dossier de la session. Le test C++ est dans
+`58-q4-automation/` (réussi).
+
+Deux défauts trouvés pendant la preuve et corrigés :
+- une case à cocher à « faux » s’exportait vide : l’application était alors
+  annulée par la relecture, ce qui a montré que la sécurité marche ;
+- `true` était accepté là où un texte est attendu (trouvé par le test C++).
+
+**Limites**
+- Seuls les acteurs du niveau principal visibles dans l’Outliner sont couverts : ni
+  les sous-niveaux en streaming, ni les cellules World Partition non chargées.
+- Les composants ajoutés à la main sur un seul acteur ne sont pas recréés : le
+  fichier ne peut régler que les composants que la classe crée elle-même.
+- Un seul matériau (emplacement 0) par le champ `material`.
+- Les références vers d’autres acteurs (ex. parent d’attache) sont des chemins
+  d’objets : elles suivent mal un acteur supprimé puis recréé.
+- Les composants propres à l’éditeur (icônes, flèches) sont ignorés.
+
+## Taille de la liste d’outils (contrôle fait pendant Q4)
+
+Mesurée avec l’éditeur 5.8.4 connecté : **17 299 caractères** avant Q4, soit déjà
+au-dessus de la limite de 16 000 à cause des outils ajoutés en Q1 à Q3. Après
+raccourcissement du texte seulement (descriptions courtes des cinq nouveaux outils,
+description de `wait` et des paramètres obligatoires renvoyée vers
+`unreal_get_ue_context`) : **16 652 caractères**, toujours **652 de trop**.
+
+Rien de plus n’a été retiré sans accord : ce qui reste coûte de l’information. Les
+deux gisements principaux :
+- les indications `destructiveHint` / `openWorldHint` répétées sur chaque outil
+  (environ 2 500 caractères au total) ;
+- la liste complète des opérations de `unreal_ue` (environ 2 600 caractères),
+  qu’un test garde entière exprès.
+
+Preuve : `58-q4-liste-outils/` (liste complète et taille par outil).
+
+## Reste à faire
+
+- Q5 (paysage et végétation), Q6 (tableau de maquettes), Q7 (import en lot), Q8
+  (compilation des matériaux), Q9 (DataTables), Q10 (taille du paquet), Q11
+  (captures dans le jeu empaqueté) : non commencés.
+- Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.
-- Suites complètes (298 tests C++ attendus, suites MCP) sur les deux moteurs.
+- Suites complètes (299 tests C++ attendus, suites MCP) sur les deux moteurs.
 - Paquets final57 et final58 refaits.
-- Contrôle de la taille de la liste d’outils (moins de 16 000 caractères).
+- Liste d’outils : décider comment repasser sous 16 000 caractères (voir plus haut).

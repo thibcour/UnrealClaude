@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 18 novembre 2026, lot 16 en cours : Q1 à Q3 faits, arrêt demandé par l'utilisateur avant Q4.**
+**Point de reprise : 19 novembre 2026, lot 16 en cours : Q1 à Q4 faits, arrêt demandé par l'utilisateur avant Q5.**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -26,8 +26,15 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
     le projet 5.8. Outils de test : étape `#edit_file` de `Mcp-Session.mjs`,
     `Run-McpSession.ps1 -LiveCoding`. Passer à `Mcp-Session.mjs` un chemin
     **absolu** du pont.
-  - **À faire** : Q4 à Q11 ; revérification 5.7.4 ; suites complètes (**298 tests
-    C++ attendus**) ; paquets final57/final58 ; liste d'outils < 16 000 caractères.
+  - **Q4 vérifié (5.8.4)** : `scene` (export / apply avec dry_run / undo), fichier
+    `unrealclaude.scene` (acteurs par label), une transaction, relecture après
+    application (sinon tout est annulé). Session `lot16-q4-scene.json` : les textes
+    à remplacer par `#edit_file` viennent de l'export réel de la carte Reference
+    (fins de ligne CRLF) ; si l'export change, régénérer ces textes.
+  - **Liste d'outils : 16 652 caractères (> 16 000)**. Le texte est déjà raccourci ;
+    il faut l'accord de l'utilisateur pour aller plus loin (voir LOT16_RESULTATS).
+  - **À faire** : Q5 à Q11 ; revérification 5.7.4 ; suites complètes (**299 tests
+    C++ attendus**) ; paquets final57/final58.
 - **Lot 15** (docs/LOT15_RESULTATS.md) : `benchmark_scene` mesure aussi le jeu
   empaqueté (`target:"package"` ou `Scripts\RunGameBench.ps1`, compagnon
   `-GameBench`), avec `width`/`height`/`quality` relus, `runs`, `operation:"compare"`
