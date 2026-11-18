@@ -1,14 +1,24 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 18 novembre 2026, après le lot 14 (défauts vus par Claude corrigés, usage IA simplifié).**
+**Point de reprise : 18 novembre 2026, après le lot 15 (mesures de performance fiables et comparables).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
 
 ## 0. État actuel (à lire d'abord)
 
-- **Tous les lots 0 à 14 et le portage 5.8.4 sont faits et vérifiés** par de vrais
+- **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 15** (docs/LOT15_RESULTATS.md) : `benchmark_scene` mesure aussi le jeu
+  empaqueté (`target:"package"` ou `Scripts\RunGameBench.ps1`, compagnon
+  `-GameBench`), avec `width`/`height`/`quality` relus, `runs`, `operation:"compare"`
+  (verdict plus lent / plus rapide / dans le bruit), `path` (caméra), `limited_by`,
+  `memory`, `stat_unit`. Noyau commun `UCPerfCore.h` copié dans les deux plugins :
+  après modification, recopier et lancer `Scripts\Tests\Check-PerfCoreSync.ps1`.
+  L'éditeur est plafonné à 120 i/s (SmoothedFrameRateRange) : comparer dans le jeu
+  empaqueté. Suite C++ : **297 tests attendus**. Trace Insights en 5.8.4 : code
+  777003 à l'arrêt (moteur, aussi sans GameBench). Si UBT ignore un `Build.cs`
+  modifié dans un projet de test : renommer `Intermediate\Build\Win64\x64\<cible>\Development\Makefile.bin`.
 - **Lot 14** (docs/LOT14_RESULTATS.md) : défauts de l'essai de Claude corrigés
   (maillage visible et relu, 2 s → ~32 ms par action, contexte projet, journal
   actif, node_id des évènements, alias `asset_path`, libellé = nom) ; accents non

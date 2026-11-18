@@ -34,6 +34,21 @@ s'ajoute. Détails et mesures : [résultats du lot 14](docs/LOT14_RESULTATS.md).
 | `unreal_get_ue_context { tool: "<nom>" }` | aide complète d'un outil (la liste d'outils est passée de 31 678 à 14 856 caractères ; les formats de `batch` et des vues de capture y restent entiers) |
 | erreurs actionnables | ex. « operation manquante : export, read, manifest, export_all » |
 
+### Mesures de performance fiables (lot 15)
+
+`unreal_benchmark_scene` garde ses paramètres et en gagne ; détails et chiffres :
+[résultats du lot 15](docs/LOT15_RESULTATS.md).
+
+| Ajout | Effet |
+|---|---|
+| `target: "package"` + `package: <.exe>` (ou `Scripts\RunGameBench.ps1`) | mesure dans le **jeu empaqueté** (compagnon `-GameBench`), sans le poids de l'éditeur |
+| `width` / `height` (défaut 1920 × 1080), `quality` (bas, moyen, haut, epique) | taille et qualité **relues** après réglage ; fenêtre réelle ou hors écran indiquée ; écart signalé |
+| `runs` (≥ 3 conseillé) et `operation: "compare"` (`before` / `after` : request_id ou fichier) | écarts médiane / p95 / p99 en ms et %, verdict « plus lent », « plus rapide » ou « dans le bruit » selon la dispersion entre passages |
+| `path` : `[{position, target}, ...]` | la caméra suit le trajet ; résultats par segment et 5 pires instants avec la position de la caméra |
+| `limited_by` | une ligne : logique du jeu, préparation du rendu, carte graphique ou limite d'images (dont le plafond de 120 i/s de l'éditeur), avec la règle |
+| `memory` | mémoire vidéo utilisée et budget (DXGI), mémoire du processus (moyenne, pic), textures en streaming |
+| `stat_unit: true` | contrôle croisé avec `stat unit` dans le même rapport |
+
 ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.7-313131?style=flat&logo=unrealengine&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat&logo=c%2B%2B&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Win64%20%7C%20Linux%20%7C%20Mac-0078D6?style=flat&logo=windows&logoColor=white)
