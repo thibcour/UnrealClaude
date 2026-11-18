@@ -7,7 +7,8 @@ Chaque point n'est poussé sur `origin` qu'une fois vérifié. Les preuves sont 
 | Point | État |
 |---|---|
 | Q1 — entrées simulées (partie dans l'éditeur et jeu empaqueté) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
-| Q2 à Q11 | voir les sections suivantes |
+| Q2 — interface (UMG) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
+| Q3 à Q11 | voir les sections suivantes |
 
 ## Q1 — Entrées simulées pendant une partie
 
@@ -80,3 +81,49 @@ Test C++ `UnrealClaude.Input.StepValidation` (298 tests attendus).
 - Les coordonnées d'écran sont en pixels du viewport du jeu.
 - Un plantage du code du jeu pendant la partie arrête l'éditeur (vu avec un défaut
   de la carte de test, corrigé : deux objets portaient le même nom).
+
+## Q2 — Interface (UMG)
+
+**Ce qui existe**
+- **Outil `unreal_widget_blueprint`**, qui crée et modifie un Widget Blueprint comme
+  le domaine blueprint :
+  - `create` crée le Widget Blueprint, avec un canvas racine ;
+  - `add` ajoute un widget : texte, bouton (avec son libellé), image, champ de
+    saisie, canvas, boîte verticale ou horizontale, superposition, bordure, boîte
+    de taille ;
+  - `set` règle le texte, la taille de police, la taille, la position, l'ancrage,
+    l'alignement, la taille automatique, la couleur et l'indication du champ ;
+  - `remove` retire un widget, `read` lit l'arbre.
+
+  Chaque modification compile et enregistre le Widget Blueprint.
+- **Outil `unreal_ui`**, pendant une partie :
+  - `tree` : arbre des widgets affichés (type, nom, texte, visible, actif,
+    position et taille en pixels du viewport) ;
+  - `click` : clic sur un widget par son nom, envoyé par `FSlateApplication`
+    (survol, appui, relâche), donc avec le vrai routage Slate et le vrai test de
+    ce qui se trouve sous la souris ;
+  - `type` : saisie de caractères dans un champ, après lui avoir donné le focus,
+    avec option Entrée pour valider ;
+  - `screenshot` : PNG du **viewport de jeu avec son interface**. `capture_board`
+    n'a pas d'interface, et cette capture n'inclut pas l'éditeur autour.
+
+**Preuves réelles (5.8.4, session `58-q2/session-…/`, 25 étapes réussies)**
+
+| Étape | Résultat |
+|---|---|
+| Création de `/Game/UI/WBP_UCTest` : panneau ancré en haut à gauche, titre, bouton, champ, pastille ancrée en haut à droite (ancrage 1,0,1,0) | compilé et enregistré à chaque étape |
+| Modification du titre (« Interface de test », taille 32) ; ajout puis retrait d'un widget « Temporaire » | relu par `read` |
+| Type de widget inconnu | refusé, avec la liste des types |
+| Partie sur InputTest, `ui tree` | 7 widgets, avec texte et position en pixels (bouton à 20,46 ; pastille à 963,20) |
+| `ui click BoutonPoser` | clic traité par Slate ; le jeu pose une sphère à (0, 300) (liste des acteurs de la partie) ; journal du jeu : « bouton BoutonPoser cliqué » |
+| `ui type ChampNom "Bonjour UI"`, puis Entrée | texte relu « Bonjour UI » ; journal du jeu : « nom saisi = Bonjour UI » |
+| `ui screenshot` | capture de 1013 × 550 avec l'interface, sans l'éditeur |
+| Widget inexistant | refusé : « introuvable parmi les widgets affichés » |
+
+**Limites**
+- `ui` agit sur une partie lancée dans l'éditeur, pas dans le jeu empaqueté :
+  pour celui-ci, Q11 est prévu.
+- Le clic vise le centre du widget.
+- La taille demandée dans le Widget Blueprint est mise à l'échelle par la règle DPI
+  du projet ; `tree` donne les pixels réellement obtenus (420 × 260 conçus
+  → 214 × 132 dans un viewport de 1013 × 550).
