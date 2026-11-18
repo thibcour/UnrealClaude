@@ -36,6 +36,10 @@ FMCPToolResult FMCPTool_MoveActor::Execute(const TSharedRef<FJsonObject>& Params
 
 	bool bRelative = ExtractOptionalBool(Params, TEXT("relative"), false);
 
+	// Records the transform for undo, so an enclosing transaction (batch tool) can revert it.
+	Actor->Modify();
+	if (USceneComponent* Root = Actor->GetRootComponent()) Root->Modify();
+
 	FVector NewLocation = CurrentLocation;
 	bool bLocationChanged = ExtractVectorComponents(Params, TEXT("location"), NewLocation, bRelative);
 	if (bLocationChanged)

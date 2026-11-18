@@ -2,6 +2,7 @@
 
 #include "MCPTaskQueue.h"
 #include "MCPToolRegistry.h"
+#include "MCP/MCPParamHelp.h"
 #include "UnrealClaudeModule.h"
 #include "Async/Async.h"
 #include "Containers/Ticker.h"
@@ -351,9 +352,13 @@ void FMCPTaskQueue::ExecuteTask(TSharedPtr<FMCPAsyncTask> Task)
 		// AsyncTask(GameThread) can fire during streaming manager iteration, causing
 		// re-entrancy into LevelRenderAssetManagersLock (assertion crash).
 		FTSTicker::GetCoreTicker().AddTicker(TEXT("MCPTask_Execute"), 0.0f,
-			[SharedResult, Tool, Params, CompletionEvent, bCompleted](float) -> bool
+			[SharedResult, Tool, Params, CompletionEvent, bCompleted, ToolName = Task->ToolName](float) -> bool
 		{
+			// Same parameter aliases and actionable errors as the registry path.
+			const FMCPToolInfo Info = Tool->GetInfo();
+			UnrealClaudeParamHelp::ApplyAliases(Info, ToolName, Params);
 			*SharedResult = Tool->Execute(Params);
+			UnrealClaudeParamHelp::ExplainError(Info, Params, *SharedResult);
 			*bCompleted = true;
 			CompletionEvent->Trigger();
 			return false; // One-shot, don't reschedule

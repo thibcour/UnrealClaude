@@ -1,4 +1,4 @@
-# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 292 names). One per line; lines starting with # are ignored.
+# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 294 names; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError). One per line; lines starting with # are ignored.
 UnrealClaude.Blueprint.BatchPrevalidation
 UnrealClaude.Blueprint.EmptyAndReadonlyDefaults
 UnrealClaude.Blueprint.FailedBatchRestoresSource
@@ -37,6 +37,8 @@ UnrealClaude.ClipboardImage.StreamJson.ParseFailureReturnsErrorMessage
 UnrealClaude.ClipboardImage.StreamJson.ParseResultMessage
 UnrealClaude.Diagnostics.CppLog
 UnrealClaude.Diagnostics.CrashContext
+UnrealClaude.MCP.ParamHelp.Aliases
+UnrealClaude.MCP.ParamHelp.ExplainError
 UnrealClaude.MCP.ParamValidator.SanitizeString.strips $, (, and )
 UnrealClaude.MCP.ParamValidator.SanitizeString.strips '<' and '>' but preserves surrounding text
 UnrealClaude.MCP.ParamValidator.SanitizeString.strips backticks

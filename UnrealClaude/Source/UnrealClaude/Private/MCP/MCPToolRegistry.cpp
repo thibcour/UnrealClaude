@@ -19,6 +19,9 @@
 #include "Tools/MCPTool_ReadLog.h"
 #include "Tools/MCPTool_BlueprintText.h"
 #include "Tools/MCPTool_AssetText.h"
+#include "MCP/MCPParamHelp.h"
+#include "Tools/MCPTool_Batch.h"
+#include "Tools/MCPTool_SaveLevel.h"
 #include "Tools/MCPTool_Diagnostics.h"
 #include "Tools/MCPTool_CaptureBoard.h"
 #include "Tools/MCPTool_Benchmark.h"
@@ -93,6 +96,8 @@ void FMCPToolRegistry::RegisterBuiltinTools()
 	BlueprintText = MakeShared<FBlueprintTextService>();
 	RegisterTool(MakeShared<FMCPTool_BlueprintText>(BlueprintText.ToSharedRef()));
 	RegisterTool(MakeShared<FMCPTool_AssetText>());
+	RegisterTool(MakeShared<FMCPTool_Batch>(this));
+	RegisterTool(MakeShared<FMCPTool_SaveLevel>());
 	RegisterTool(MakeShared<FMCPTool_Diagnostics>());
 	RegisterTool(MakeShared<FMCPTool_CaptureBoard>(MakeShared<FCaptureBoardService>(VerificationActivity)));
 	RegisterTool(MakeShared<FMCPTool_Benchmark>(MakeShared<FBenchmarkService>(VerificationActivity)));
@@ -226,7 +231,10 @@ FMCPToolResult FMCPToolRegistry::ExecuteTool(const FString& ToolName, const TSha
 		if (Activity && Activity->bRenderMeasurementBusy && !Tool->GetInfo().Annotations.bReadOnlyHint &&
 			ToolName != TEXT("capture_board") && ToolName != TEXT("benchmark_scene"))
 			return FMCPToolResult::Error(TEXT("A capture/benchmark is running; poll or cancel its request before mutating the editor"));
+		const FMCPToolInfo Info = Tool->GetInfo();
+		UnrealClaudeParamHelp::ApplyAliases(Info, ToolName, Params);
 		FMCPToolResult R = Tool->Execute(Params);
+		UnrealClaudeParamHelp::ExplainError(Info, Params, R);
 		if (!Tool->GetInfo().Annotations.bReadOnlyHint && TextService && ToolName != TEXT("capture_board") && ToolName != TEXT("benchmark_scene") && ToolName != TEXT("play_session") && ToolName != TEXT("automation_run"))
 		{
 			const auto Errors = TextService->Flush(true);
