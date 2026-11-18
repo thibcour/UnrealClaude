@@ -22,6 +22,11 @@ petite carte avec un cube et une lumière sous /Game/Maps/Reference. Il refuse u
 carte déjà présente; utiliser une copie neuve pour le rejouer. Ouvrir ensuite cette
 carte pour les tests avec rendu et le benchmark, puis la cuire avec BuildGame.ps1.
 
+Lot 14 : UCFixture.LightReferenceMap ajoute à cette carte un sol (FixtureFloor),
+un ciel (FixtureSky), une lumière de ciel (FixtureSkyLight) et nomme le soleil
+FixtureSun. Il est rejouable : chaque élément est cherché par son nom avant d'être
+créé. Les cartes neuves créées par CreateReferenceMap les ont déjà.
+
 Scénarios enregistrés par le jeu : Fixture.Pass, Fixture.Fail, Fixture.Seed,
 Fixture.Speed, Fixture.Timeout, Fixture.SaveRoundtrip. Le dernier teste une
 sérialisation SaveGame en mémoire et ne touche pas une sauvegarde du joueur.

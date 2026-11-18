@@ -13,6 +13,11 @@
 #include "Engine/StaticMesh.h"
 #include "GameFramework/PlayerStart.h"
 #include "EngineUtils.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/SkyLightComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
+#include "Engine/SkyLight.h"
+#include "Components/LightComponent.h"
 
 namespace
 {
@@ -21,6 +26,45 @@ void AddReferenceView(UWorld* World)
     for (TActorIterator<APlayerStart> It(World);It;++It) if (It->GetActorLabel()==TEXT("FixturePlayerStart")) return;
     auto* Start=World->SpawnActor<APlayerStart>();
     if (Start) { const FVector Position(500,-500,350); Start->SetActorLabel(TEXT("FixturePlayerStart")); Start->SetActorLocation(Position); Start->SetActorRotation((FVector(0,0,50)-Position).Rotation()); }
+}
+template<typename T> T* FindLabelled(UWorld* World, const TCHAR* Label)
+{
+    for (TActorIterator<T> It(World);It;++It) if (It->GetActorLabel()==Label) return *It;
+    return nullptr;
+}
+// Lot 14 (B9): a readable scene for captures. Floor, sky, sky light and a sun.
+// Idempotent: each element is found by its label before being created.
+bool AddReferenceEnvironment(UWorld* World, FString& Error)
+{
+    if (!FindLabelled<AStaticMeshActor>(World,TEXT("FixtureFloor")))
+    {
+        UStaticMesh* Plane=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Plane.Plane"));
+        auto* Floor=Plane?World->SpawnActor<AStaticMeshActor>():nullptr;
+        if (!Floor || !Floor->GetStaticMeshComponent()->SetStaticMesh(Plane)) { Error=TEXT("Floor"); return false; }
+        Floor->SetActorLabel(TEXT("FixtureFloor")); Floor->SetActorLocation(FVector::ZeroVector); Floor->SetActorScale3D(FVector(40,40,1));
+    }
+    ADirectionalLight* Sun=FindLabelled<ADirectionalLight>(World,TEXT("FixtureSun"));
+    if (!Sun) for (TActorIterator<ADirectionalLight> It(World);It;++It) { Sun=*It; break; }
+    if (!Sun) Sun=World->SpawnActor<ADirectionalLight>();
+    if (!Sun) { Error=TEXT("Sun"); return false; }
+    Sun->SetActorLabel(TEXT("FixtureSun")); Sun->SetActorRotation(FRotator(-50,-30,0));
+    if (UDirectionalLightComponent* C=Cast<UDirectionalLightComponent>(Sun->GetLightComponent())) { C->SetAtmosphereSunLight(true); C->SetIntensity(6.f); }
+    if (!FindLabelled<AActor>(World,TEXT("FixtureSky")))
+    {
+        AActor* Sky=World->SpawnActor<AActor>();
+        if (!Sky) { Error=TEXT("Sky"); return false; }
+        auto* Atmosphere=NewObject<USkyAtmosphereComponent>(Sky,TEXT("SkyAtmosphere"),RF_Transactional);
+        Sky->SetRootComponent(Atmosphere); Sky->AddInstanceComponent(Atmosphere); Atmosphere->RegisterComponent();
+        Sky->SetActorLabel(TEXT("FixtureSky"));
+    }
+    if (!FindLabelled<ASkyLight>(World,TEXT("FixtureSkyLight")))
+    {
+        auto* SkyLight=World->SpawnActor<ASkyLight>();
+        if (!SkyLight) { Error=TEXT("SkyLight"); return false; }
+        SkyLight->SetActorLabel(TEXT("FixtureSkyLight"));
+        if (USkyLightComponent* C=SkyLight->GetLightComponent()) { C->SetMobility(EComponentMobility::Movable); C->bRealTimeCapture=true; C->SetIntensity(1.f); }
+    }
+    return true;
 }
 }
 
@@ -45,6 +89,7 @@ bool FCreateReferenceMapTest::RunTest(const FString& Parameters)
 	if (!TestNotNull(TEXT("Directional light spawned"),Light)) return false;
 	Light->SetActorRotation(FRotator(-50,-30,0));
 	AddReferenceView(World);
+	FString EnvError; TestTrue(TEXT("Reference environment added"),AddReferenceEnvironment(World,EnvError));
 	TestTrue(TEXT("Reference map saved"),UEditorLoadingAndSavingUtils::SaveMap(World,Package)); return true;
 }
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUpgradeReferenceViewTest,"UCFixture.UpgradeReferenceView",
@@ -59,5 +104,25 @@ bool FUpgradeReferenceViewTest::RunTest(const FString& Parameters)
     if (!TestNotNull(TEXT("Owned reference map loaded"),World)) return false;
     AddReferenceView(World);
     return TestTrue(TEXT("Owned map saved with a reproducible player view"),UEditorLoadingAndSavingUtils::SaveMap(World,Package));
+}
+#endif
+#if WITH_EDITOR && WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FLightReferenceMapTest,"UCFixture.LightReferenceMap",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FLightReferenceMapTest::RunTest(const FString& Parameters)
+{
+    if (!FApp::IsUnattended() || FString(FApp::GetProjectName())!=TEXT("UCVerificationGame"))
+    {AddError(TEXT("Only the dedicated unattended verification fixture is accepted"));return false;}
+    const FString Package=TEXT("/Game/Maps/Reference");
+    const FString File=FPackageName::LongPackageNameToFilename(Package,FPackageName::GetMapPackageExtension());
+    UWorld* World=UEditorLoadingAndSavingUtils::LoadMap(File);
+    if (!TestNotNull(TEXT("Owned reference map loaded"),World)) return false;
+    FString Error;
+    if (!TestTrue(TEXT("Floor, sky, sky light and sun present"),AddReferenceEnvironment(World,Error))) { AddError(Error); return false; }
+    TestNotNull(TEXT("FixtureFloor"),FindLabelled<AStaticMeshActor>(World,TEXT("FixtureFloor")));
+    TestNotNull(TEXT("FixtureSun"),FindLabelled<ADirectionalLight>(World,TEXT("FixtureSun")));
+    TestNotNull(TEXT("FixtureSkyLight"),FindLabelled<ASkyLight>(World,TEXT("FixtureSkyLight")));
+    TestNotNull(TEXT("FixtureSky"),FindLabelled<AActor>(World,TEXT("FixtureSky")));
+    return TestTrue(TEXT("Owned map saved with its environment"),UEditorLoadingAndSavingUtils::SaveMap(World,Package));
 }
 #endif
