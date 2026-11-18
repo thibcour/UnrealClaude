@@ -251,10 +251,26 @@ void FProjectContextManager::GatherLevelActors()
 	}
 }
 
+void FProjectContextManager::RefreshLiveState()
+{
+	FScopeLock Lock(&ContextLock);
+	// The first context is built while the editor starts (empty Untitled level, asset
+	// registry still scanning); the open level and assets are re-read on every request (A3).
+	CachedContext.LevelActors.Empty();
+	GatherLevelActors();
+	CountAssets();
+	CachedContext.GatheredAt = FDateTime::Now();
+}
+
 void FProjectContextManager::CountAssets()
 {
 	FAssetRegistryModule& AssetRegistryModule = FModuleManager::LoadModuleChecked<FAssetRegistryModule>("AssetRegistry");
 	IAssetRegistry& AssetRegistry = AssetRegistryModule.Get();
+	if (AssetRegistry.IsLoadingAssets())
+	{
+		// Initial discovery may still be running: scan the project content synchronously.
+		AssetRegistry.ScanPathsSynchronous({ TEXT("/Game") }, false);
+	}
 
 	TArray<FAssetData> AssetDataList;
 	AssetRegistry.GetAssetsByPath(FName(TEXT("/Game")), AssetDataList, true);

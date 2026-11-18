@@ -106,6 +106,9 @@ public:
 	/** Force a context refresh */
 	void RefreshContext();
 
+	/** Re-reads the open editor level and the asset registry (cheap; source scan stays cached). */
+	void RefreshLiveState();
+
 	/** Format context for inclusion in system prompt */
 	FString FormatContextForPrompt() const;
 

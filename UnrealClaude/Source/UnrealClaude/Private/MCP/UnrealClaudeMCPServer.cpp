@@ -291,7 +291,8 @@ bool FUnrealClaudeMCPServer::HandleStatus(const FHttpServerRequest& Request, con
 bool FUnrealClaudeMCPServer::HandleProjectContext(const FHttpServerRequest& Request, const FHttpResultCallback& OnComplete)
 {
 	FProjectContextManager& ContextMgr = FProjectContextManager::Get();
-	ContextMgr.GetContext(); // ensure fresh context is available
+	ContextMgr.GetContext(); // source scan, cached after the first call
+	ContextMgr.RefreshLiveState(); // open level and assets as they are now (A3)
 
 	const FString ContextText = ContextMgr.FormatContextForPrompt();
 

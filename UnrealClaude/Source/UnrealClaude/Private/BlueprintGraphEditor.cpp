@@ -626,7 +626,9 @@ FString FBlueprintGraphEditor::GetNodeId(UEdGraphNode* Node)
 		return Node->NodeComment.RightChop(NodeIdPrefix.Len());
 	}
 
-	return FString();
+	// Nodes not created by MCP (BeginPlay, Tick, user nodes) use their native GUID, which
+	// FindNodeById already resolves, so every listed node can be connected by its id (A6).
+	return Node->NodeGuid.IsValid() ? Node->NodeGuid.ToString(EGuidFormats::Digits) : FString();
 }
 
 // ===== Private Node Creation Helpers =====

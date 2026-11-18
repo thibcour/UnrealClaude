@@ -6,6 +6,8 @@
 #include "Misc/Paths.h"
 #include "Misc/FileHelper.h"
 #include "HAL/PlatformFileManager.h"
+#include "HAL/PlatformOutputDevices.h"
+#include "Misc/OutputDeviceRedirector.h"
 
 FMCPToolResult FMCPTool_GetOutputLog::Execute(const TSharedRef<FJsonObject>& Params)
 {
@@ -27,6 +29,20 @@ FMCPToolResult FMCPTool_GetOutputLog::Execute(const TSharedRef<FJsonObject>& Par
 	bool bFound = false;
 	TArray<FString> SearchedPaths;
 
+	// The log this editor is actually writing (honours -abslog / -log=); the fixed
+	// locations below are only fallbacks and may hold an older session's log (A4).
+	{
+		if (GLog) GLog->Flush();
+		const FString Active = FPaths::ConvertRelativePathToFull(FGenericPlatformOutputDevices::GetAbsoluteLogFilename());
+		SearchedPaths.Add(Active);
+		if (!Active.IsEmpty() && FPaths::FileExists(Active))
+		{
+			LogFilePath = Active;
+			bFound = true;
+		}
+	}
+
+	if (!bFound)
 	{
 		FString Candidate = ProjectLogDir / FApp::GetProjectName() + TEXT(".log");
 		SearchedPaths.Add(Candidate);
