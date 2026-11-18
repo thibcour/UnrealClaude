@@ -299,6 +299,48 @@ deux gisements principaux :
 
 Preuve : `58-q4-liste-outils/` (liste complète et taille par outil).
 
+**Décision de l’utilisateur (19 novembre)** : les indications de sécurité restent
+sur chaque outil ; la limite passe à **18 000 caractères** ; les nouveaux outils
+passent par le routeur `unreal_ue`, dans des domaines ; ceux de Q1 à Q3 y sont
+rangés, et leurs anciens noms restent utilisables.
+
+## Rangement des outils de Q1 à Q3 dans des domaines de `unreal_ue`
+
+| Domaine | Opérations | Outil appelé |
+|---|---|---|
+| `input` | start, status, cancel | `simulate_input` |
+| `ui` | tree, click, type, screenshot | `ui` |
+| `ui` | create, add, set, remove, read | `widget_blueprint` |
+| `build` | compile | `compile_cpp` (UBT par le pont si l’éditeur est fermé) |
+
+- L’appel par domaine se comporte exactement comme l’appel direct : même attente
+  `wait:true` (dans `params`), même compilation par UBT quand l’éditeur est fermé.
+- Les anciens noms (`unreal_simulate_input`, `unreal_ui`,
+  `unreal_widget_blueprint`, `unreal_compile_cpp`) restent utilisables ; ils ne
+  sont plus dans la liste. Éditeur fermé, `unreal_compile_cpp` reste listé : c’est
+  le seul outil utile dans ce cas.
+- L’aide complète est dans `unreal_get_ue_context {tool:"ue"}` (formats des
+  étapes, paramètres) et `{tool:"simulate_input"}`, etc.
+- Tests du pont : routage, opération inconnue refusée avec la liste, et contrôle
+  que chaque opération annoncée existe dans le code C++ (281 tests).
+
+**Preuve réelle (5.8.4, `58-domaines/session-20261119-005445/`, 16 étapes
+réussies)** :
+- lecture du Widget Blueprint par `domain:"ui"` ;
+- en partie : clic par `domain:"input"` (1 objet posé), Delete par l’ancien nom
+  `unreal_simulate_input` (0 objet) ;
+- arbre, clic sur le bouton et capture par `domain:"ui"` ;
+- opération inconnue refusée avec la liste des opérations ;
+- compilation Live Coding réussie par `domain:"build"`.
+
+**Taille de la liste après ce rangement : 15 106 caractères** (limite 18 000).
+
+| Après | Taille de la liste |
+|---|---|
+| Q3 | 16 788 (calculée : 17 299 moins `scene`, avant raccourcissement) |
+| Q4 | 17 299, puis 16 652 après raccourcissement du texte |
+| Rangement en domaines | 15 106 |
+
 ## Reste à faire
 
 - Q5 (paysage et végétation), Q6 (tableau de maquettes), Q7 (import en lot), Q8

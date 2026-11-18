@@ -1,0 +1,213 @@
+[
+ {
+  "name": "outils",
+  "tool": "#list_tools"
+ },
+ {
+  "name": "ui_lire_wbp",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "ui",
+   "operation": "read",
+   "params": {
+    "asset_path": "/Game/UI/WBP_UCTest"
+   }
+  },
+  "expect_contains": [
+   "BoutonPoser",
+   "ChampNom"
+  ]
+ },
+ {
+  "name": "ouvrir_carte",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/InputTest"
+  }
+ },
+ {
+  "name": "partie",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "attente_partie",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "wait",
+   "seconds": 1,
+   "wait": true,
+   "timeout_seconds": 20
+  }
+ },
+ {
+  "name": "domaine_input_clic",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "input",
+   "operation": "start",
+   "params": {
+    "wait": true,
+    "steps": [
+     {
+      "move": {
+       "screen": [
+        400,
+        300
+       ]
+      }
+     },
+     {
+      "click": {
+       "world": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "wait": 0.3
+     }
+    ]
+   }
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "acteurs_apres_clic",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 1
+  },
+  "keep": true
+ },
+ {
+  "name": "alias_ancien_nom",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "steps": [
+    {
+     "key": "Delete",
+     "event": "tap"
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "acteurs_apres_delete",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 0
+  },
+  "keep": true
+ },
+ {
+  "name": "domaine_ui_arbre",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "ui",
+   "operation": "tree",
+   "params": {}
+  },
+  "expect_contains": "BoutonPoser"
+ },
+ {
+  "name": "domaine_ui_clic",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "ui",
+   "operation": "click",
+   "params": {
+    "name": "BoutonPoser"
+   }
+  },
+  "expect_json": {
+   "handled_by_slate": true
+  }
+ },
+ {
+  "name": "domaine_ui_capture",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "ui",
+   "operation": "screenshot",
+   "params": {}
+  },
+  "keep": true
+ },
+ {
+  "name": "operation_inconnue",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "input",
+   "operation": "sauter",
+   "params": {}
+  },
+  "expect_error": true,
+  "expect_contains": "start, status, cancel"
+ },
+ {
+  "name": "arret",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "stop",
+   "wait": true,
+   "timeout_seconds": 30
+  }
+ },
+ {
+  "name": "retour_reference",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Reference"
+  }
+ },
+ {
+  "name": "domaine_build_live_coding",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "build",
+   "operation": "compile",
+   "params": {}
+  },
+  "expect_contains": [
+   "\"method\":\"live_coding\"",
+   "\"result\":\"success\""
+  ],
+  "keep": true
+ }
+]
