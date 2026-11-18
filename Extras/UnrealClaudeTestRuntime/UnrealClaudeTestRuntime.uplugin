@@ -8,5 +8,6 @@
   "CreatedByURL": "https://github.com/Natfii/UnrealClaude",
   "CanContainContent": false,
   "EnabledByDefault": false,
-  "Modules": [{"Name":"UnrealClaudeTestRuntime","Type":"Runtime","LoadingPhase":"PreDefault"}]
+  "Modules": [{"Name":"UnrealClaudeTestRuntime","Type":"Runtime","LoadingPhase":"PreDefault"}],
+  "Plugins": [{"Name":"EnhancedInput","Enabled":true}]
 }

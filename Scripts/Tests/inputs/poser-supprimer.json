@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {"move": {"screen": [400, 300]}},
+    {"click": {"world": [0, 0, 0]}},
+    {"click": {"world": [300, 200, 0]}},
+    {"key": "Delete", "event": "tap"},
+    {"wheel": 1},
+    {"click": {"world": [-300, -200, 0]}},
+    {"wait": 0.3}
+  ],
+  "settle_seconds": 0.5,
+  "expect": {"tag": "UCInputPlaced", "count": 2}
+}

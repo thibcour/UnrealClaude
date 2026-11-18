@@ -15,7 +15,9 @@ param(
     [string]$ReportRoot='',
     [switch]$WithRendering,
     # Optional GPU index for -graphicsadapter (e.g. an integrated GPU); requires -WithRendering.
-    [ValidateRange(-1,7)][int]$GraphicsAdapter=-1
+    [ValidateRange(-1,7)][int]$GraphicsAdapter=-1,
+    # Lot 16: JSON steps for the built-in scenario UC.Input (simulated input), passed as -GameTestInput=.
+    [string]$InputFile=''
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -36,6 +38,7 @@ try{
     if($ProjectPath){$ProjectPath=(Resolve-Path -LiteralPath $ProjectPath).Path;if([IO.Path]::GetExtension($ProjectPath) -ne '.uproject'){throw 'ProjectPath must be a .uproject.'};$arguments+=@($ProjectPath,$Map,'-game')}
     else{$arguments+=$Map}
     $arguments+=@(('-GameTest='+$Scenario),('-Seed='+$Seed),('-SimSpeed='+$SimSpeed.ToString('R',[Globalization.CultureInfo]::InvariantCulture)),('-GameTestTimeout='+$GameTimeoutSeconds),('-GameTestReport='+$runtime),'-unattended','-nosplash','-nop4','-stdout','-FullStdOutLogOutput')
+    if($InputFile){$InputFile=(Resolve-Path -LiteralPath $InputFile).Path;$arguments+=('-GameTestInput='+$InputFile);$report.input_file=$InputFile}
     if(-not $WithRendering){$arguments+='-nullrhi'}
     if($GraphicsAdapter -ge 0){if(-not $WithRendering){throw 'GraphicsAdapter requires -WithRendering.'};$arguments+=('-graphicsadapter='+$GraphicsAdapter);$report.graphics_adapter=$GraphicsAdapter}
     $report.status='failed';$report.exit_code=1;$started=[DateTime]::UtcNow

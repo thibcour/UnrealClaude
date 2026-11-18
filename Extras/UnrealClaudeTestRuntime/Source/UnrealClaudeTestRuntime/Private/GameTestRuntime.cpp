@@ -17,4 +17,13 @@ TUniquePtr<IGameTestScenario> FGameTestRegistry::Create(const FString& Name)
 {
 	check(IsInGameThread()); auto* F = Factories().Find(Name); return F ? (*F)() : nullptr;
 }
-IMPLEMENT_MODULE(FDefaultModuleImpl, UnrealClaudeTestRuntime)
+// Lot 16: built-in scenarios (UC.Input) registered with the module.
+void RegisterBuiltInGameTests();
+void UnregisterBuiltInGameTests();
+class FUnrealClaudeTestRuntimeModule : public FDefaultModuleImpl
+{
+public:
+	virtual void StartupModule() override { RegisterBuiltInGameTests(); }
+	virtual void ShutdownModule() override { UnregisterBuiltInGameTests(); }
+};
+IMPLEMENT_MODULE(FUnrealClaudeTestRuntimeModule, UnrealClaudeTestRuntime)

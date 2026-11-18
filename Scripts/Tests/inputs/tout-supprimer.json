@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {"click": {"world": [0, 0, 0]}},
+    {"click": {"world": [200, 0, 0]}},
+    {"input_action": "IA_UCToutSupprimer", "value": 1, "seconds": 0.2},
+    {"click": {"world": [-200, 0, 0]}},
+    {"key": "K", "event": "tap", "seconds": 0.15},
+    {"wait": 0.3}
+  ],
+  "settle_seconds": 0.5,
+  "expect": {"tag": "UCInputPlaced", "count": 0}
+}
