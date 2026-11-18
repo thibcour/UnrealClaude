@@ -1,7 +1,7 @@
 # UnrealClaude
 
 > **Fork de vérification pour UE 5.7.4 et 5.8.4**, validé par de vrais essais
-> sur les deux moteurs : 292 tests C++ réussis, 7 suites MCP réelles réussies,
+> sur les deux moteurs : 294 tests C++ réussis, 7 suites MCP réelles réussies,
 > jeu empaqueté, scénarios GameTest, imports GLB/FBX.
 > [État détaillé](docs/PROGRESSION.md) · [Portage 5.8.4](PORTAGE_5.8.md)
 > · [Passation](PASSATION_CLAUDE.md)
@@ -16,6 +16,23 @@
 > Guide : [Brancher Claude Code](docs/BRANCHER_CLAUDE_CODE.md) · Nouveau jeu :
 > [modèle de projet](Templates/ProjetJeu/README.md). Les descriptions amont plus
 > bas (en anglais) décrivent le plugin d'origine.
+
+### Ce qui simplifie le travail d'une IA (lot 14)
+
+Aucun outil ni paramètre existant n'a été renommé ou retiré ; tout ce qui suit
+s'ajoute. Détails et mesures : [résultats du lot 14](docs/LOT14_RESULTATS.md).
+
+| Ajout | Effet |
+|---|---|
+| `wait: true` (+ `timeout_seconds`) sur `play_session`, `capture_board`, `benchmark_scene`, `automation_run` | un seul appel renvoie le résultat final ; le mode reçu + `status` reste disponible |
+| `detail: "court"` (par défaut) ou `"complet"` sur `blueprint_text` read, `asset_text`, `blueprint_query` get_nodes | réponses courtes : la lecture d'un Blueprint vide passe de 16 500–23 900 à ~570 caractères |
+| `asset_path` partout (alias de `blueprint_path` / `object_path`) ; `create` accepte `asset_path` seul | un seul nom de chemin à retenir |
+| `spawn_actor` : `mesh` et `material` ; le nom demandé devient aussi le libellé | un objet visible en un appel |
+| `unreal_batch` | plusieurs spawn / set_property / move / delete en une transaction annulable ; un échec annule tout et nomme l'action fautive |
+| `capture_board` : vue `{actor_name, angle: dessus\|face\|cote\|trois_quarts}` et `same_as: <request_id>` | cadrer un objet sans calculer de coordonnées ; avant/après au cadrage identique (`pairs`) |
+| `unreal_save_level` | enregistrer le niveau ouvert |
+| `unreal_get_ue_context { tool: "<nom>" }` | aide complète d'un outil (la liste d'outils est passée de 31 678 à 14 555 caractères) |
+| erreurs actionnables | ex. « operation manquante : export, read, manifest, export_all » |
 
 ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.7-313131?style=flat&logo=unrealengine&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat&logo=c%2B%2B&logoColor=white)

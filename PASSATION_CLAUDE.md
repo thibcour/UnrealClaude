@@ -1,14 +1,26 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 18 novembre 2026, après le lot 12 (usage réel avec Claude Code).**
+**Point de reprise : 18 novembre 2026, après le lot 14 (défauts vus par Claude corrigés, usage IA simplifié).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
 
 ## 0. État actuel (à lire d'abord)
 
-- **Tous les lots 0 à 12 et le portage 5.8.4 sont faits et vérifiés** par de vrais
+- **Tous les lots 0 à 14 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 14** (docs/LOT14_RESULTATS.md) : défauts de l'essai de Claude corrigés
+  (maillage visible et relu, 2 s → ~32 ms par action, contexte projet, journal
+  actif, node_id des évènements, alias `asset_path`, libellé = nom) ; accents non
+  reproduits (contrôle automatique ajouté). Ajouts : `wait:true`, `detail`
+  court|complet, liste d'outils ~14 600 car. (aide via `unreal_get_ue_context
+  {tool}`), erreurs actionnables, `spawn_actor` mesh/material, `unreal_batch`,
+  cadrage `actor_name`+`angle` et `same_as`, `unreal_save_level`, carte de
+  référence éclairée (`UCFixture.LightReferenceMap`). Rejouer une session
+  mesurée : `Scripts\Tests\Run-McpSession.ps1 … -Culture fr` (voir le doc).
+  Suite C++ : **294 tests attendus** (`Tests\ExpectedAutomationTests.txt`).
+  Suite Refusal : définir `$env:UC_MODEL_FIXTURES` (dossier
+  `lot0-validation\model-fixtures`) avant de la lancer.
 - **Dépôts privés** : `origin` = github.com/thibcour/UnrealClaude (branche master),
   `upstream` = Natfii/UnrealClaude. Sous-module `UnrealClaude/Resources/mcp-bridge` :
   `origin` = thibcour/ue5-mcp-bridge, `upstream` = Natfii. L'historique publié sur
