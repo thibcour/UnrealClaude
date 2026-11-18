@@ -8,7 +8,9 @@ Chaque point n'est poussé sur `origin` qu'une fois vérifié. Les preuves sont 
 |---|---|
 | Q1 — entrées simulées (partie dans l'éditeur et jeu empaqueté) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
 | Q2 — interface (UMG) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
-| Q3 à Q11 | voir les sections suivantes |
+| Q3 — compilation C++ depuis le pont | **Vérifié en partie** (5.8.4) : erreurs et compilation vérifiées par Live Coding et par UBT ; exécution du code rechargé **non vérifiée** |
+| Q4 à Q11 | **Non commencés** : arrêt après Q3 à la demande de l’utilisateur, à reprendre plus tard |
+| Revérification 5.7.4, suites complètes, paquets final57/final58 | **À faire** à la fin du lot (voir « Reste à faire ») |
 
 ## Q1 — Entrées simulées pendant une partie
 
@@ -127,3 +129,84 @@ Test C++ `UnrealClaude.Input.StepValidation` (298 tests attendus).
 - La taille demandée dans le Widget Blueprint est mise à l'échelle par la règle DPI
   du projet ; `tree` donne les pixels réellement obtenus (420 × 260 conçus
   → 214 × 132 dans un viewport de 1013 × 550).
+
+## Q3 — Compilation C++ depuis le pont
+
+**Ce qui existe**
+- **Outil `unreal_compile_cpp`** (nouveau), le même nom dans les deux cas :
+  - **éditeur ouvert** : compilation par **Live Coding**. L’outil l’active pour la
+    session si besoin, attend la fin, puis renvoie :
+    - `result` : `success`, `no_changes`, `failure`, `cancelled`… ;
+    - `reloaded` : vrai seulement si Live Coding annonce le correctif appliqué ;
+    - `diagnostics` : liste `{file, line, column, severity, code, message}`, lue
+      dans le journal d’UBT (`%LOCALAPPDATA%\UnrealBuildTool\Log.txt`) ;
+    - `ubt_result` : la ligne « Result: » d’UBT ;
+    - `reason` quand UBT refuse la compilation Live Coding (limite d’actions, voir
+      plus bas).
+  - **éditeur fermé** : c’est le pont lui-même qui lance **UBT** (`Build.bat
+    <Projet>Editor Win64 Development -Project=…`). Il ne compile que le projet
+    auquel il appartient : variable `UNREAL_PROJECT`, sinon le `.uproject` trouvé
+    en remontant les dossiers. Le moteur vient de `UNREAL_ENGINE_ROOT`, sinon de
+    l’installation du Launcher. Les arguments sont fixes ; rien d’autre n’est
+    exécuté. Le résultat a la même forme (`method:"ubt"`, `reloaded:false` : le
+    nouveau code sera chargé au prochain lancement de l’éditeur).
+  - La sortie du compilateur est lue en UTF-8 (`chcp 65001`) : les messages
+    français gardent leurs accents.
+- **Outils de test** :
+  - étape `#edit_file` du lanceur de sessions `Mcp-Session.mjs` (remplace un texte
+    exact dans un fichier : poser puis retirer une erreur volontaire) ;
+  - option `-LiveCoding` de `Run-McpSession.ps1` (l’éditeur n’est pas lancé avec
+    `-NoLiveCoding`).
+- **Projet de vérification** : la cible éditeur désactive l’unity adaptatif
+  (`bUseAdaptiveUnityBuild = false`). Sans cela, modifier un fichier le sortait de
+  son groupe unity : UBT demandait 109 actions, plus que la limite de Live Coding
+  (100), et Live Coding répondait seulement « cancelled ». L’outil donne maintenant
+  la raison (`reason`) dans ce cas.
+
+**Preuves réelles (5.8.4)**
+
+| Étape | Résultat |
+|---|---|
+| Live Coding, éditeur ouvert, code propre | `success` (≈ 60 s) |
+| Erreur volontaire `int ErreurVolontaire = ;` posée à la ligne 93 de `InputTestFixture.cpp` | `failure`, `reloaded:false`, diagnostic : fichier `InputTestFixture.cpp`, ligne 93, colonne 25, code C2059, « erreur de syntaxe : ';' » |
+| Erreur retirée, message du journal modifié | `success`, `reloaded:true` ; journal de l’éditeur : « Live coding succeeded » |
+| Éditeur fermé, même erreur, UBT lancé par le pont | échec, `method:"ubt"`, code de sortie 6, même diagnostic (ligne 93, colonne 25, C2059) |
+| Erreur retirée, UBT | `success` : « Result: Succeeded » ; texte du compilateur sans caractère cassé |
+
+Les preuves sont dans :
+- `58-q3-livecoding/session-20261118-204627/` : `session.json`, `editor.log` ;
+- `ubt-q3/session.json` : 5 étapes réussies.
+
+Le fichier du projet de test est remis dans son état d’origine à la fin de chaque
+session.
+
+**Non vérifié : l’exécution du code rechargé.** Après un `success` de Live Coding,
+la session lance une partie et vérifie que le **nouveau** message du journal
+apparaît. Il n’apparaît pas : la partie exécute encore l’ancien code. Cela a été
+essayé avec deux fonctions différentes, avec le même résultat (étape
+`journal_code_recharge` en échec dans la preuve). La cause n’est pas trouvée :
+peut-être l’éditeur lancé hors écran (`-RenderOffScreen`), ou la façon dont Live
+Coding remplace les fonctions. C’est pourquoi `reloaded_note` dit : « Live Coding
+annonce le correctif appliqué (son propre résultat ; l’exécution du nouveau code
+n’est pas vérifiée par l’outil) ». Pour être sûr que le nouveau code tourne, fermer
+l’éditeur, compiler par UBT (même outil), puis relancer l’éditeur.
+
+**Limites**
+- Une compilation Live Coding dure environ une minute sur cette machine. Une
+  compilation UBT sans changement dure quelques secondes.
+- Live Coding ne prend pas en compte les changements de structure (nouvelles
+  propriétés, nouvelles classes) : il faut alors fermer l’éditeur et compiler par
+  UBT.
+- Si UBT tourne déjà pour ce projet, le pont attend son tour (`-WaitMutex`).
+
+## Reste à faire (arrêt demandé après Q3)
+
+- Q4 (scène JSON et simulation), Q5 (paysage et végétation), Q6 (tableau de
+  maquettes), Q7 (import en lot), Q8 (compilation des matériaux), Q9 (DataTables),
+  Q10 (taille du paquet), Q11 (captures dans le jeu empaqueté) : non commencés.
+- Revérification 5.7.4 de Q1 à Q3 :
+  - créer la carte InputTest dans le projet 5.7 ;
+  - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.
+- Suites complètes (298 tests C++ attendus, suites MCP) sur les deux moteurs.
+- Paquets final57 et final58 refaits.
+- Contrôle de la taille de la liste d’outils (moins de 16 000 caractères).

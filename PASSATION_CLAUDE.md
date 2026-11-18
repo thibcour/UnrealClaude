@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 18 novembre 2026, après le lot 15 (mesures de performance fiables et comparables).**
+**Point de reprise : 18 novembre 2026, lot 16 en cours : Q1 à Q3 faits, arrêt demandé par l'utilisateur avant Q4.**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,6 +9,25 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 16, en cours** (docs/LOT16_RESULTATS.md, section « Reste à faire ») :
+  - **Q1 vérifié (5.8.4)** : `simulate_input` (PIE), scénario `UC.Input` du jeu
+    empaqueté (`RunGameTest.ps1 -InputFile`), `get_level_actors world:"pie"`.
+    Noyau commun `UCInputCore.h` dans les deux plugins (contrôlé par
+    `Check-PerfCoreSync.ps1`). Carte de test `/Game/Maps/InputTest`
+    (`UCFixture.CreateInputTestMap`, créée en 5.8 seulement pour l'instant).
+  - **Q2 vérifié (5.8.4)** : `widget_blueprint` et `ui` (arbre, clic, saisie,
+    capture avec interface). `/Game/UI/WBP_UCTest` existe dans le projet 5.8.
+  - **Q3 vérifié en partie (5.8.4)** : `compile_cpp` (Live Coding éditeur ouvert ;
+    UBT lancé par le pont éditeur fermé, `UNREAL_PROJECT`/`UNREAL_ENGINE_ROOT`).
+    Erreurs à la bonne ligne prouvées par les deux voies. **L'exécution du code
+    rechargé par Live Coding n'est pas prouvée** (la partie garde l'ancien code).
+    Le projet de test désactive `bUseAdaptiveUnityBuild` dans sa cible éditeur
+    (limite de 100 actions de Live Coding) ; ce `Target.cs` n'est copié que dans
+    le projet 5.8. Outils de test : étape `#edit_file` de `Mcp-Session.mjs`,
+    `Run-McpSession.ps1 -LiveCoding`. Passer à `Mcp-Session.mjs` un chemin
+    **absolu** du pont.
+  - **À faire** : Q4 à Q11 ; revérification 5.7.4 ; suites complètes (**298 tests
+    C++ attendus**) ; paquets final57/final58 ; liste d'outils < 16 000 caractères.
 - **Lot 15** (docs/LOT15_RESULTATS.md) : `benchmark_scene` mesure aussi le jeu
   empaqueté (`target:"package"` ou `Scripts\RunGameBench.ps1`, compagnon
   `-GameBench`), avec `width`/`height`/`quality` relus, `runs`, `operation:"compare"`

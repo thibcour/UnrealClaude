@@ -49,6 +49,20 @@ s'ajoute. Détails et mesures : [résultats du lot 14](docs/LOT14_RESULTATS.md).
 | `memory` | mémoire vidéo utilisée et budget (DXGI), mémoire du processus (moyenne, pic), textures en streaming |
 | `stat_unit: true` | contrôle croisé avec `stat unit` dans le même rapport |
 
+### Tester un jeu comme un joueur, interface, compilation C++ (lot 16, en cours)
+
+Points Q1 à Q3 faits ; Q4 à Q11 à venir. Détails, preuves et limites :
+[résultats du lot 16](docs/LOT16_RESULTATS.md).
+
+| Ajout | Effet |
+|---|---|
+| `unreal_simulate_input` | touches, clics (pixel ou point du monde), molette, souris, actions Enhanced Input, envoyés au viewport de la partie en cours comme un vrai périphérique |
+| scénario GameTest `UC.Input` (`Scripts\RunGameTest.ps1 -InputFile <json>`) | les mêmes étapes dans le **jeu empaqueté**, avec un résultat attendu (étiquette, nombre d'objets) |
+| `get_level_actors` avec `world: "pie"` | liste des acteurs de la partie en cours |
+| `unreal_widget_blueprint` | créer et modifier un Widget Blueprint (texte, bouton, image, champ, boîtes, ancrages…), compilé et enregistré à chaque étape |
+| `unreal_ui` | pendant la partie : arbre des widgets avec leurs pixels, clic et saisie de texte par le nom, capture du jeu **avec** son interface |
+| `unreal_compile_cpp` | compile le C++ : Live Coding si l'éditeur est ouvert, UBT par le pont s'il est fermé ; erreurs `{file, line, column, code, message}` ; dit si Live Coding annonce le code rechargé (exécution du nouveau code non vérifiée, voir le doc) |
+
 ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.7-313131?style=flat&logo=unrealengine&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat&logo=c%2B%2B&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Win64%20%7C%20Linux%20%7C%20Mac-0078D6?style=flat&logo=windows&logoColor=white)
