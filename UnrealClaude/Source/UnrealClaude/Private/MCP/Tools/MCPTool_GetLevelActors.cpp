@@ -16,6 +16,14 @@ FMCPToolResult FMCPTool_GetLevelActors::Execute(const TSharedRef<FJsonObject>& P
 	{
 		return Error.GetValue();
 	}
+	// Lot 16: world "pie" lists the running game's actors (e.g. objects spawned by play).
+	FString WorldName = TEXT("editor"); Params->TryGetStringField(TEXT("world"), WorldName);
+	if (WorldName.Equals(TEXT("pie"), ESearchCase::IgnoreCase))
+	{
+		if (!GEditor->PlayWorld) return FMCPToolResult::Error(TEXT("world pie : aucune partie en cours"));
+		World = GEditor->PlayWorld;
+	}
+	else if (!WorldName.Equals(TEXT("editor"), ESearchCase::IgnoreCase)) return FMCPToolResult::Error(TEXT("world : editor (défaut) ou pie"));
 
 	FString ClassFilter;
 	Params->TryGetStringField(TEXT("class_filter"), ClassFilter);

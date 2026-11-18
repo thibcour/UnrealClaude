@@ -26,6 +26,7 @@ public:
 			"Returns: Array of actors. Use offset/limit for pagination on large levels."
 		);
 		Info.Parameters = {
+			FMCPToolParameter(TEXT("world"), TEXT("string"), TEXT("editor (default) or pie: actors of the running game"), false),
 			FMCPToolParameter(TEXT("class_filter"), TEXT("string"), TEXT("Optional class name to filter actors (e.g., 'StaticMeshActor', 'PointLight')"), false),
 			FMCPToolParameter(TEXT("name_filter"), TEXT("string"), TEXT("Optional substring to filter actors by name"), false),
 			FMCPToolParameter(TEXT("include_hidden"), TEXT("boolean"), TEXT("Include hidden actors in results"), false, TEXT("false")),

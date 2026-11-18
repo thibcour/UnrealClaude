@@ -22,6 +22,7 @@
 #include "MCP/MCPParamHelp.h"
 #include "Tools/MCPTool_Batch.h"
 #include "Tools/MCPTool_SaveLevel.h"
+#include "Tools/MCPTool_SimulateInput.h"
 #include "Tools/MCPTool_Diagnostics.h"
 #include "Tools/MCPTool_CaptureBoard.h"
 #include "Tools/MCPTool_Benchmark.h"
@@ -98,6 +99,7 @@ void FMCPToolRegistry::RegisterBuiltinTools()
 	RegisterTool(MakeShared<FMCPTool_AssetText>());
 	RegisterTool(MakeShared<FMCPTool_Batch>(this));
 	RegisterTool(MakeShared<FMCPTool_SaveLevel>());
+	RegisterTool(MakeShared<FMCPTool_SimulateInput>());
 	RegisterTool(MakeShared<FMCPTool_Diagnostics>());
 	RegisterTool(MakeShared<FMCPTool_CaptureBoard>(MakeShared<FCaptureBoardService>(VerificationActivity)));
 	RegisterTool(MakeShared<FMCPTool_Benchmark>(MakeShared<FBenchmarkService>(VerificationActivity), MakeShared<FPackagedBenchRunner>(VerificationActivity)));
@@ -235,7 +237,7 @@ FMCPToolResult FMCPToolRegistry::ExecuteTool(const FString& ToolName, const TSha
 		UnrealClaudeParamHelp::ApplyAliases(Info, ToolName, Params);
 		FMCPToolResult R = Tool->Execute(Params);
 		UnrealClaudeParamHelp::ExplainError(Info, Params, R);
-		if (!Tool->GetInfo().Annotations.bReadOnlyHint && TextService && ToolName != TEXT("capture_board") && ToolName != TEXT("benchmark_scene") && ToolName != TEXT("play_session") && ToolName != TEXT("automation_run"))
+		if (!Tool->GetInfo().Annotations.bReadOnlyHint && TextService && ToolName != TEXT("capture_board") && ToolName != TEXT("benchmark_scene") && ToolName != TEXT("play_session") && ToolName != TEXT("automation_run") && ToolName != TEXT("simulate_input"))
 		{
 			const auto Errors = TextService->Flush(true);
 			for (const FString& E : Errors) R.Warnings.Add(TEXT("Blueprint text export failed: ") + E);

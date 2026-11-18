@@ -1,4 +1,4 @@
-# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 297 names; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter). One per line; lines starting with # are ignored.
+# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 298 names; lot 16 adds Input.StepValidation; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter). One per line; lines starting with # are ignored.
 UnrealClaude.Blueprint.BatchPrevalidation
 UnrealClaude.Blueprint.EmptyAndReadonlyDefaults
 UnrealClaude.Blueprint.FailedBatchRestoresSource
@@ -37,6 +37,7 @@ UnrealClaude.ClipboardImage.StreamJson.ParseFailureReturnsErrorMessage
 UnrealClaude.ClipboardImage.StreamJson.ParseResultMessage
 UnrealClaude.Diagnostics.CppLog
 UnrealClaude.Diagnostics.CrashContext
+UnrealClaude.Input.StepValidation
 UnrealClaude.MCP.ParamHelp.Aliases
 UnrealClaude.MCP.ParamHelp.ExplainError
 UnrealClaude.MCP.ParamValidator.SanitizeString.strips $, (, and )
@@ -52,11 +53,11 @@ UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '$'
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '&'
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '*'
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing ';'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '<'
+UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '>'
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '?'
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '|'
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '~'
-UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '<'
-UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing '>'
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing a backtick
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing braces
 UnrealClaude.MCP.ParamValidator.ValidateActorName.rejects.a name containing brackets
@@ -86,12 +87,12 @@ UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining a
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks backtick escapes
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks pipe chaining
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks command chaining and shell escapes.blocks semicolon chaining
-UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks commands by prefix
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'crash'
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'exit'
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'forcecrash'
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'quit'
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks 'shutdown'
+UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.blocks commands by prefix
 UnrealClaude.MCP.ParamValidator.ValidateConsoleCommand.blocks dangerous commands.is case-insensitive for blocked commands
 UnrealClaude.MCP.ParamValidator.ValidateNumericValue.accepts a negative finite value
 UnrealClaude.MCP.ParamValidator.ValidateNumericValue.accepts a positive finite value
@@ -189,7 +190,6 @@ UnrealClaude.MCP.Tools.AssetReferencers.GetInfo
 UnrealClaude.MCP.Tools.AssetReferencers.MissingAssetPath
 UnrealClaude.MCP.Tools.AssetReferencers.NonExistentAsset
 UnrealClaude.MCP.Tools.AssetReferencers.PathValidation
-UnrealClaude.MCP.Tools.Assets.ToolAnnotationsCorrect
 UnrealClaude.MCP.Tools.AssetSearch.AssetTypeAlias
 UnrealClaude.MCP.Tools.AssetSearch.CanonicalBeatsAlias
 UnrealClaude.MCP.Tools.AssetSearch.ClassNameResolution
@@ -205,6 +205,7 @@ UnrealClaude.MCP.Tools.AssetSearch.SearchTermAlias
 UnrealClaude.MCP.Tools.AssetSearch.SearchWithClassFilter
 UnrealClaude.MCP.Tools.AssetSearch.SearchWithNamePattern
 UnrealClaude.MCP.Tools.AssetSearch.UnknownParamWarning
+UnrealClaude.MCP.Tools.Assets.ToolAnnotationsCorrect
 UnrealClaude.MCP.Tools.BlueprintModify.GetInfo
 UnrealClaude.MCP.Tools.BlueprintQuery.GetInfo
 UnrealClaude.MCP.Tools.BlueprintQuery.MissingRequiredParams
