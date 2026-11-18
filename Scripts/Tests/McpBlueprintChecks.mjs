@@ -31,10 +31,14 @@ export async function run({ call, check, assert, projectRoot, reportRoot }) {
     return { variable: 'FixtureCount', binary_saved: false };
   });
   await check('MCP can read a newly edited Blueprint before its first binary save', async () => {
-    const r = await call('blueprint_text', { operation: 'read', asset_path: object });
+    const r = await call('blueprint_text', { operation: 'read', asset_path: object, detail: 'complet' });
     assert(!r.error && r.data.matches_binary === false && r.data.saved_snapshot === false &&
       r.data.snapshot.snapshot_state === 'unsaved' && r.data.snapshot.variables.some(v => v.name === 'FixtureCount'), r.text);
-    return { state: r.data.snapshot.snapshot_state, matches_binary: r.data.matches_binary };
+    // Default short form (lot 14): summary with the same variable, much smaller.
+    const c = await call('blueprint_text', { operation: 'read', asset_path: object });
+    assert(!c.error && c.data.detail === 'court' && c.data.snapshot_state === 'unsaved' &&
+      c.data.summary.variables.some(v => v.startsWith('FixtureCount')) && c.text.length < r.text.length / 4, c.text);
+    return { state: r.data.snapshot.snapshot_state, matches_binary: r.data.matches_binary, chars_complet: r.text.length, chars_court: c.text.length };
   });
   await check('Explicit asset save binds text to the actual binary hash', async () => {
     await tool('asset', 'save_asset', { asset_path: object });
@@ -44,7 +48,7 @@ export async function run({ call, check, assert, projectRoot, reportRoot }) {
     return { file, sidecar, hash };
   });
   await check('MCP can read the saved Blueprint source', async () => {
-    const r = await call('blueprint_text', { operation: 'read', asset_path: object });
+    const r = await call('blueprint_text', { operation: 'read', asset_path: object, detail: 'complet' });
     assert(!r.error && r.data.matches_binary && r.data.saved_snapshot &&
       r.data.snapshot.variables.some(v => v.name === 'FixtureCount'), r.text);
     return { matches_binary: r.data.matches_binary, saved_snapshot: r.data.saved_snapshot };

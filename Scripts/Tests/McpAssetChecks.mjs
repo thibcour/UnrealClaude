@@ -71,11 +71,17 @@ export async function run({ call, check, assert, projectRoot, reportRoot, engine
   });
 
   await check('Loaded component properties match the level text', async () => {
-    const r = await call('asset_text', { operation: 'properties', object_path: cubeComponent.object_path });
+    const r = await call('asset_text', { operation: 'properties', object_path: cubeComponent.object_path, detail: 'complet' });
     assert(!r.error && r.data.object_path === cubeComponent.object_path && r.data.class === cubeComponent.class, r.text);
     assert(JSON.stringify(r.data.properties.StaticMesh) === JSON.stringify(cubeComponent.properties.StaticMesh) &&
       JSON.stringify(r.data.properties.RelativeScale3D) === JSON.stringify(cubeComponent.properties.RelativeScale3D), 'Properties differ from export');
-    return { object_path: r.data.object_path, property_count: Object.keys(r.data.properties).length };
+    // Default short form (lot 14): only values that differ from the class defaults.
+    const c = await call('asset_text', { operation: 'properties', object_path: cubeComponent.object_path });
+    assert(!c.error && JSON.stringify(c.data.properties.StaticMesh) === JSON.stringify(cubeComponent.properties.StaticMesh) &&
+      c.data.properties_total === Object.keys(r.data.properties).length &&
+      Object.keys(c.data.properties).length < Object.keys(r.data.properties).length && c.text.length < r.text.length, 'Short properties form');
+    return { object_path: r.data.object_path, property_count: Object.keys(r.data.properties).length,
+      short_count: Object.keys(c.data.properties).length, chars_complet: r.text.length, chars_court: c.text.length };
   });
 
   await check('Repeated level export is byte-identical', async () => {

@@ -1,0 +1,780 @@
+[
+ {
+  "name": "outils_bruts",
+  "tool": "#raw_tools"
+ },
+ {
+  "name": "liste_outils",
+  "tool": "#list_tools"
+ },
+ {
+  "name": "doc_outil",
+  "tool": "unreal_get_ue_context",
+  "args": {
+   "tool": "capture_board"
+  },
+  "expect_contains": [
+   "same_as",
+   "actor_name"
+  ]
+ },
+ {
+  "name": "doc_routeur",
+  "tool": "unreal_get_ue_context",
+  "args": {
+   "tool": "ue"
+  },
+  "expect_contains": "create takes package_path + blueprint_name"
+ },
+ {
+  "name": "contexte_projet",
+  "tool": "unreal_get_project_context",
+  "args": {},
+  "keep": true,
+  "expect_contains": "Reference"
+ },
+ {
+  "name": "pose_colonne",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Script/Engine.StaticMeshActor",
+   "name": "Essai_Colonne",
+   "location": {
+    "x": 0,
+    "y": 300,
+    "z": 100
+   }
+  },
+  "keep": true,
+  "expect_contains": "Essai_Colonne"
+ },
+ {
+  "name": "maillage_cylindre",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "property": "StaticMeshComponent.StaticMesh",
+   "value": "/Engine/BasicShapes/Cylinder.Cylinder"
+  },
+  "keep": true
+ },
+ {
+  "name": "lecture_valeur_refusee",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "property": "StaticMeshComponent.StaticMesh",
+   "value": "/Engine/BasicShapes/NExistePas.NExistePas"
+  },
+  "expect_error": true
+ },
+ {
+  "name": "pose_mesh_un_appel",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "mesh": "/Engine/BasicShapes/Cone.Cone",
+   "name": "Essai_Cone",
+   "location": {
+    "x": 300,
+    "y": 300,
+    "z": 100
+   }
+  },
+  "keep": true,
+  "expect_contains": "Cone"
+ },
+ {
+  "name": "capture_avec",
+  "tool": "unreal_capture_board",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "width": 640,
+   "height": 360,
+   "views": [
+    {
+     "actor_name": "Essai_Colonne",
+     "angle": "dessus"
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "eloigner_colonne",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": 5000,
+    "y": 5000,
+    "z": 100
+   }
+  }
+ },
+ {
+  "name": "capture_sans",
+  "tool": "unreal_capture_board",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "same_as": "{{capture_avec.request_id}}"
+  },
+  "expect_json": {
+   "completed": true,
+   "same_as": "{{capture_avec.request_id}}",
+   "width": 640
+  },
+  "expect_contains": "pairs",
+  "keep": true
+ },
+ {
+  "name": "capture_sans_2",
+  "tool": "unreal_capture_board",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "same_as": "{{capture_avec.request_id}}"
+  },
+  "expect_json": {
+   "completed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "remettre_colonne",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": 0,
+    "y": 300,
+    "z": 100
+   }
+  }
+ },
+ {
+  "name": "colonne_visible",
+  "tool": "#pixels",
+  "args": {
+   "with": "{{capture_avec.images.0.file}}",
+   "without": "{{capture_sans.images.0.file}}"
+  }
+ },
+ {
+  "name": "controle_negatif",
+  "tool": "#pixels",
+  "expect_visible": false,
+  "args": {
+   "with": "{{capture_sans.images.0.file}}",
+   "without": "{{capture_sans_2.images.0.file}}"
+  }
+ },
+ {
+  "name": "modif_01",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": 1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_02",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": -1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_03",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": 1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_04",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": -1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_05",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": 1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_06",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": -1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_07",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": 1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_08",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": -1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_09",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": 1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_10",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "location": {
+    "x": -1,
+    "y": 0,
+    "z": 0
+   },
+   "relative": true
+  }
+ },
+ {
+  "name": "modif_11",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "property": "StaticMeshComponent.bCastDynamicShadow",
+   "value": true
+  }
+ },
+ {
+  "name": "modif_12",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "property": "StaticMeshComponent.bCastDynamicShadow",
+   "value": true
+  }
+ },
+ {
+  "name": "modif_13",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "property": "StaticMeshComponent.bCastDynamicShadow",
+   "value": true
+  }
+ },
+ {
+  "name": "modif_14",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "property": "StaticMeshComponent.bCastDynamicShadow",
+   "value": true
+  }
+ },
+ {
+  "name": "modif_15",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Essai_Colonne",
+   "property": "StaticMeshComponent.bCastDynamicShadow",
+   "value": true
+  }
+ },
+ {
+  "name": "modif_16",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Script/Engine.PointLight",
+   "name": "Essai_Lampe_A",
+   "location": {
+    "x": 0,
+    "y": 300,
+    "z": 400
+   }
+  }
+ },
+ {
+  "name": "modif_17",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Script/Engine.PointLight",
+   "name": "Essai_Lampe_B",
+   "location": {
+    "x": 100,
+    "y": 300,
+    "z": 400
+   }
+  }
+ },
+ {
+  "name": "modif_18",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Essai_Lampe_A",
+   "property": "PointLightComponent.Intensity",
+   "value": 8000
+  }
+ },
+ {
+  "name": "modif_19",
+  "tool": "unreal_delete_actors",
+  "args": {
+   "actor_names": [
+    "Essai_Lampe_B"
+   ]
+  }
+ },
+ {
+  "name": "modif_20",
+  "tool": "unreal_delete_actors",
+  "args": {
+   "actor_names": [
+    "Essai_Lampe_A"
+   ]
+  }
+ },
+ {
+  "name": "erreur_sans_operation",
+  "tool": "unreal_blueprint_text",
+  "args": {},
+  "expect_error": true,
+  "keep": true,
+  "expect_contains": "operation manquante"
+ },
+ {
+  "name": "erreur_operation_inconnue",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "lire"
+  },
+  "expect_error": true,
+  "expect_contains": "inconnue"
+ },
+ {
+  "name": "lot_ok",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "essai lot 14",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Cube.Cube",
+     "name": "Essai_Lot_A",
+     "location": {
+      "x": 600,
+      "y": 0,
+      "z": 100
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Essai_Lot_A",
+     "property": "StaticMeshComponent.bCastDynamicShadow",
+     "value": false
+    },
+    {
+     "action": "move",
+     "actor_name": "Essai_Lot_A",
+     "location": {
+      "x": 650,
+      "y": 0,
+      "z": 100
+     }
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 3,
+   "undoable_as_one_step": true
+  },
+  "keep": true
+ },
+ {
+  "name": "lot_echec",
+  "tool": "unreal_batch",
+  "args": {
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Cube.Cube",
+     "name": "Essai_Lot_B",
+     "location": {
+      "x": 800,
+      "y": 0,
+      "z": 100
+     }
+    },
+    {
+     "action": "move",
+     "actor_name": "Essai_Lot_A",
+     "location": {
+      "x": 900,
+      "y": 0,
+      "z": 100
+     }
+    },
+    {
+     "action": "move",
+     "actor_name": "NExistePas_Lot14",
+     "location": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "Action 2",
+   "Tout le lot a été annulé",
+   "\"restored\":true"
+  ],
+  "keep": true
+ },
+ {
+  "name": "lot_echec_verif",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "name_filter": "Essai_Lot_",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 1,
+   "actors.0.location.x": 650
+  },
+  "keep": true
+ },
+ {
+  "name": "bp_creer_alias",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "create",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_EssaiLot14",
+    "parent_class": "/Script/Engine.Actor"
+   }
+  },
+  "keep": true,
+  "expect_contains": "BP_EssaiLot14"
+ },
+ {
+  "name": "bp_noeuds",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "get_nodes",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_EssaiLot14"
+   }
+  },
+  "keep": true,
+  "expect_json": {}
+ },
+ {
+  "name": "bp_print",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "add_node",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_EssaiLot14",
+    "node_type": "PrintString",
+    "pos_x": 300,
+    "pos_y": 0
+   }
+  },
+  "keep": true
+ },
+ {
+  "name": "bp_texte_bonjour",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "set_pin_value",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_EssaiLot14",
+    "node_id": "{{bp_print.node_id}}",
+    "pin_name": "InString",
+    "pin_value": "Bonjour"
+   }
+  }
+ },
+ {
+  "name": "bp_relier_par_id",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "connect_pins",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_EssaiLot14",
+    "source_node_id": "{{bp_noeuds.nodes.0.node_id}}",
+    "source_pin": "then",
+    "target_node_id": "{{bp_print.node_id}}",
+    "target_pin": "execute"
+   }
+  },
+  "keep": true
+ },
+ {
+  "name": "bp_compiler_alias",
+  "tool": "unreal_verification_diagnostics",
+  "args": {
+   "operation": "blueprint_compile",
+   "asset_path": "/Game/McpVerification/BP_EssaiLot14"
+  },
+  "keep": true
+ },
+ {
+  "name": "bp_sauver",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "asset",
+   "operation": "save_asset",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_EssaiLot14"
+   }
+  }
+ },
+ {
+  "name": "bp_exporter",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "export",
+   "asset_path": "/Game/McpVerification/BP_EssaiLot14.BP_EssaiLot14"
+  }
+ },
+ {
+  "name": "bp_lire_court",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "read",
+   "asset_path": "/Game/McpVerification/BP_EssaiLot14.BP_EssaiLot14"
+  },
+  "expect_json": {
+   "detail": "court"
+  },
+  "keep": true,
+  "expect_contains": [
+   "ReceiveBeginPlay",
+   "-> n"
+  ]
+ },
+ {
+  "name": "bp_lire_complet",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "read",
+   "asset_path": "/Game/McpVerification/BP_EssaiLot14.BP_EssaiLot14",
+   "detail": "complet"
+  },
+  "expect_json": {
+   "detail": "complet"
+  }
+ },
+ {
+  "name": "bp_noeuds_complet",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "get_nodes",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_EssaiLot14",
+    "detail": "complet"
+   }
+  }
+ },
+ {
+  "name": "bp_poser",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Game/McpVerification/BP_EssaiLot14.BP_EssaiLot14_C",
+   "name": "Essai_Bonjour",
+   "location": {
+    "x": 0,
+    "y": 0,
+    "z": 300
+   }
+  }
+ },
+ {
+  "name": "partie",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "partie_attente",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "wait",
+   "seconds": 3,
+   "time_mode": "real",
+   "wait": true,
+   "timeout_seconds": 20
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "partie_arret",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "stop",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "journal_bonjour",
+  "tool": "unreal_get_output_log",
+  "args": {
+   "lines": 4000,
+   "filter": "Bonjour"
+  },
+  "keep": true,
+  "expect_contains": "LogBlueprintUserMessages: [Essai_Bonjour] Bonjour"
+ },
+ {
+  "name": "journal_accents",
+  "tool": "unreal_get_output_log",
+  "args": {
+   "lines": 300
+  },
+  "expect_contains": [
+   "Serveur connecté"
+  ]
+ },
+ {
+  "name": "texte_asset_alias",
+  "tool": "unreal_asset_text",
+  "args": {
+   "operation": "properties",
+   "asset_path": "/Game/McpVerification/BP_EssaiLot14.BP_EssaiLot14"
+  }
+ },
+ {
+  "name": "texte_asset_complet",
+  "tool": "unreal_asset_text",
+  "args": {
+   "operation": "properties",
+   "asset_path": "/Game/McpVerification/BP_EssaiLot14.BP_EssaiLot14",
+   "detail": "complet"
+  }
+ },
+ {
+  "name": "nettoyage_acteurs",
+  "tool": "unreal_delete_actors",
+  "args": {
+   "actor_names": [
+    "Essai_Colonne",
+    "Essai_Cone",
+    "Essai_Bonjour",
+    "Essai_Lot_A"
+   ]
+  }
+ },
+ {
+  "name": "nettoyage_bp",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "asset",
+   "operation": "delete",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_EssaiLot14"
+   }
+  }
+ },
+ {
+  "name": "enregistrer_niveau",
+  "tool": "unreal_save_level",
+  "args": {},
+  "expect_json": {
+   "dirty_after": false
+  },
+  "keep": true
+ }
+]

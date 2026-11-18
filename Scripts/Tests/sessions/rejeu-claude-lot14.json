@@ -1,0 +1,376 @@
+[
+ {
+  "name": "outils",
+  "tool": "#list_tools"
+ },
+ {
+  "name": "etat",
+  "tool": "unreal_status",
+  "args": {},
+  "expect_contains": "connected"
+ },
+ {
+  "name": "contexte_projet",
+  "tool": "unreal_get_project_context",
+  "args": {},
+  "expect_contains": "Reference"
+ },
+ {
+  "name": "pose_colonne",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "mesh": "/Engine/BasicShapes/Cylinder.Cylinder",
+   "name": "Rejeu_Colonne",
+   "location": {
+    "x": 0,
+    "y": 300,
+    "z": 100
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 3
+   }
+  },
+  "expect_contains": "Rejeu_Colonne",
+  "keep": true
+ },
+ {
+  "name": "pose_lampe",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Script/Engine.PointLight",
+   "name": "Rejeu_Lampe",
+   "location": {
+    "x": 0,
+    "y": 150,
+    "z": 450
+   }
+  },
+  "expect_contains": "Rejeu_Lampe"
+ },
+ {
+  "name": "reglage_maillage",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Rejeu_Colonne",
+   "property": "StaticMeshComponent.StaticMesh",
+   "value": "/Engine/BasicShapes/Cylinder.Cylinder"
+  }
+ },
+ {
+  "name": "reglage_lampe",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Rejeu_Lampe",
+   "property": "PointLightComponent.Intensity",
+   "value": 8000
+  }
+ },
+ {
+  "name": "deplacement",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Rejeu_Colonne",
+   "location": {
+    "x": 50,
+    "y": 300,
+    "z": 150
+   }
+  }
+ },
+ {
+  "name": "capture_colonne",
+  "tool": "unreal_capture_board",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "width": 640,
+   "height": 360,
+   "views": [
+    {
+     "actor_name": "Rejeu_Colonne",
+     "angle": "trois_quarts"
+    },
+    {
+     "actor_name": "Rejeu_Colonne",
+     "angle": "dessus"
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "cacher_colonne",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Rejeu_Colonne",
+   "location": {
+    "x": 5000,
+    "y": 5000,
+    "z": 150
+   }
+  }
+ },
+ {
+  "name": "capture_sans_colonne",
+  "tool": "unreal_capture_board",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "same_as": "{{capture_colonne.request_id}}"
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "remettre_colonne",
+  "tool": "unreal_move_actor",
+  "args": {
+   "actor_name": "Rejeu_Colonne",
+   "location": {
+    "x": 50,
+    "y": 300,
+    "z": 150
+   }
+  }
+ },
+ {
+  "name": "colonne_visible_34",
+  "tool": "#pixels",
+  "args": {
+   "with": "{{capture_colonne.images.0.file}}",
+   "without": "{{capture_sans_colonne.images.0.file}}"
+  }
+ },
+ {
+  "name": "colonne_visible_dessus",
+  "tool": "#pixels",
+  "args": {
+   "with": "{{capture_colonne.images.1.file}}",
+   "without": "{{capture_sans_colonne.images.1.file}}"
+  }
+ },
+ {
+  "name": "partie_3s_demarrer",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "partie_3s_attendre",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "wait",
+   "seconds": 3,
+   "wait": true,
+   "timeout_seconds": 20
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "partie_3s_arreter",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "stop",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "mesure_5s",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 5,
+   "warmup_seconds": 1,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "bp_creer",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "create",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_RejeuLot14",
+    "parent_class": "/Script/Engine.Actor"
+   }
+  },
+  "expect_contains": "BP_RejeuLot14"
+ },
+ {
+  "name": "bp_vide_court",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "read",
+   "asset_path": "/Game/McpVerification/BP_RejeuLot14.BP_RejeuLot14"
+  },
+  "expect_json": {
+   "detail": "court"
+  }
+ },
+ {
+  "name": "bp_vide_complet",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "read",
+   "asset_path": "/Game/McpVerification/BP_RejeuLot14.BP_RejeuLot14",
+   "detail": "complet"
+  },
+  "expect_json": {
+   "detail": "complet"
+  }
+ },
+ {
+  "name": "bp_variable",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "add_variable",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_RejeuLot14",
+    "variable_name": "Vitesse",
+    "variable_type": "float"
+   }
+  }
+ },
+ {
+  "name": "bp_noeuds",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "get_nodes",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_RejeuLot14"
+   }
+  },
+  "keep": true
+ },
+ {
+  "name": "bp_noeud_print",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "add_node",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_RejeuLot14",
+    "node_type": "PrintString",
+    "pos_x": 300,
+    "pos_y": 0
+   }
+  },
+  "keep": true
+ },
+ {
+  "name": "bp_relier",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "connect_pins",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_RejeuLot14",
+    "source_node_id": "{{bp_noeuds.nodes.0.node_id}}",
+    "source_pin": "then",
+    "target_node_id": "{{bp_noeud_print.node_id}}",
+    "target_pin": "execute"
+   }
+  }
+ },
+ {
+  "name": "bp_compiler",
+  "tool": "unreal_verification_diagnostics",
+  "args": {
+   "operation": "blueprint_compile",
+   "asset_path": "/Game/McpVerification/BP_RejeuLot14"
+  },
+  "expect_contains": "Blueprint compiled"
+ },
+ {
+  "name": "bp_exporter",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "export",
+   "asset_path": "/Game/McpVerification/BP_RejeuLot14.BP_RejeuLot14"
+  }
+ },
+ {
+  "name": "bp_lire",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "read",
+   "asset_path": "/Game/McpVerification/BP_RejeuLot14.BP_RejeuLot14"
+  },
+  "expect_contains": [
+   "Vitesse",
+   "PrintString",
+   "-> n"
+  ],
+  "keep": true
+ },
+ {
+  "name": "bp_supprimer",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "asset",
+   "operation": "delete",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_RejeuLot14"
+   }
+  }
+ },
+ {
+  "name": "journal",
+  "tool": "unreal_get_output_log",
+  "args": {
+   "lines": 20
+  }
+ },
+ {
+  "name": "nettoyage",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "nettoyage rejeu",
+   "actions": [
+    {
+     "action": "delete",
+     "actor_names": [
+      "Rejeu_Colonne",
+      "Rejeu_Lampe"
+     ]
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 1
+  }
+ }
+]
