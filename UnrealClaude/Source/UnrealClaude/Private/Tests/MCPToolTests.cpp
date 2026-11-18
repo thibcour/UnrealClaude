@@ -35,16 +35,20 @@ bool FMCPTool_SpawnActor_GetInfo::RunTest(const FString& Parameters)
 	TestTrue("Description should not be empty", !Info.Description.IsEmpty());
 	TestTrue("Should have parameters", Info.Parameters.Num() > 0);
 
-	bool bHasClassParam = false;
+	// Lot 14: class stays accepted but is optional when mesh is given (StaticMeshActor).
+	bool bHasClassParam = false, bHasMesh = false, bHasMaterial = false;
 	for (const FMCPToolParameter& Param : Info.Parameters)
 	{
 		if (Param.Name == TEXT("class"))
 		{
 			bHasClassParam = true;
-			TestTrue("class parameter should be required", Param.bRequired);
+			TestFalse("class is optional (mesh alone spawns a StaticMeshActor)", Param.bRequired);
 		}
+		bHasMesh |= Param.Name == TEXT("mesh");
+		bHasMaterial |= Param.Name == TEXT("material");
 	}
 	TestTrue("Should have 'class' parameter", bHasClassParam);
+	TestTrue("Should have 'mesh' and 'material' parameters", bHasMesh && bHasMaterial);
 
 	return true;
 }

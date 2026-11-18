@@ -8,6 +8,9 @@
 #include "GameFramework/Actor.h"
 #include "EngineUtils.h"
 #include "UObject/PropertyAccessUtil.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Misc/ScopeExit.h"
 
 FMCPToolResult FMCPTool_SetProperty::Execute(const TSharedRef<FJsonObject>& Params)
 {
@@ -451,7 +454,13 @@ bool FMCPTool_SetProperty::SetPropertyFromJson(UObject* Object, const FString& P
 		return false;
 	}
 
-	void* ValuePtr = Property->ContainerPtrToValuePtr<void>(TargetObject);
+	// The requested value is first built in a temporary copy, then applied through the
+	// engine's own setters, then read back: a write that does not stick is an error.
+	void* LiveValuePtr = Property->ContainerPtrToValuePtr<void>(TargetObject);
+	void* ValuePtr = FMemory::Malloc(FMath::Max(1, Property->GetSize()), Property->GetMinAlignment());
+	Property->InitializeValue(ValuePtr);
+	Property->CopyCompleteValue(ValuePtr, LiveValuePtr);
+	ON_SCOPE_EXIT { Property->DestroyValue(ValuePtr); FMemory::Free(ValuePtr); };
 	bool bPropertySet = false;
 
 	if (FNumericProperty* NumProp = CastField<FNumericProperty>(Property))
@@ -529,14 +538,46 @@ bool FMCPTool_SetProperty::SetPropertyFromJson(UObject* Object, const FString& P
 		return false;
 	}
 
-	// Notify engine systems (streaming, physics, navigation) about the property change.
-	// Without this, setting object references (e.g. StaticMeshComponent.StaticMesh) via
-	// raw reflection leaves the streaming manager unaware. When it later detects the
-	// inconsistency during IncrementalUpdate() (while LevelRenderAssetManagersLock is held),
-	// it crashes with an assertion. PostEditChangeProperty triggers the notification
-	// immediately, before IncrementalUpdate runs.
-	FPropertyChangedEvent PropertyChangedEvent(Property, EPropertyChangeType::ValueSet);
-	TargetObject->PostEditChangeProperty(PropertyChangedEvent);
+	// Apply. Modify() records the change for undo/transactions. A static mesh goes through
+	// UStaticMeshComponent::SetStaticMesh, which updates bounds, render state and streaming;
+	// a raw reflected write left the mesh invisible in captures (lot 14, defect A1).
+	TargetObject->Modify();
+	UStaticMeshComponent* MeshComponent = Cast<UStaticMeshComponent>(TargetObject);
+	FObjectProperty* MeshProperty = CastField<FObjectProperty>(Property);
+	if (MeshComponent && MeshProperty && Property->GetFName() == FName(TEXT("StaticMesh")))
+	{
+		UStaticMesh* NewMesh = Cast<UStaticMesh>(MeshProperty->GetObjectPropertyValue(ValuePtr));
+		if (!MeshComponent->SetStaticMesh(NewMesh) && MeshComponent->GetStaticMesh() != NewMesh)
+		{
+			OutError = FString::Printf(TEXT("SetStaticMesh a refusé le maillage sur '%s' (mobilité ou état du composant)"), *MeshComponent->GetName());
+			return false;
+		}
+	}
+	else
+	{
+		// Notify engine systems (streaming, physics, navigation) about the change. Without
+		// this, object references written by reflection leave the streaming manager unaware
+		// and it can assert later in IncrementalUpdate().
+		TargetObject->PreEditChange(Property);
+		Property->CopyCompleteValue(LiveValuePtr, ValuePtr);
+		FPropertyChangedEvent PropertyChangedEvent(Property, EPropertyChangeType::ValueSet);
+		TargetObject->PostEditChangeProperty(PropertyChangedEvent);
+	}
+	if (UActorComponent* Component = Cast<UActorComponent>(TargetObject))
+	{
+		Component->MarkRenderStateDirty();
+	}
+
+	// Read back the effective value; never report success for a value that did not stick.
+	if (!Property->Identical(LiveValuePtr, ValuePtr, PPF_None))
+	{
+		FString Wanted, Actual;
+		Property->ExportTextItem_Direct(Wanted, ValuePtr, nullptr, TargetObject, PPF_None);
+		Property->ExportTextItem_Direct(Actual, LiveValuePtr, nullptr, TargetObject, PPF_None);
+		OutError = FString::Printf(TEXT("Valeur relue différente pour '%s' : demandé %s, effectif %s (le moteur a refusé ou corrigé la valeur)"),
+			*PropertyPath, *Wanted.Left(300), *Actual.Left(300));
+		return false;
+	}
 
 	return true;
 }

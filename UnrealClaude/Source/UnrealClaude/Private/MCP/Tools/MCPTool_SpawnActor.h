@@ -30,8 +30,10 @@ public:
 			"Returns: Actor name, class, label, and spawn location."
 		);
 		Info.Parameters = {
-			FMCPToolParameter(TEXT("class"), TEXT("string"), TEXT("The class path to spawn (e.g., '/Script/Engine.PointLight' or 'StaticMeshActor')"), true),
-			FMCPToolParameter(TEXT("name"), TEXT("string"), TEXT("Optional name for the spawned actor"), false),
+			FMCPToolParameter(TEXT("class"), TEXT("string"), TEXT("The class path to spawn (e.g., '/Script/Engine.PointLight' or 'StaticMeshActor'). Required unless 'mesh' is given (then StaticMeshActor)"), false),
+			FMCPToolParameter(TEXT("name"), TEXT("string"), TEXT("Optional name; also used as the editor label"), false),
+			FMCPToolParameter(TEXT("mesh"), TEXT("string"), TEXT("Optional static mesh path set in the same call (e.g. /Engine/BasicShapes/Cylinder.Cylinder); read back"), false),
+			FMCPToolParameter(TEXT("material"), TEXT("string"), TEXT("Optional material for slot 0 of the mesh"), false),
 			FMCPToolParameter(TEXT("location"), TEXT("object"), TEXT("Spawn location {x, y, z}"), false, TEXT("{\"x\":0,\"y\":0,\"z\":0}")),
 			FMCPToolParameter(TEXT("rotation"), TEXT("object"), TEXT("Spawn rotation {pitch, yaw, roll}"), false, TEXT("{\"pitch\":0,\"yaw\":0,\"roll\":0}")),
 			FMCPToolParameter(TEXT("scale"), TEXT("object"), TEXT("Spawn scale {x, y, z}"), false, TEXT("{\"x\":1,\"y\":1,\"z\":1}"))
