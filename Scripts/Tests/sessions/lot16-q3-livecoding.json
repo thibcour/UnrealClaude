@@ -1,0 +1,164 @@
+[
+ {
+  "name": "compiler_propre",
+  "tool": "unreal_compile_cpp",
+  "args": {},
+  "keep": true,
+  "expect_json": {
+   "method": "live_coding"
+  }
+ },
+ {
+  "name": "inserer_erreur",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Source/UCVerificationGame/InputTestFixture.cpp",
+   "find": "void AUCInputTestController::RemoveLast()\n{",
+   "replace": "void AUCInputTestController::RemoveLast()\n{\n\tint ErreurVolontaire = ;"
+  }
+ },
+ {
+  "name": "compiler_erreur",
+  "tool": "unreal_compile_cpp",
+  "args": {},
+  "keep": true,
+  "expect_error": true,
+  "expect_contains": [
+   "InputTestFixture.cpp",
+   "\"line\":93",
+   "\"reloaded\":false"
+  ]
+ },
+ {
+  "name": "corriger_erreur",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Source/UCVerificationGame/InputTestFixture.cpp",
+   "find": "void AUCInputTestController::RemoveLast()\n{\n\tint ErreurVolontaire = ;",
+   "replace": "void AUCInputTestController::RemoveLast()\n{"
+  }
+ },
+ {
+  "name": "changer_message",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Source/UCVerificationGame/InputTestFixture.cpp",
+   "find": "TEXT(\"UCInputTest: Delete -> %s supprimé\")",
+   "replace": "TEXT(\"UCInputTest: Delete (code rechargé) -> %s supprimé\")"
+  }
+ },
+ {
+  "name": "compiler_corrige",
+  "tool": "unreal_compile_cpp",
+  "args": {},
+  "keep": true,
+  "expect_json": {
+   "result": "success",
+   "reloaded": true
+  }
+ },
+ {
+  "name": "ouvrir_carte",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/InputTest"
+  }
+ },
+ {
+  "name": "partie",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "attente",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "wait",
+   "seconds": 1,
+   "wait": true,
+   "timeout_seconds": 20
+  }
+ },
+ {
+  "name": "clic_puis_delete",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "steps": [
+    {
+     "click": {
+      "world": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "key": "Delete",
+     "event": "tap"
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true
+  }
+ },
+ {
+  "name": "journal_code_recharge",
+  "tool": "unreal_get_output_log",
+  "args": {
+   "lines": 400,
+   "filter": "code rechargé"
+  },
+  "expect_contains": "Delete (code rechargé) -> UCInputPlaced"
+ },
+ {
+  "name": "arret",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "stop",
+   "wait": true,
+   "timeout_seconds": 30
+  }
+ },
+ {
+  "name": "retour_reference",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Reference"
+  }
+ },
+ {
+  "name": "remettre_message",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Source/UCVerificationGame/InputTestFixture.cpp",
+   "find": "TEXT(\"UCInputTest: Delete (code rechargé) -> %s supprimé\")",
+   "replace": "TEXT(\"UCInputTest: Delete -> %s supprimé\")"
+  }
+ },
+ {
+  "name": "compiler_retour",
+  "tool": "unreal_compile_cpp",
+  "args": {},
+  "keep": true,
+  "expect_json": {
+   "reloaded": true
+  }
+ }
+]

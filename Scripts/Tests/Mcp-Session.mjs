@@ -46,7 +46,14 @@ for (const step of steps) {
   const entry = { name: step.name, tool: step.tool };
   const started = performance.now(); let calls = 0;
   try {
-    if (step.tool === '#pixels') {
+    if (step.tool === '#edit_file') {
+      // Test harness only: replace one exact text in a file (e.g. insert then remove a deliberate C++ error).
+      const a = fill(step.args); const text = fs.readFileSync(a.path, 'utf8'); calls = 0;
+      if (!text.includes(a.find)) throw new Error('#edit_file: text not found in ' + a.path);
+      fs.writeFileSync(a.path, text.replace(a.find, a.replace));
+      const line = text.slice(0, text.indexOf(a.find)).split(String.fromCharCode(10)).length;
+      entry.ok = true; entry.response_chars = 0; entry.data = { path: a.path, line }; memory[step.name] = entry.data;
+    } else if (step.tool === '#pixels') {
       // Object visible where expected: same framing with and without it (Check-CapturePixels.mjs).
       const { compare } = await import(new URL('./Check-CapturePixels.mjs', import.meta.url));
       const a = fill(step.args); const r = compare(a.with, a.without); calls = 0;

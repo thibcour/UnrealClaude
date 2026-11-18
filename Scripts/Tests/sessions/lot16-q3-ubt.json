@@ -1,0 +1,48 @@
+[
+ {
+  "name": "outils_hors_ligne",
+  "tool": "#list_tools"
+ },
+ {
+  "name": "inserer_erreur",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Source/UCVerificationGame/InputTestFixture.cpp",
+   "find": "void AUCInputTestController::RemoveLast()\n{",
+   "replace": "void AUCInputTestController::RemoveLast()\n{\n\tint ErreurVolontaire = ;"
+  }
+ },
+ {
+  "name": "ubt_erreur",
+  "tool": "unreal_compile_cpp",
+  "args": {},
+  "expect_error": true,
+  "expect_contains": [
+   "InputTestFixture.cpp",
+   "\"line\":93",
+   "\"method\":\"ubt\""
+  ],
+  "keep": true,
+  "timeout_ms": 900000
+ },
+ {
+  "name": "corriger_erreur",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Source/UCVerificationGame/InputTestFixture.cpp",
+   "find": "void AUCInputTestController::RemoveLast()\n{\n\tint ErreurVolontaire = ;",
+   "replace": "void AUCInputTestController::RemoveLast()\n{"
+  }
+ },
+ {
+  "name": "ubt_corrige",
+  "tool": "unreal_compile_cpp",
+  "args": {},
+  "expect_contains": [
+   "\"result\":\"success\"",
+   "\"method\":\"ubt\""
+  ],
+  "keep": true,
+  "timeout_ms": 900000
+ }
+]

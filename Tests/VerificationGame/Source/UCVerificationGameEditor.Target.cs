@@ -10,5 +10,8 @@ public class UCVerificationGameEditorTarget : TargetRules
         DefaultBuildSettings = BuildSettingsVersion.Latest;
         IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
         ExtraModuleNames.Add("UCVerificationGame");
+        // Lot 16: no adaptive unity, so a Live Coding build (compile_cpp) sees the same
+        // unity files as the normal build and recompiles only what changed.
+        bUseAdaptiveUnityBuild = false;
     }
 }
