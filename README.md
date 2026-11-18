@@ -1,19 +1,21 @@
 # UnrealClaude
 
-> **Fork en cours de validation, cible 5.7.4.** Les compilations BuildPlugin de
-> référence et du fork ont réussi. Les dernières suites MCP donnent 13 contrôles
-> PIE/Automation/journal, 8 Blueprint, 5 captures et 7 benchmark réussis.
-> Les assets génériques, paquets, scénarios et imports restent à valider/compléter.
-> La version 5.8.4 sera validée en dernier. Les descriptions amont plus
-> bas ne constituent pas des résultats de compatibilité du fork.
+> **Fork de vérification pour UE 5.7.4 et 5.8.4**, validé par de vrais essais
+> sur les deux moteurs : 292 tests C++ réussis, 7 suites MCP réelles réussies,
+> jeu empaqueté, scénarios GameTest, imports GLB/FBX.
+> [État détaillé](docs/PROGRESSION.md) · [Portage 5.8.4](PORTAGE_5.8.md)
+> · [Passation](PASSATION_CLAUDE.md)
 >
-> [État détaillé et travail restant](docs/PROGRESSION.md) · [Plan approuvé](docs/PLAN_FORK.md)
-> · [Prérequis](docs/PREREQUIS_5.7.md) · [Registre du portage](PORTAGE_5.8.md)
+> **Démarrage rapide (Windows, en français)**
+> 1. Installer Node.js LTS (https://nodejs.org).
+> 2. `Scripts\Install-IntoProject.ps1 -Project C:\...\MonJeu.uproject -Engine 5.7`
+>    (ou `5.8`) : copie le plugin, installe le pont, écrit `.mcp.json`.
+> 3. `Scripts\Doctor.ps1 -Project C:\...\MonJeu.uproject` : tout doit être « OK ».
+> 4. Ouvrir le projet dans Unreal, puis lancer `claude` à la racine du projet.
 >
-> Vérifié hors moteur : 259 tests Node (1 ignoré), 72 cas PowerShell dans chacune
-> des versions 5.1 et 7, 11 cas Python de recettes. Dernière suite Unreal complète :
-> 292 réussis, aucun échec; les derniers ajouts ont ensuite leurs tests MCP ciblés.
-> [Passation complète et prochaine étape](PASSATION_CLAUDE.md).
+> Guide : [Brancher Claude Code](docs/BRANCHER_CLAUDE_CODE.md) · Nouveau jeu :
+> [modèle de projet](Templates/ProjetJeu/README.md). Les descriptions amont plus
+> bas (en anglais) décrivent le plugin d'origine.
 
 ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.7-313131?style=flat&logo=unrealengine&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat&logo=c%2B%2B&logoColor=white)
@@ -144,11 +146,14 @@ C:\Program Files\Epic Games\UE_5.7\Engine\Plugins\Marketplace\UnrealClaude\
 
 ### Step 3: Install MCP Bridge Dependencies
 
-Required for Blueprint tools and editor integration:
+Required for Blueprint tools and editor integration (Node.js 18+ on the PATH;
+`npm ci` installs the exact versions pinned by `package-lock.json`):
 ```bash
 cd <PluginPath>/UnrealClaude/Resources/mcp-bridge
-npm install
+npm ci --ignore-scripts
 ```
+On Windows, `Scripts\Install-IntoProject.ps1 -Project <.uproject> -Engine 5.7|5.8`
+copies the built plugin, runs this step and writes the project's `.mcp.json`.
 
 ### Step 4: Launch
 
@@ -156,6 +161,25 @@ Launch the editor - the plugin will load automatically.
 
 
 ### Step 5: (Optional) Use with Claude Code CLI or Claude App
+
+> **Claude Code does not read `mcpServers` from `~/.claude/settings.json`.**
+> Register the bridge in one of these two ways (French step-by-step guide:
+> [docs/BRANCHER_CLAUDE_CODE.md](docs/BRANCHER_CLAUDE_CODE.md)):
+>
+> - **Project file** — a `.mcp.json` next to your `.uproject` (template:
+>   [Templates/mcp.json.example](Templates/mcp.json.example)), then run `claude`
+>   from the project root and approve the `unreal` server once:
+>   ```json
+>   { "mcpServers": { "unreal": { "type": "stdio", "command": "node",
+>       "args": ["Plugins/UnrealClaude/Resources/mcp-bridge/index.js"],
+>       "env": { "UNREAL_MCP_URL": "http://localhost:3000" } } } }
+>   ```
+> - **CLI** — `claude mcp add unreal -e UNREAL_MCP_URL=http://localhost:3000 -- node "<Project>\Plugins\UnrealClaude\Resources\mcp-bridge\index.js"`
+>   (add `--scope project` to write the project's `.mcp.json`; check with `claude mcp list`).
+>
+> `Scripts\Doctor.ps1 -Project <.uproject>` reports what is ready or missing.
+
+The screenshots below show the original in-editor flow:
 
 1. **Launch Claude Code or Claude CLI** and point it to your UnrealClaude install. 
 
