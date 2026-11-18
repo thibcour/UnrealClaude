@@ -1,0 +1,227 @@
+[
+ {
+  "name": "outils",
+  "tool": "#list_tools"
+ },
+ {
+  "name": "bp_creer",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "create",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_Restes14",
+    "parent_class": "/Script/Engine.Actor"
+   }
+  },
+  "expect_contains": "BP_Restes14"
+ },
+ {
+  "name": "bp_noeuds",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "get_nodes",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_Restes14"
+   }
+  },
+  "keep": true
+ },
+ {
+  "name": "noeud_texte_direct",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "add_node",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_Restes14",
+    "node_type": "PrintString",
+    "pos_x": 300,
+    "pos_y": 0,
+    "node_params": {
+     "InString": "Bonjour de Claude"
+    }
+   }
+  },
+  "expect_contains": [
+   "InString=Bonjour de Claude",
+   "pins_set"
+  ],
+  "keep": true
+ },
+ {
+  "name": "noeud_cle_inconnue",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "add_node",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_Restes14",
+    "node_type": "PrintString",
+    "pos_x": 300,
+    "pos_y": 300,
+    "node_params": {
+     "Texte": "x"
+    }
+   }
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "Texte",
+   "Broches réglables",
+   "InString"
+  ]
+ },
+ {
+  "name": "noeud_cle_inconnue_absent",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "get_nodes",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_Restes14"
+   }
+  },
+  "expect_json": {
+   "nodes.length": 5
+  }
+ },
+ {
+  "name": "bp_relier",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "blueprint",
+   "operation": "connect_pins",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_Restes14",
+    "source_node_id": "{{bp_noeuds.nodes.0.node_id}}",
+    "source_pin": "then",
+    "target_node_id": "{{noeud_texte_direct.node_id}}",
+    "target_pin": "execute"
+   }
+  }
+ },
+ {
+  "name": "bp_compiler",
+  "tool": "unreal_verification_diagnostics",
+  "args": {
+   "operation": "blueprint_compile",
+   "asset_path": "/Game/McpVerification/BP_Restes14"
+  },
+  "expect_contains": "Blueprint compiled"
+ },
+ {
+  "name": "bp_sauver",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "asset",
+   "operation": "save_asset",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_Restes14"
+   }
+  }
+ },
+ {
+  "name": "bp_poser",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Game/McpVerification/BP_Restes14.BP_Restes14_C",
+   "name": "Restes_Bonjour",
+   "location": {
+    "x": 0,
+    "y": 0,
+    "z": 300
+   }
+  }
+ },
+ {
+  "name": "partie",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "partie_attente",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "wait",
+   "seconds": 1,
+   "wait": true,
+   "timeout_seconds": 20
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "partie_arret",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "stop",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "journal_texte_en_jeu",
+  "tool": "unreal_get_output_log",
+  "args": {
+   "lines": 4000,
+   "filter": "LogBlueprintUserMessages"
+  },
+  "expect_contains": "[Restes_Bonjour] Bonjour de Claude"
+ },
+ {
+  "name": "retirer_acteur",
+  "tool": "unreal_delete_actors",
+  "args": {
+   "actor_names": [
+    "Restes_Bonjour"
+   ]
+  }
+ },
+ {
+  "name": "bp_exporter",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "export",
+   "asset_path": "/Game/McpVerification/BP_Restes14.BP_Restes14"
+  }
+ },
+ {
+  "name": "bp_supprimer",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "asset",
+   "operation": "delete",
+   "params": {
+    "asset_path": "/Game/McpVerification/BP_Restes14"
+   }
+  },
+  "expect_contains": "Content/McpVerification/BP_Restes14.uasset.json",
+  "keep": true
+ },
+ {
+  "name": "texte_supprime",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "read",
+   "asset_path": "/Game/McpVerification/BP_Restes14.BP_Restes14"
+  },
+  "expect_error": true,
+  "expect_contains": "Fichier texte absent"
+ }
+]
