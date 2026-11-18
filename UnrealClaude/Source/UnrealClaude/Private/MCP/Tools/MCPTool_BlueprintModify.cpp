@@ -8,6 +8,7 @@
 #include "Engine/Blueprint.h"
 #include "Verification/BlueprintBatchValidation.h"
 #include "Verification/BlueprintEditGuard.h"
+#include "EdGraphSchema_K2.h"
 
 namespace BlueprintModifyOps
 {
@@ -22,6 +23,69 @@ namespace BlueprintModifyOps
 	static const FString ConnectPins = TEXT("connect_pins");
 	static const FString DisconnectPins = TEXT("disconnect_pins");
 	static const FString SetPinValue = TEXT("set_pin_value");
+}
+
+namespace
+{
+	// node_params keys read by node creation itself; every other key is a pin value.
+	bool IsCreationKey(const FString& Key)
+	{
+		static const TCHAR* Keys[] = { TEXT("function"), TEXT("target_class"), TEXT("event"), TEXT("variable"), TEXT("num_outputs"), TEXT("pin_values"), TEXT("params"), TEXT("node_params") };
+		for (const TCHAR* K : Keys) if (Key.Equals(K, ESearchCase::IgnoreCase)) return true;
+		return false;
+	}
+
+	bool JsonToPinText(const TSharedPtr<FJsonValue>& V, FString& Out)
+	{
+		if (!V.IsValid()) return false;
+		if (V->Type == EJson::String) { Out = V->AsString(); return true; }
+		if (V->Type == EJson::Boolean) { Out = V->AsBool() ? TEXT("true") : TEXT("false"); return true; }
+		if (V->Type == EJson::Number)
+		{
+			const double D = V->AsNumber();
+			Out = (FMath::IsFinite(D) && D == FMath::RoundToDouble(D) && FMath::Abs(D) < 9.0e15) ? FString::Printf(TEXT("%lld"), static_cast<int64>(D)) : FString::SanitizeFloat(D);
+			return true;
+		}
+		return false;
+	}
+
+	// Lot 14 follow-up: node parameters are never ignored silently. A key that is not
+	// a creation option sets the default value of the input pin with the same name
+	// (read back); an unknown key is an error that lists the settable pins.
+	bool ApplyNodePinValues(UEdGraph* Graph, UEdGraphNode* Node, const FString& NodeId, const TSharedPtr<FJsonObject>& NodeParams,
+		const TSharedPtr<FJsonObject>& ExtraPinValues, TArray<TSharedPtr<FJsonValue>>& OutApplied, FString& OutError)
+	{
+		TArray<TPair<FString, TSharedPtr<FJsonValue>>> Wanted;
+		auto Collect = [&Wanted](const TSharedPtr<FJsonObject>& O) { if (O) for (const auto& Pair : O->Values) Wanted.Add({ FString(*Pair.Key), Pair.Value }); };
+		if (NodeParams)
+		{
+			const TSharedPtr<FJsonObject>* Pins = nullptr;
+			if (NodeParams->TryGetObjectField(TEXT("pin_values"), Pins)) Collect(*Pins);
+			for (const auto& Pair : NodeParams->Values) if (!IsCreationKey(FString(*Pair.Key))) Wanted.Add({ FString(*Pair.Key), Pair.Value });
+		}
+		Collect(ExtraPinValues);
+		for (const auto& W : Wanted)
+		{
+			UEdGraphPin* Pin = FBlueprintUtils::FindPinByName(Node, W.Key, EGPD_Input);
+			if (!Pin || Pin->PinType.PinCategory == UEdGraphSchema_K2::PC_Exec)
+			{
+				TArray<FString> Settable;
+				for (UEdGraphPin* P : Node->Pins)
+					if (P && P->Direction == EGPD_Input && !P->bHidden && !P->bDefaultValueIsReadOnly && P->PinType.PinCategory != UEdGraphSchema_K2::PC_Exec) Settable.Add(P->PinName.ToString());
+				OutError = FString::Printf(TEXT("paramètre « %s » inconnu pour ce nœud : ni option de création, ni broche d'entrée. Broches réglables : %s"), *W.Key, *FString::Join(Settable, TEXT(", ")));
+				return false;
+			}
+			FString Text;
+			if (!JsonToPinText(W.Value, Text)) { OutError = FString::Printf(TEXT("paramètre « %s » : valeur texte, nombre ou booléen attendue"), *W.Key); return false; }
+			FString PinError;
+			if (!FBlueprintUtils::SetPinDefaultValue(Graph, NodeId, W.Key, Text, PinError)) { OutError = FString::Printf(TEXT("broche « %s » : %s"), *W.Key, *PinError); return false; }
+			auto Row = MakeShared<FJsonObject>();
+			Row->SetStringField(TEXT("pin"), Pin->PinName.ToString());
+			Row->SetStringField(TEXT("value"), Pin->GetDefaultAsString());
+			OutApplied.Add(MakeShared<FJsonValueObject>(Row));
+		}
+		return true;
+	}
 }
 
 FMCPToolResult FMCPTool_BlueprintModify::Execute(const TSharedRef<FJsonObject>& Params)
@@ -412,22 +476,12 @@ FMCPToolResult FMCPTool_BlueprintModify::ExecuteAddNode(const TSharedRef<FJsonOb
 		return FMCPToolResult::Error(CreateError);
 	}
 
-	if (NodeParams.IsValid())
+	TArray<TSharedPtr<FJsonValue>> Applied;
+	FString PinError;
+	if (!ApplyNodePinValues(Graph, NewNode, NodeId, NodeParams, nullptr, Applied, PinError))
 	{
-		const TSharedPtr<FJsonObject>* PinValuesPtr;
-		if (NodeParams->TryGetObjectField(TEXT("pin_values"), PinValuesPtr))
-		{
-			for (const auto& PinValue : (*PinValuesPtr)->Values)
-			{
-				FString PinValueStr;
-				if (PinValue.Value->TryGetString(PinValueStr))
-				{
-					FString PinError;
-					if (!FBlueprintUtils::SetPinDefaultValue(Graph, NodeId, FString(*PinValue.Key), PinValueStr, PinError))
-                    { FString CleanupError; FBlueprintUtils::DeleteNode(Graph, NodeId, CleanupError); return FMCPToolResult::Error(PinError); }
-				}
-			}
-		}
+		FString CleanupError; FBlueprintUtils::DeleteNode(Graph, NodeId, CleanupError);
+		return FMCPToolResult::Error(PinError + TEXT(" (nœud non créé)"));
 	}
 
 	if (auto CompileError = Context.CompileAndFinalize(TEXT("Node created")))
@@ -438,9 +492,12 @@ FMCPToolResult FMCPTool_BlueprintModify::ExecuteAddNode(const TSharedRef<FJsonOb
 	TSharedPtr<FJsonObject> ResultData = FBlueprintUtils::SerializeNodeInfo(NewNode);
 	ResultData->SetStringField(TEXT("blueprint_path"), Context.Blueprint->GetPathName());
 	ResultData->SetStringField(TEXT("graph_name"), Graph->GetName());
+	ResultData->SetArrayField(TEXT("pins_set"), Applied);
 
+	FString Set;
+	for (const auto& A : Applied) Set += FString::Printf(TEXT("%s%s=%s"), Set.IsEmpty() ? TEXT("; set ") : TEXT(", "), *A->AsObject()->GetStringField(TEXT("pin")), *A->AsObject()->GetStringField(TEXT("value")));
 	return FMCPToolResult::Success(
-		FString::Printf(TEXT("Created node '%s' (type: %s)"), *NodeId, *NodeType),
+		FString::Printf(TEXT("Created node '%s' (type: %s)%s"), *NodeId, *NodeType, *Set),
 		ResultData
 	);
 }
@@ -573,23 +630,16 @@ bool FMCPTool_BlueprintModify::CreateNodesFromSpec(
 
 		OutCreatedNodeIds.Add(NodeId);
 
-		const TSharedPtr<FJsonObject>* PinValuesPtr;
-		if ((*NodeSpec)->TryGetObjectField(TEXT("pin_values"), PinValuesPtr) || NodeParams->TryGetObjectField(TEXT("pin_values"), PinValuesPtr))
-		{
-			for (const auto& PinValue : (*PinValuesPtr)->Values)
-			{
-				FString PinValueStr;
-				if (PinValue.Value->TryGetString(PinValueStr))
-				{
-					FString PinError;
-					if (!FBlueprintUtils::SetPinDefaultValue(Graph, NodeId, FString(*PinValue.Key), PinValueStr, PinError))
-                    { OutError = FString::Printf(TEXT("Node %d pin '%s': %s"), i, *PinValue.Key, *PinError); return false; }
-				}
-			}
-		}
+		// Spec-level pin_values, plus every non-creation key of a nested params object.
+		const TSharedPtr<FJsonObject>* SpecPinValues = nullptr;
+		(*NodeSpec)->TryGetObjectField(TEXT("pin_values"), SpecPinValues);
+		TArray<TSharedPtr<FJsonValue>> Applied; FString PinError;
+		if (!ApplyNodePinValues(Graph, NewNode, NodeId, NodeParams, SpecPinValues ? *SpecPinValues : nullptr, Applied, PinError))
+		{ OutError = FString::Printf(TEXT("Node %d: %s"), i, *PinError); return false; }
 
 		TSharedPtr<FJsonObject> NodeInfo = FBlueprintUtils::SerializeNodeInfo(NewNode);
 		NodeInfo->SetNumberField(TEXT("index"), i);
+		NodeInfo->SetArrayField(TEXT("pins_set"), Applied);
 		OutCreatedNodes.Add(MakeShared<FJsonValueObject>(NodeInfo));
 	}
 
