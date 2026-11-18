@@ -1,0 +1,357 @@
+[
+ {
+  "name": "outils",
+  "tool": "#list_tools"
+ },
+ {
+  "name": "ouvrir_carte",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/InputTest"
+  }
+ },
+ {
+  "name": "partie",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "attente_partie",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "wait",
+   "seconds": 1,
+   "wait": true,
+   "timeout_seconds": 20
+  }
+ },
+ {
+  "name": "deux_clics_monde",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "steps": [
+    {
+     "move": {
+      "screen": [
+       400,
+       300
+      ]
+     }
+    },
+    {
+     "click": {
+      "world": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "click": {
+      "world": [
+       300,
+       200,
+       0
+      ]
+     }
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "acteurs_apres_clics",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 2
+  },
+  "keep": true
+ },
+ {
+  "name": "touche_delete",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "steps": [
+    {
+     "key": "Delete",
+     "event": "tap"
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "acteurs_apres_delete",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 1
+  },
+  "keep": true
+ },
+ {
+  "name": "molette_puis_clic",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "steps": [
+    {
+     "wheel": 1
+    },
+    {
+     "click": {
+      "world": [
+       -300,
+       -200,
+       0
+      ]
+     }
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "acteurs_apres_molette",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 2
+  },
+  "keep": true
+ },
+ {
+  "name": "capture_partie",
+  "tool": "unreal_capture_board",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "width": 960,
+   "height": 540,
+   "views": [
+    {
+     "position": [
+      0,
+      1,
+      1600
+     ],
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "fov": 70
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "action_enhanced_input",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "steps": [
+    {
+     "input_action": "IA_UCToutSupprimer",
+     "value": 1,
+     "seconds": 0.2
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "acteurs_apres_action",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 0
+  },
+  "keep": true
+ },
+ {
+  "name": "clic_ecran_puis_touche_K",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "steps": [
+    {
+     "click": {
+      "screen": [
+       480,
+       270
+      ]
+     }
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "acteurs_apres_clic_ecran",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 1
+  },
+  "keep": true
+ },
+ {
+  "name": "touche_K",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "steps": [
+    {
+     "key": "K",
+     "event": "tap",
+     "seconds": 0.15
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "acteurs_apres_K",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 0
+  },
+  "keep": true
+ },
+ {
+  "name": "erreur_touche_inconnue",
+  "tool": "unreal_simulate_input",
+  "args": {
+   "operation": "start",
+   "steps": [
+    {
+     "key": "ToucheInexistante"
+    }
+   ]
+  },
+  "expect_error": true,
+  "expect_contains": "inconnue"
+ },
+ {
+  "name": "journal",
+  "tool": "unreal_get_output_log",
+  "args": {
+   "lines": 400,
+   "filter": "UCInputTest"
+  },
+  "expect_contains": [
+   "objet posé",
+   "Delete ->",
+   "tout supprimé"
+  ]
+ },
+ {
+  "name": "arret",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "stop",
+   "wait": true,
+   "timeout_seconds": 30
+  }
+ },
+ {
+  "name": "retour_reference",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Reference"
+  }
+ }
+]

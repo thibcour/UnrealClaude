@@ -126,3 +126,32 @@ bool FLightReferenceMapTest::RunTest(const FString& Parameters)
     return TestTrue(TEXT("Owned map saved with its environment"),UEditorLoadingAndSavingUtils::SaveMap(World,Package));
 }
 #endif
+#if WITH_EDITOR && WITH_DEV_AUTOMATION_TESTS
+#include "InputTestFixture.h"
+#include "GameFramework/WorldSettings.h"
+#include "Camera/CameraActor.h"
+// Lot 16: /Game/Maps/InputTest, a top-down map for simulated input (click places,
+// Delete removes, K clears). Replayable: the map is created once, then reused.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCreateInputTestMapTest,"UCFixture.CreateInputTestMap",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FCreateInputTestMapTest::RunTest(const FString& Parameters)
+{
+    if (!FApp::IsUnattended() || FString(FApp::GetProjectName())!=TEXT("UCVerificationGame"))
+    {AddError(TEXT("Only the dedicated unattended verification fixture is accepted"));return false;}
+    const FString Package=TEXT("/Game/Maps/InputTest");
+    const FString File=FPackageName::LongPackageNameToFilename(Package,FPackageName::GetMapPackageExtension());
+    UWorld* World=IFileManager::Get().FileExists(*File) ? UEditorLoadingAndSavingUtils::LoadMap(File) : UEditorLoadingAndSavingUtils::NewBlankMap(false);
+    if (!TestNotNull(TEXT("Input test world"),World)) return false;
+    FString Error;
+    if (!TestTrue(TEXT("Floor, sky and lights"),AddReferenceEnvironment(World,Error))) { AddError(Error); return false; }
+    if (AStaticMeshActor* Floor=FindLabelled<AStaticMeshActor>(World,TEXT("FixtureFloor"))) Floor->SetActorScale3D(FVector(30,30,1));
+    if (!FindLabelled<ACameraActor>(World,TEXT("InputCamera")))
+    {
+        ACameraActor* Camera=World->SpawnActor<ACameraActor>(FVector(0,0,1600),FRotator(-90,0,0));
+        if (!TestNotNull(TEXT("Camera"),Camera)) return false;
+        Camera->SetActorLabel(TEXT("InputCamera"));
+    }
+    World->GetWorldSettings()->DefaultGameMode=AUCInputTestGameMode::StaticClass();
+    return TestTrue(TEXT("Input test map saved"),UEditorLoadingAndSavingUtils::SaveMap(World,Package));
+}
+#endif
