@@ -43,6 +43,34 @@ Vitest 259 réussis + 1 ignoré (amont), Python 11/11 (Python d'Unreal).
 - `tests.ps1` : message clair quand aucun test ne correspond (Unreal n'écrit alors
   aucun rapport) ; le verdict reste ÉCHEC.
 
+## Mise à jour de sécurité des dépendances du pont (18 novembre 2026)
+
+`npm audit fix` **sans `--force`** (mises à jour compatibles seulement) dans le pont
+(commit `f66237b` de thibcour/ue5-mcp-bridge). `package.json` inchangé ; seul
+`package-lock.json` change : 140 paquets, dont 19 de production. Liste complète :
+`lot0-validation/lot13-audit/lockfile-diff.md`.
+
+| npm audit | Critique | Élevé | Modéré | Total |
+|---|---:|---:|---:|---:|
+| Avant | 3 | 12 | 4 | 19 paquets |
+| Après | 0 | 6 | 0 | 6 paquets, **tous outils de test** |
+| Après, production seule (`--omit=dev`) | 0 | 0 | 0 | **0** |
+
+Points notables : SDK MCP 1.27.1 → 1.32.2 ; `@hono/node-server` 1.19.11 → 2.1.9
+(version majeure, mais déclarée acceptée par le SDK lui-même, `^1.19.9 || ^2.0.5`,
+et non utilisée par le pont qui passe par stdio) ; vitest 4.0.18 → 4.1.12 (vite 7 → 8).
+
+**Restant, non appliqué (exige `--force`)** : une seule faille, ReDoS de `picomatch`
+(GHSA-fc5q-39xc-vjpf), dans la chaîne vitest → vite → tinyglobby → fdir, utilisée
+uniquement pour lancer les tests. La seule correction proposée par npm rétrograderait
+vitest de 4.1.12 à **3.1.4** (changement majeur en arrière) : décision laissée à
+l'utilisateur.
+
+Vérifié après mise à jour : Vitest **259 réussis + 1 ignoré** (amont) dans le plugin
+(dans un clone isolé du pont, 6 tests de parité C++ s'ignorent d'eux-mêmes : normal),
+bout en bout 5.8.4 réussi avec le SDK 1.32.2 installé (26 outils), suite MCP Play
+**13/13** en 5.8.4. Paquets final57/final58 reconstruits avec le nouveau lockfile.
+
 ## Non vérifié / limites
 
 - **Claude Code lui-même n'est pas installé sur ce PC** : la commande `claude mcp add`
