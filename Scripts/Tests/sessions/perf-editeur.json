@@ -1,0 +1,5780 @@
+[
+ {
+  "name": "bench_reference",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "bench_reference_bis",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_identique",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{bench_reference.request_id}}",
+   "after": "{{bench_reference_bis.request_id}}"
+  },
+  "expect_json": {
+   "verdict": "dans le bruit"
+  },
+  "keep": true
+ },
+ {
+  "name": "bench_bas_720p",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true,
+   "quality": "bas",
+   "width": 1280,
+   "height": 720
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "bench_parcours",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 8,
+   "warmup_seconds": 2,
+   "runs": 1,
+   "wait": true,
+   "stat_unit": true,
+   "path": [
+    {
+     "position": [
+      800,
+      -800,
+      400
+     ],
+     "target": [
+      0,
+      0,
+      50
+     ]
+    },
+    {
+     "position": [
+      0,
+      -900,
+      300
+     ],
+     "target": [
+      0,
+      0,
+      50
+     ]
+    },
+    {
+     "position": [
+      -800,
+      -600,
+      500
+     ],
+     "target": [
+      0,
+      0,
+      50
+     ]
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "ajout_500_0",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "500 objets 0",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_000",
+     "location": {
+      "x": -600,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_001",
+     "location": {
+      "x": -550,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_002",
+     "location": {
+      "x": -500,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_003",
+     "location": {
+      "x": -450,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_004",
+     "location": {
+      "x": -400,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_005",
+     "location": {
+      "x": -350,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_006",
+     "location": {
+      "x": -300,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_007",
+     "location": {
+      "x": -250,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_008",
+     "location": {
+      "x": -200,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_009",
+     "location": {
+      "x": -150,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_010",
+     "location": {
+      "x": -100,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_011",
+     "location": {
+      "x": -50,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_012",
+     "location": {
+      "x": 0,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_013",
+     "location": {
+      "x": 50,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_014",
+     "location": {
+      "x": 100,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_015",
+     "location": {
+      "x": 150,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_016",
+     "location": {
+      "x": 200,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_017",
+     "location": {
+      "x": 250,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_018",
+     "location": {
+      "x": 300,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_019",
+     "location": {
+      "x": 350,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_020",
+     "location": {
+      "x": 400,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_021",
+     "location": {
+      "x": 450,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_022",
+     "location": {
+      "x": 500,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_023",
+     "location": {
+      "x": 550,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_024",
+     "location": {
+      "x": 600,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_025",
+     "location": {
+      "x": -600,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_026",
+     "location": {
+      "x": -550,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_027",
+     "location": {
+      "x": -500,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_028",
+     "location": {
+      "x": -450,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_029",
+     "location": {
+      "x": -400,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_030",
+     "location": {
+      "x": -350,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_031",
+     "location": {
+      "x": -300,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_032",
+     "location": {
+      "x": -250,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_033",
+     "location": {
+      "x": -200,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_034",
+     "location": {
+      "x": -150,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_035",
+     "location": {
+      "x": -100,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_036",
+     "location": {
+      "x": -50,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_037",
+     "location": {
+      "x": 0,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_038",
+     "location": {
+      "x": 50,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_039",
+     "location": {
+      "x": 100,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_040",
+     "location": {
+      "x": 150,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_041",
+     "location": {
+      "x": 200,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_042",
+     "location": {
+      "x": 250,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_043",
+     "location": {
+      "x": 300,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_044",
+     "location": {
+      "x": 350,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_045",
+     "location": {
+      "x": 400,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_046",
+     "location": {
+      "x": 450,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_047",
+     "location": {
+      "x": 500,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_048",
+     "location": {
+      "x": 550,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_049",
+     "location": {
+      "x": 600,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_050",
+     "location": {
+      "x": -600,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_051",
+     "location": {
+      "x": -550,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_052",
+     "location": {
+      "x": -500,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_053",
+     "location": {
+      "x": -450,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_054",
+     "location": {
+      "x": -400,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_055",
+     "location": {
+      "x": -350,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_056",
+     "location": {
+      "x": -300,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_057",
+     "location": {
+      "x": -250,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_058",
+     "location": {
+      "x": -200,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_059",
+     "location": {
+      "x": -150,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_060",
+     "location": {
+      "x": -100,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_061",
+     "location": {
+      "x": -50,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_062",
+     "location": {
+      "x": 0,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_063",
+     "location": {
+      "x": 50,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_064",
+     "location": {
+      "x": 100,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_065",
+     "location": {
+      "x": 150,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_066",
+     "location": {
+      "x": 200,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_067",
+     "location": {
+      "x": 250,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_068",
+     "location": {
+      "x": 300,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_069",
+     "location": {
+      "x": 350,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_070",
+     "location": {
+      "x": 400,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_071",
+     "location": {
+      "x": 450,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_072",
+     "location": {
+      "x": 500,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_073",
+     "location": {
+      "x": 550,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_074",
+     "location": {
+      "x": 600,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_075",
+     "location": {
+      "x": -600,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_076",
+     "location": {
+      "x": -550,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_077",
+     "location": {
+      "x": -500,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_078",
+     "location": {
+      "x": -450,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_079",
+     "location": {
+      "x": -400,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_080",
+     "location": {
+      "x": -350,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_081",
+     "location": {
+      "x": -300,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_082",
+     "location": {
+      "x": -250,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_083",
+     "location": {
+      "x": -200,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_084",
+     "location": {
+      "x": -150,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_085",
+     "location": {
+      "x": -100,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_086",
+     "location": {
+      "x": -50,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_087",
+     "location": {
+      "x": 0,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_088",
+     "location": {
+      "x": 50,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_089",
+     "location": {
+      "x": 100,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_090",
+     "location": {
+      "x": 150,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_091",
+     "location": {
+      "x": 200,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_092",
+     "location": {
+      "x": 250,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_093",
+     "location": {
+      "x": 300,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_094",
+     "location": {
+      "x": 350,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_095",
+     "location": {
+      "x": 400,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_096",
+     "location": {
+      "x": 450,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_097",
+     "location": {
+      "x": 500,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_098",
+     "location": {
+      "x": 550,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_099",
+     "location": {
+      "x": 600,
+      "y": -350,
+      "z": 60
+     }
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_500_1",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "500 objets 1",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_100",
+     "location": {
+      "x": -600,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_101",
+     "location": {
+      "x": -550,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_102",
+     "location": {
+      "x": -500,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_103",
+     "location": {
+      "x": -450,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_104",
+     "location": {
+      "x": -400,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_105",
+     "location": {
+      "x": -350,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_106",
+     "location": {
+      "x": -300,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_107",
+     "location": {
+      "x": -250,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_108",
+     "location": {
+      "x": -200,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_109",
+     "location": {
+      "x": -150,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_110",
+     "location": {
+      "x": -100,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_111",
+     "location": {
+      "x": -50,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_112",
+     "location": {
+      "x": 0,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_113",
+     "location": {
+      "x": 50,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_114",
+     "location": {
+      "x": 100,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_115",
+     "location": {
+      "x": 150,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_116",
+     "location": {
+      "x": 200,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_117",
+     "location": {
+      "x": 250,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_118",
+     "location": {
+      "x": 300,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_119",
+     "location": {
+      "x": 350,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_120",
+     "location": {
+      "x": 400,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_121",
+     "location": {
+      "x": 450,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_122",
+     "location": {
+      "x": 500,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_123",
+     "location": {
+      "x": 550,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_124",
+     "location": {
+      "x": 600,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_125",
+     "location": {
+      "x": -600,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_126",
+     "location": {
+      "x": -550,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_127",
+     "location": {
+      "x": -500,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_128",
+     "location": {
+      "x": -450,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_129",
+     "location": {
+      "x": -400,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_130",
+     "location": {
+      "x": -350,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_131",
+     "location": {
+      "x": -300,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_132",
+     "location": {
+      "x": -250,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_133",
+     "location": {
+      "x": -200,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_134",
+     "location": {
+      "x": -150,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_135",
+     "location": {
+      "x": -100,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_136",
+     "location": {
+      "x": -50,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_137",
+     "location": {
+      "x": 0,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_138",
+     "location": {
+      "x": 50,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_139",
+     "location": {
+      "x": 100,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_140",
+     "location": {
+      "x": 150,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_141",
+     "location": {
+      "x": 200,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_142",
+     "location": {
+      "x": 250,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_143",
+     "location": {
+      "x": 300,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_144",
+     "location": {
+      "x": 350,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_145",
+     "location": {
+      "x": 400,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_146",
+     "location": {
+      "x": 450,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_147",
+     "location": {
+      "x": 500,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_148",
+     "location": {
+      "x": 550,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_149",
+     "location": {
+      "x": 600,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_150",
+     "location": {
+      "x": -600,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_151",
+     "location": {
+      "x": -550,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_152",
+     "location": {
+      "x": -500,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_153",
+     "location": {
+      "x": -450,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_154",
+     "location": {
+      "x": -400,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_155",
+     "location": {
+      "x": -350,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_156",
+     "location": {
+      "x": -300,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_157",
+     "location": {
+      "x": -250,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_158",
+     "location": {
+      "x": -200,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_159",
+     "location": {
+      "x": -150,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_160",
+     "location": {
+      "x": -100,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_161",
+     "location": {
+      "x": -50,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_162",
+     "location": {
+      "x": 0,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_163",
+     "location": {
+      "x": 50,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_164",
+     "location": {
+      "x": 100,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_165",
+     "location": {
+      "x": 150,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_166",
+     "location": {
+      "x": 200,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_167",
+     "location": {
+      "x": 250,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_168",
+     "location": {
+      "x": 300,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_169",
+     "location": {
+      "x": 350,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_170",
+     "location": {
+      "x": 400,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_171",
+     "location": {
+      "x": 450,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_172",
+     "location": {
+      "x": 500,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_173",
+     "location": {
+      "x": 550,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_174",
+     "location": {
+      "x": 600,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_175",
+     "location": {
+      "x": -600,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_176",
+     "location": {
+      "x": -550,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_177",
+     "location": {
+      "x": -500,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_178",
+     "location": {
+      "x": -450,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_179",
+     "location": {
+      "x": -400,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_180",
+     "location": {
+      "x": -350,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_181",
+     "location": {
+      "x": -300,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_182",
+     "location": {
+      "x": -250,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_183",
+     "location": {
+      "x": -200,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_184",
+     "location": {
+      "x": -150,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_185",
+     "location": {
+      "x": -100,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_186",
+     "location": {
+      "x": -50,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_187",
+     "location": {
+      "x": 0,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_188",
+     "location": {
+      "x": 50,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_189",
+     "location": {
+      "x": 100,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_190",
+     "location": {
+      "x": 150,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_191",
+     "location": {
+      "x": 200,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_192",
+     "location": {
+      "x": 250,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_193",
+     "location": {
+      "x": 300,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_194",
+     "location": {
+      "x": 350,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_195",
+     "location": {
+      "x": 400,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_196",
+     "location": {
+      "x": 450,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_197",
+     "location": {
+      "x": 500,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_198",
+     "location": {
+      "x": 550,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_199",
+     "location": {
+      "x": 600,
+      "y": -150,
+      "z": 60
+     }
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_500_2",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "500 objets 2",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_200",
+     "location": {
+      "x": -600,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_201",
+     "location": {
+      "x": -550,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_202",
+     "location": {
+      "x": -500,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_203",
+     "location": {
+      "x": -450,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_204",
+     "location": {
+      "x": -400,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_205",
+     "location": {
+      "x": -350,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_206",
+     "location": {
+      "x": -300,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_207",
+     "location": {
+      "x": -250,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_208",
+     "location": {
+      "x": -200,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_209",
+     "location": {
+      "x": -150,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_210",
+     "location": {
+      "x": -100,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_211",
+     "location": {
+      "x": -50,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_212",
+     "location": {
+      "x": 0,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_213",
+     "location": {
+      "x": 50,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_214",
+     "location": {
+      "x": 100,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_215",
+     "location": {
+      "x": 150,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_216",
+     "location": {
+      "x": 200,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_217",
+     "location": {
+      "x": 250,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_218",
+     "location": {
+      "x": 300,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_219",
+     "location": {
+      "x": 350,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_220",
+     "location": {
+      "x": 400,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_221",
+     "location": {
+      "x": 450,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_222",
+     "location": {
+      "x": 500,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_223",
+     "location": {
+      "x": 550,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_224",
+     "location": {
+      "x": 600,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_225",
+     "location": {
+      "x": -600,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_226",
+     "location": {
+      "x": -550,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_227",
+     "location": {
+      "x": -500,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_228",
+     "location": {
+      "x": -450,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_229",
+     "location": {
+      "x": -400,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_230",
+     "location": {
+      "x": -350,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_231",
+     "location": {
+      "x": -300,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_232",
+     "location": {
+      "x": -250,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_233",
+     "location": {
+      "x": -200,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_234",
+     "location": {
+      "x": -150,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_235",
+     "location": {
+      "x": -100,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_236",
+     "location": {
+      "x": -50,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_237",
+     "location": {
+      "x": 0,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_238",
+     "location": {
+      "x": 50,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_239",
+     "location": {
+      "x": 100,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_240",
+     "location": {
+      "x": 150,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_241",
+     "location": {
+      "x": 200,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_242",
+     "location": {
+      "x": 250,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_243",
+     "location": {
+      "x": 300,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_244",
+     "location": {
+      "x": 350,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_245",
+     "location": {
+      "x": 400,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_246",
+     "location": {
+      "x": 450,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_247",
+     "location": {
+      "x": 500,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_248",
+     "location": {
+      "x": 550,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_249",
+     "location": {
+      "x": 600,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_250",
+     "location": {
+      "x": -600,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_251",
+     "location": {
+      "x": -550,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_252",
+     "location": {
+      "x": -500,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_253",
+     "location": {
+      "x": -450,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_254",
+     "location": {
+      "x": -400,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_255",
+     "location": {
+      "x": -350,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_256",
+     "location": {
+      "x": -300,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_257",
+     "location": {
+      "x": -250,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_258",
+     "location": {
+      "x": -200,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_259",
+     "location": {
+      "x": -150,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_260",
+     "location": {
+      "x": -100,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_261",
+     "location": {
+      "x": -50,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_262",
+     "location": {
+      "x": 0,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_263",
+     "location": {
+      "x": 50,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_264",
+     "location": {
+      "x": 100,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_265",
+     "location": {
+      "x": 150,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_266",
+     "location": {
+      "x": 200,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_267",
+     "location": {
+      "x": 250,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_268",
+     "location": {
+      "x": 300,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_269",
+     "location": {
+      "x": 350,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_270",
+     "location": {
+      "x": 400,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_271",
+     "location": {
+      "x": 450,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_272",
+     "location": {
+      "x": 500,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_273",
+     "location": {
+      "x": 550,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_274",
+     "location": {
+      "x": 600,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_275",
+     "location": {
+      "x": -600,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_276",
+     "location": {
+      "x": -550,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_277",
+     "location": {
+      "x": -500,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_278",
+     "location": {
+      "x": -450,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_279",
+     "location": {
+      "x": -400,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_280",
+     "location": {
+      "x": -350,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_281",
+     "location": {
+      "x": -300,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_282",
+     "location": {
+      "x": -250,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_283",
+     "location": {
+      "x": -200,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_284",
+     "location": {
+      "x": -150,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_285",
+     "location": {
+      "x": -100,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_286",
+     "location": {
+      "x": -50,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_287",
+     "location": {
+      "x": 0,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_288",
+     "location": {
+      "x": 50,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_289",
+     "location": {
+      "x": 100,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_290",
+     "location": {
+      "x": 150,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_291",
+     "location": {
+      "x": 200,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_292",
+     "location": {
+      "x": 250,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_293",
+     "location": {
+      "x": 300,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_294",
+     "location": {
+      "x": 350,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_295",
+     "location": {
+      "x": 400,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_296",
+     "location": {
+      "x": 450,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_297",
+     "location": {
+      "x": 500,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_298",
+     "location": {
+      "x": 550,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_299",
+     "location": {
+      "x": 600,
+      "y": 50,
+      "z": 60
+     }
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_500_3",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "500 objets 3",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_300",
+     "location": {
+      "x": -600,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_301",
+     "location": {
+      "x": -550,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_302",
+     "location": {
+      "x": -500,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_303",
+     "location": {
+      "x": -450,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_304",
+     "location": {
+      "x": -400,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_305",
+     "location": {
+      "x": -350,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_306",
+     "location": {
+      "x": -300,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_307",
+     "location": {
+      "x": -250,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_308",
+     "location": {
+      "x": -200,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_309",
+     "location": {
+      "x": -150,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_310",
+     "location": {
+      "x": -100,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_311",
+     "location": {
+      "x": -50,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_312",
+     "location": {
+      "x": 0,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_313",
+     "location": {
+      "x": 50,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_314",
+     "location": {
+      "x": 100,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_315",
+     "location": {
+      "x": 150,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_316",
+     "location": {
+      "x": 200,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_317",
+     "location": {
+      "x": 250,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_318",
+     "location": {
+      "x": 300,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_319",
+     "location": {
+      "x": 350,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_320",
+     "location": {
+      "x": 400,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_321",
+     "location": {
+      "x": 450,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_322",
+     "location": {
+      "x": 500,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_323",
+     "location": {
+      "x": 550,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_324",
+     "location": {
+      "x": 600,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_325",
+     "location": {
+      "x": -600,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_326",
+     "location": {
+      "x": -550,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_327",
+     "location": {
+      "x": -500,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_328",
+     "location": {
+      "x": -450,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_329",
+     "location": {
+      "x": -400,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_330",
+     "location": {
+      "x": -350,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_331",
+     "location": {
+      "x": -300,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_332",
+     "location": {
+      "x": -250,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_333",
+     "location": {
+      "x": -200,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_334",
+     "location": {
+      "x": -150,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_335",
+     "location": {
+      "x": -100,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_336",
+     "location": {
+      "x": -50,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_337",
+     "location": {
+      "x": 0,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_338",
+     "location": {
+      "x": 50,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_339",
+     "location": {
+      "x": 100,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_340",
+     "location": {
+      "x": 150,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_341",
+     "location": {
+      "x": 200,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_342",
+     "location": {
+      "x": 250,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_343",
+     "location": {
+      "x": 300,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_344",
+     "location": {
+      "x": 350,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_345",
+     "location": {
+      "x": 400,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_346",
+     "location": {
+      "x": 450,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_347",
+     "location": {
+      "x": 500,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_348",
+     "location": {
+      "x": 550,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_349",
+     "location": {
+      "x": 600,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_350",
+     "location": {
+      "x": -600,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_351",
+     "location": {
+      "x": -550,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_352",
+     "location": {
+      "x": -500,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_353",
+     "location": {
+      "x": -450,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_354",
+     "location": {
+      "x": -400,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_355",
+     "location": {
+      "x": -350,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_356",
+     "location": {
+      "x": -300,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_357",
+     "location": {
+      "x": -250,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_358",
+     "location": {
+      "x": -200,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_359",
+     "location": {
+      "x": -150,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_360",
+     "location": {
+      "x": -100,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_361",
+     "location": {
+      "x": -50,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_362",
+     "location": {
+      "x": 0,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_363",
+     "location": {
+      "x": 50,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_364",
+     "location": {
+      "x": 100,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_365",
+     "location": {
+      "x": 150,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_366",
+     "location": {
+      "x": 200,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_367",
+     "location": {
+      "x": 250,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_368",
+     "location": {
+      "x": 300,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_369",
+     "location": {
+      "x": 350,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_370",
+     "location": {
+      "x": 400,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_371",
+     "location": {
+      "x": 450,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_372",
+     "location": {
+      "x": 500,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_373",
+     "location": {
+      "x": 550,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_374",
+     "location": {
+      "x": 600,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_375",
+     "location": {
+      "x": -600,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_376",
+     "location": {
+      "x": -550,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_377",
+     "location": {
+      "x": -500,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_378",
+     "location": {
+      "x": -450,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_379",
+     "location": {
+      "x": -400,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_380",
+     "location": {
+      "x": -350,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_381",
+     "location": {
+      "x": -300,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_382",
+     "location": {
+      "x": -250,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_383",
+     "location": {
+      "x": -200,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_384",
+     "location": {
+      "x": -150,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_385",
+     "location": {
+      "x": -100,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_386",
+     "location": {
+      "x": -50,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_387",
+     "location": {
+      "x": 0,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_388",
+     "location": {
+      "x": 50,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_389",
+     "location": {
+      "x": 100,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_390",
+     "location": {
+      "x": 150,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_391",
+     "location": {
+      "x": 200,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_392",
+     "location": {
+      "x": 250,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_393",
+     "location": {
+      "x": 300,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_394",
+     "location": {
+      "x": 350,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_395",
+     "location": {
+      "x": 400,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_396",
+     "location": {
+      "x": 450,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_397",
+     "location": {
+      "x": 500,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_398",
+     "location": {
+      "x": 550,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_399",
+     "location": {
+      "x": 600,
+      "y": 250,
+      "z": 60
+     }
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_500_4",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "500 objets 4",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_400",
+     "location": {
+      "x": -600,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_401",
+     "location": {
+      "x": -550,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_402",
+     "location": {
+      "x": -500,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_403",
+     "location": {
+      "x": -450,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_404",
+     "location": {
+      "x": -400,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_405",
+     "location": {
+      "x": -350,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_406",
+     "location": {
+      "x": -300,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_407",
+     "location": {
+      "x": -250,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_408",
+     "location": {
+      "x": -200,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_409",
+     "location": {
+      "x": -150,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_410",
+     "location": {
+      "x": -100,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_411",
+     "location": {
+      "x": -50,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_412",
+     "location": {
+      "x": 0,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_413",
+     "location": {
+      "x": 50,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_414",
+     "location": {
+      "x": 100,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_415",
+     "location": {
+      "x": 150,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_416",
+     "location": {
+      "x": 200,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_417",
+     "location": {
+      "x": 250,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_418",
+     "location": {
+      "x": 300,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_419",
+     "location": {
+      "x": 350,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_420",
+     "location": {
+      "x": 400,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_421",
+     "location": {
+      "x": 450,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_422",
+     "location": {
+      "x": 500,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_423",
+     "location": {
+      "x": 550,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_424",
+     "location": {
+      "x": 600,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_425",
+     "location": {
+      "x": -600,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_426",
+     "location": {
+      "x": -550,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_427",
+     "location": {
+      "x": -500,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_428",
+     "location": {
+      "x": -450,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_429",
+     "location": {
+      "x": -400,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_430",
+     "location": {
+      "x": -350,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_431",
+     "location": {
+      "x": -300,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_432",
+     "location": {
+      "x": -250,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_433",
+     "location": {
+      "x": -200,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_434",
+     "location": {
+      "x": -150,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_435",
+     "location": {
+      "x": -100,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_436",
+     "location": {
+      "x": -50,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_437",
+     "location": {
+      "x": 0,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_438",
+     "location": {
+      "x": 50,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_439",
+     "location": {
+      "x": 100,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_440",
+     "location": {
+      "x": 150,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_441",
+     "location": {
+      "x": 200,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_442",
+     "location": {
+      "x": 250,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_443",
+     "location": {
+      "x": 300,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_444",
+     "location": {
+      "x": 350,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_445",
+     "location": {
+      "x": 400,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_446",
+     "location": {
+      "x": 450,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_447",
+     "location": {
+      "x": 500,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_448",
+     "location": {
+      "x": 550,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_449",
+     "location": {
+      "x": 600,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_450",
+     "location": {
+      "x": -600,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_451",
+     "location": {
+      "x": -550,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_452",
+     "location": {
+      "x": -500,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_453",
+     "location": {
+      "x": -450,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_454",
+     "location": {
+      "x": -400,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_455",
+     "location": {
+      "x": -350,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_456",
+     "location": {
+      "x": -300,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_457",
+     "location": {
+      "x": -250,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_458",
+     "location": {
+      "x": -200,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_459",
+     "location": {
+      "x": -150,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_460",
+     "location": {
+      "x": -100,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_461",
+     "location": {
+      "x": -50,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_462",
+     "location": {
+      "x": 0,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_463",
+     "location": {
+      "x": 50,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_464",
+     "location": {
+      "x": 100,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_465",
+     "location": {
+      "x": 150,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_466",
+     "location": {
+      "x": 200,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_467",
+     "location": {
+      "x": 250,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_468",
+     "location": {
+      "x": 300,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_469",
+     "location": {
+      "x": 350,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_470",
+     "location": {
+      "x": 400,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_471",
+     "location": {
+      "x": 450,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_472",
+     "location": {
+      "x": 500,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_473",
+     "location": {
+      "x": 550,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_474",
+     "location": {
+      "x": 600,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_475",
+     "location": {
+      "x": -600,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_476",
+     "location": {
+      "x": -550,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_477",
+     "location": {
+      "x": -500,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_478",
+     "location": {
+      "x": -450,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_479",
+     "location": {
+      "x": -400,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_480",
+     "location": {
+      "x": -350,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_481",
+     "location": {
+      "x": -300,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_482",
+     "location": {
+      "x": -250,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_483",
+     "location": {
+      "x": -200,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_484",
+     "location": {
+      "x": -150,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_485",
+     "location": {
+      "x": -100,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_486",
+     "location": {
+      "x": -50,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_487",
+     "location": {
+      "x": 0,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_488",
+     "location": {
+      "x": 50,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_489",
+     "location": {
+      "x": 100,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_490",
+     "location": {
+      "x": 150,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_491",
+     "location": {
+      "x": 200,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_492",
+     "location": {
+      "x": 250,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_493",
+     "location": {
+      "x": 300,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_494",
+     "location": {
+      "x": 350,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_495",
+     "location": {
+      "x": 400,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_496",
+     "location": {
+      "x": 450,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_497",
+     "location": {
+      "x": 500,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_498",
+     "location": {
+      "x": 550,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_499",
+     "location": {
+      "x": 600,
+      "y": 450,
+      "z": 60
+     }
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "bench_500_objets",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_500",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{bench_reference.request_id}}",
+   "after": "{{bench_500_objets.request_id}}"
+  },
+  "expect_json": {
+   "verdict": "plus lent"
+  },
+  "keep": true
+ },
+ {
+  "name": "retrait_500_0",
+  "tool": "unreal_batch",
+  "args": {
+   "actions": [
+    {
+     "action": "delete",
+     "actor_names": [
+      "Perf_000",
+      "Perf_001",
+      "Perf_002",
+      "Perf_003",
+      "Perf_004",
+      "Perf_005",
+      "Perf_006",
+      "Perf_007",
+      "Perf_008",
+      "Perf_009",
+      "Perf_010",
+      "Perf_011",
+      "Perf_012",
+      "Perf_013",
+      "Perf_014",
+      "Perf_015",
+      "Perf_016",
+      "Perf_017",
+      "Perf_018",
+      "Perf_019",
+      "Perf_020",
+      "Perf_021",
+      "Perf_022",
+      "Perf_023",
+      "Perf_024",
+      "Perf_025",
+      "Perf_026",
+      "Perf_027",
+      "Perf_028",
+      "Perf_029",
+      "Perf_030",
+      "Perf_031",
+      "Perf_032",
+      "Perf_033",
+      "Perf_034",
+      "Perf_035",
+      "Perf_036",
+      "Perf_037",
+      "Perf_038",
+      "Perf_039",
+      "Perf_040",
+      "Perf_041",
+      "Perf_042",
+      "Perf_043",
+      "Perf_044",
+      "Perf_045",
+      "Perf_046",
+      "Perf_047",
+      "Perf_048",
+      "Perf_049",
+      "Perf_050",
+      "Perf_051",
+      "Perf_052",
+      "Perf_053",
+      "Perf_054",
+      "Perf_055",
+      "Perf_056",
+      "Perf_057",
+      "Perf_058",
+      "Perf_059",
+      "Perf_060",
+      "Perf_061",
+      "Perf_062",
+      "Perf_063",
+      "Perf_064",
+      "Perf_065",
+      "Perf_066",
+      "Perf_067",
+      "Perf_068",
+      "Perf_069",
+      "Perf_070",
+      "Perf_071",
+      "Perf_072",
+      "Perf_073",
+      "Perf_074",
+      "Perf_075",
+      "Perf_076",
+      "Perf_077",
+      "Perf_078",
+      "Perf_079",
+      "Perf_080",
+      "Perf_081",
+      "Perf_082",
+      "Perf_083",
+      "Perf_084",
+      "Perf_085",
+      "Perf_086",
+      "Perf_087",
+      "Perf_088",
+      "Perf_089",
+      "Perf_090",
+      "Perf_091",
+      "Perf_092",
+      "Perf_093",
+      "Perf_094",
+      "Perf_095",
+      "Perf_096",
+      "Perf_097",
+      "Perf_098",
+      "Perf_099"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "retrait_500_1",
+  "tool": "unreal_batch",
+  "args": {
+   "actions": [
+    {
+     "action": "delete",
+     "actor_names": [
+      "Perf_100",
+      "Perf_101",
+      "Perf_102",
+      "Perf_103",
+      "Perf_104",
+      "Perf_105",
+      "Perf_106",
+      "Perf_107",
+      "Perf_108",
+      "Perf_109",
+      "Perf_110",
+      "Perf_111",
+      "Perf_112",
+      "Perf_113",
+      "Perf_114",
+      "Perf_115",
+      "Perf_116",
+      "Perf_117",
+      "Perf_118",
+      "Perf_119",
+      "Perf_120",
+      "Perf_121",
+      "Perf_122",
+      "Perf_123",
+      "Perf_124",
+      "Perf_125",
+      "Perf_126",
+      "Perf_127",
+      "Perf_128",
+      "Perf_129",
+      "Perf_130",
+      "Perf_131",
+      "Perf_132",
+      "Perf_133",
+      "Perf_134",
+      "Perf_135",
+      "Perf_136",
+      "Perf_137",
+      "Perf_138",
+      "Perf_139",
+      "Perf_140",
+      "Perf_141",
+      "Perf_142",
+      "Perf_143",
+      "Perf_144",
+      "Perf_145",
+      "Perf_146",
+      "Perf_147",
+      "Perf_148",
+      "Perf_149",
+      "Perf_150",
+      "Perf_151",
+      "Perf_152",
+      "Perf_153",
+      "Perf_154",
+      "Perf_155",
+      "Perf_156",
+      "Perf_157",
+      "Perf_158",
+      "Perf_159",
+      "Perf_160",
+      "Perf_161",
+      "Perf_162",
+      "Perf_163",
+      "Perf_164",
+      "Perf_165",
+      "Perf_166",
+      "Perf_167",
+      "Perf_168",
+      "Perf_169",
+      "Perf_170",
+      "Perf_171",
+      "Perf_172",
+      "Perf_173",
+      "Perf_174",
+      "Perf_175",
+      "Perf_176",
+      "Perf_177",
+      "Perf_178",
+      "Perf_179",
+      "Perf_180",
+      "Perf_181",
+      "Perf_182",
+      "Perf_183",
+      "Perf_184",
+      "Perf_185",
+      "Perf_186",
+      "Perf_187",
+      "Perf_188",
+      "Perf_189",
+      "Perf_190",
+      "Perf_191",
+      "Perf_192",
+      "Perf_193",
+      "Perf_194",
+      "Perf_195",
+      "Perf_196",
+      "Perf_197",
+      "Perf_198",
+      "Perf_199"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "retrait_500_2",
+  "tool": "unreal_batch",
+  "args": {
+   "actions": [
+    {
+     "action": "delete",
+     "actor_names": [
+      "Perf_200",
+      "Perf_201",
+      "Perf_202",
+      "Perf_203",
+      "Perf_204",
+      "Perf_205",
+      "Perf_206",
+      "Perf_207",
+      "Perf_208",
+      "Perf_209",
+      "Perf_210",
+      "Perf_211",
+      "Perf_212",
+      "Perf_213",
+      "Perf_214",
+      "Perf_215",
+      "Perf_216",
+      "Perf_217",
+      "Perf_218",
+      "Perf_219",
+      "Perf_220",
+      "Perf_221",
+      "Perf_222",
+      "Perf_223",
+      "Perf_224",
+      "Perf_225",
+      "Perf_226",
+      "Perf_227",
+      "Perf_228",
+      "Perf_229",
+      "Perf_230",
+      "Perf_231",
+      "Perf_232",
+      "Perf_233",
+      "Perf_234",
+      "Perf_235",
+      "Perf_236",
+      "Perf_237",
+      "Perf_238",
+      "Perf_239",
+      "Perf_240",
+      "Perf_241",
+      "Perf_242",
+      "Perf_243",
+      "Perf_244",
+      "Perf_245",
+      "Perf_246",
+      "Perf_247",
+      "Perf_248",
+      "Perf_249",
+      "Perf_250",
+      "Perf_251",
+      "Perf_252",
+      "Perf_253",
+      "Perf_254",
+      "Perf_255",
+      "Perf_256",
+      "Perf_257",
+      "Perf_258",
+      "Perf_259",
+      "Perf_260",
+      "Perf_261",
+      "Perf_262",
+      "Perf_263",
+      "Perf_264",
+      "Perf_265",
+      "Perf_266",
+      "Perf_267",
+      "Perf_268",
+      "Perf_269",
+      "Perf_270",
+      "Perf_271",
+      "Perf_272",
+      "Perf_273",
+      "Perf_274",
+      "Perf_275",
+      "Perf_276",
+      "Perf_277",
+      "Perf_278",
+      "Perf_279",
+      "Perf_280",
+      "Perf_281",
+      "Perf_282",
+      "Perf_283",
+      "Perf_284",
+      "Perf_285",
+      "Perf_286",
+      "Perf_287",
+      "Perf_288",
+      "Perf_289",
+      "Perf_290",
+      "Perf_291",
+      "Perf_292",
+      "Perf_293",
+      "Perf_294",
+      "Perf_295",
+      "Perf_296",
+      "Perf_297",
+      "Perf_298",
+      "Perf_299"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "retrait_500_3",
+  "tool": "unreal_batch",
+  "args": {
+   "actions": [
+    {
+     "action": "delete",
+     "actor_names": [
+      "Perf_300",
+      "Perf_301",
+      "Perf_302",
+      "Perf_303",
+      "Perf_304",
+      "Perf_305",
+      "Perf_306",
+      "Perf_307",
+      "Perf_308",
+      "Perf_309",
+      "Perf_310",
+      "Perf_311",
+      "Perf_312",
+      "Perf_313",
+      "Perf_314",
+      "Perf_315",
+      "Perf_316",
+      "Perf_317",
+      "Perf_318",
+      "Perf_319",
+      "Perf_320",
+      "Perf_321",
+      "Perf_322",
+      "Perf_323",
+      "Perf_324",
+      "Perf_325",
+      "Perf_326",
+      "Perf_327",
+      "Perf_328",
+      "Perf_329",
+      "Perf_330",
+      "Perf_331",
+      "Perf_332",
+      "Perf_333",
+      "Perf_334",
+      "Perf_335",
+      "Perf_336",
+      "Perf_337",
+      "Perf_338",
+      "Perf_339",
+      "Perf_340",
+      "Perf_341",
+      "Perf_342",
+      "Perf_343",
+      "Perf_344",
+      "Perf_345",
+      "Perf_346",
+      "Perf_347",
+      "Perf_348",
+      "Perf_349",
+      "Perf_350",
+      "Perf_351",
+      "Perf_352",
+      "Perf_353",
+      "Perf_354",
+      "Perf_355",
+      "Perf_356",
+      "Perf_357",
+      "Perf_358",
+      "Perf_359",
+      "Perf_360",
+      "Perf_361",
+      "Perf_362",
+      "Perf_363",
+      "Perf_364",
+      "Perf_365",
+      "Perf_366",
+      "Perf_367",
+      "Perf_368",
+      "Perf_369",
+      "Perf_370",
+      "Perf_371",
+      "Perf_372",
+      "Perf_373",
+      "Perf_374",
+      "Perf_375",
+      "Perf_376",
+      "Perf_377",
+      "Perf_378",
+      "Perf_379",
+      "Perf_380",
+      "Perf_381",
+      "Perf_382",
+      "Perf_383",
+      "Perf_384",
+      "Perf_385",
+      "Perf_386",
+      "Perf_387",
+      "Perf_388",
+      "Perf_389",
+      "Perf_390",
+      "Perf_391",
+      "Perf_392",
+      "Perf_393",
+      "Perf_394",
+      "Perf_395",
+      "Perf_396",
+      "Perf_397",
+      "Perf_398",
+      "Perf_399"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "retrait_500_4",
+  "tool": "unreal_batch",
+  "args": {
+   "actions": [
+    {
+     "action": "delete",
+     "actor_names": [
+      "Perf_400",
+      "Perf_401",
+      "Perf_402",
+      "Perf_403",
+      "Perf_404",
+      "Perf_405",
+      "Perf_406",
+      "Perf_407",
+      "Perf_408",
+      "Perf_409",
+      "Perf_410",
+      "Perf_411",
+      "Perf_412",
+      "Perf_413",
+      "Perf_414",
+      "Perf_415",
+      "Perf_416",
+      "Perf_417",
+      "Perf_418",
+      "Perf_419",
+      "Perf_420",
+      "Perf_421",
+      "Perf_422",
+      "Perf_423",
+      "Perf_424",
+      "Perf_425",
+      "Perf_426",
+      "Perf_427",
+      "Perf_428",
+      "Perf_429",
+      "Perf_430",
+      "Perf_431",
+      "Perf_432",
+      "Perf_433",
+      "Perf_434",
+      "Perf_435",
+      "Perf_436",
+      "Perf_437",
+      "Perf_438",
+      "Perf_439",
+      "Perf_440",
+      "Perf_441",
+      "Perf_442",
+      "Perf_443",
+      "Perf_444",
+      "Perf_445",
+      "Perf_446",
+      "Perf_447",
+      "Perf_448",
+      "Perf_449",
+      "Perf_450",
+      "Perf_451",
+      "Perf_452",
+      "Perf_453",
+      "Perf_454",
+      "Perf_455",
+      "Perf_456",
+      "Perf_457",
+      "Perf_458",
+      "Perf_459",
+      "Perf_460",
+      "Perf_461",
+      "Perf_462",
+      "Perf_463",
+      "Perf_464",
+      "Perf_465",
+      "Perf_466",
+      "Perf_467",
+      "Perf_468",
+      "Perf_469",
+      "Perf_470",
+      "Perf_471",
+      "Perf_472",
+      "Perf_473",
+      "Perf_474",
+      "Perf_475",
+      "Perf_476",
+      "Perf_477",
+      "Perf_478",
+      "Perf_479",
+      "Perf_480",
+      "Perf_481",
+      "Perf_482",
+      "Perf_483",
+      "Perf_484",
+      "Perf_485",
+      "Perf_486",
+      "Perf_487",
+      "Perf_488",
+      "Perf_489",
+      "Perf_490",
+      "Perf_491",
+      "Perf_492",
+      "Perf_493",
+      "Perf_494",
+      "Perf_495",
+      "Perf_496",
+      "Perf_497",
+      "Perf_498",
+      "Perf_499"
+     ]
+    }
+   ]
+  }
+ }
+]

@@ -1,4 +1,4 @@
-# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 294 names; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError). One per line; lines starting with # are ignored.
+# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 297 names; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter). One per line; lines starting with # are ignored.
 UnrealClaude.Blueprint.BatchPrevalidation
 UnrealClaude.Blueprint.EmptyAndReadonlyDefaults
 UnrealClaude.Blueprint.FailedBatchRestoresSource
@@ -273,6 +273,9 @@ UnrealClaude.MCP.Tools.TaskStatus.GetInfo
 UnrealClaude.MCP.Tools.TaskStatus.InvalidTaskId
 UnrealClaude.MCP.Tools.TaskSubmit.GetInfo
 UnrealClaude.MCP.Tools.TaskSubmit.MissingToolName
+UnrealClaude.Performance.Compare
+UnrealClaude.Performance.Inputs
+UnrealClaude.Performance.Limiter
 UnrealClaude.Performance.Percentiles
 UnrealClaude.Runtime.RegistryAndSeed
 UnrealClaude.ScriptType.StringToType.EditorUtilityFallsBackToConsole

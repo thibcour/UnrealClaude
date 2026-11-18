@@ -13,6 +13,8 @@ param(
     [string]$BridgeDirectory = '',
     [string]$Map = '/Game/Maps/Reference',
     [ValidateSet('', 'fr', 'en')][string]$Culture = '',
+    # Lot 15: GPU index for -graphicsadapter (e.g. 1 = Intel UHD 770 on this PC).
+    [ValidateRange(-1, 7)][int]$GraphicsAdapter = -1,
     [ValidateRange(30, 900)][int]$EditorTimeoutSeconds = 180
 )
 Set-StrictMode -Version Latest
@@ -30,6 +32,7 @@ try {
     $exe = Join-Path $EngineRoot 'Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
     $args = @($ProjectPath, $Map, '-unattended', '-RenderOffScreen', '-nosplash', '-nosound', '-nop4', '-NoLiveCoding', ('-abslog=' + (Join-Path $run 'editor.log')))
     if ($Culture) { $args += @(('-culture=' + $Culture), ('-language=' + $Culture)) }
+    if ($GraphicsAdapter -ge 0) { $args += ('-graphicsadapter=' + $GraphicsAdapter) }
     $start = New-Object Diagnostics.ProcessStartInfo
     $start.FileName = $exe; $start.Arguments = (($args | ForEach-Object { ConvertTo-WindowsArgument $_ }) -join ' ')
     $start.UseShellExecute = $false; $start.CreateNoWindow = $true

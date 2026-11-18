@@ -1,0 +1,8205 @@
+[
+ {
+  "name": "bench_A",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true,
+   "resolution_matches_request": true
+  },
+  "keep": true
+ },
+ {
+  "name": "bench_B",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true,
+   "resolution_matches_request": true
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_A_B",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{bench_A.request_id}}",
+   "after": "{{bench_B.request_id}}"
+  },
+  "keep": true
+ },
+ {
+  "name": "ajout_0",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 0",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_000",
+     "location": {
+      "x": -600,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_000",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_001",
+     "location": {
+      "x": -550,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_001",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_002",
+     "location": {
+      "x": -500,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_002",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_003",
+     "location": {
+      "x": -450,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_003",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_004",
+     "location": {
+      "x": -400,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_004",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_005",
+     "location": {
+      "x": -350,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_005",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_006",
+     "location": {
+      "x": -300,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_006",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_007",
+     "location": {
+      "x": -250,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_007",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_008",
+     "location": {
+      "x": -200,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_008",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_009",
+     "location": {
+      "x": -150,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_009",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_010",
+     "location": {
+      "x": -100,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_010",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_011",
+     "location": {
+      "x": -50,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_011",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_012",
+     "location": {
+      "x": 0,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_012",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_013",
+     "location": {
+      "x": 50,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_013",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_014",
+     "location": {
+      "x": 100,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_014",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_015",
+     "location": {
+      "x": 150,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_015",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_016",
+     "location": {
+      "x": 200,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_016",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_017",
+     "location": {
+      "x": 250,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_017",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_018",
+     "location": {
+      "x": 300,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_018",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_019",
+     "location": {
+      "x": 350,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_019",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_020",
+     "location": {
+      "x": 400,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_020",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_021",
+     "location": {
+      "x": 450,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_021",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_022",
+     "location": {
+      "x": 500,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_022",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_023",
+     "location": {
+      "x": 550,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_023",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_024",
+     "location": {
+      "x": 600,
+      "y": -500,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_024",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_025",
+     "location": {
+      "x": -600,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_025",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_026",
+     "location": {
+      "x": -550,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_026",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_027",
+     "location": {
+      "x": -500,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_027",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_028",
+     "location": {
+      "x": -450,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_028",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_029",
+     "location": {
+      "x": -400,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_029",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_030",
+     "location": {
+      "x": -350,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_030",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_031",
+     "location": {
+      "x": -300,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_031",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_032",
+     "location": {
+      "x": -250,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_032",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_033",
+     "location": {
+      "x": -200,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_033",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_034",
+     "location": {
+      "x": -150,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_034",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_035",
+     "location": {
+      "x": -100,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_035",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_036",
+     "location": {
+      "x": -50,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_036",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_037",
+     "location": {
+      "x": 0,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_037",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_038",
+     "location": {
+      "x": 50,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_038",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_039",
+     "location": {
+      "x": 100,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_039",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_040",
+     "location": {
+      "x": 150,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_040",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_041",
+     "location": {
+      "x": 200,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_041",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_042",
+     "location": {
+      "x": 250,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_042",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_043",
+     "location": {
+      "x": 300,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_043",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_044",
+     "location": {
+      "x": 350,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_044",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_045",
+     "location": {
+      "x": 400,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_045",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_046",
+     "location": {
+      "x": 450,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_046",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_047",
+     "location": {
+      "x": 500,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_047",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_048",
+     "location": {
+      "x": 550,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_048",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_049",
+     "location": {
+      "x": 600,
+      "y": -450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_049",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_1",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 1",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_050",
+     "location": {
+      "x": -600,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_050",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_051",
+     "location": {
+      "x": -550,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_051",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_052",
+     "location": {
+      "x": -500,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_052",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_053",
+     "location": {
+      "x": -450,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_053",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_054",
+     "location": {
+      "x": -400,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_054",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_055",
+     "location": {
+      "x": -350,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_055",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_056",
+     "location": {
+      "x": -300,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_056",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_057",
+     "location": {
+      "x": -250,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_057",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_058",
+     "location": {
+      "x": -200,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_058",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_059",
+     "location": {
+      "x": -150,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_059",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_060",
+     "location": {
+      "x": -100,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_060",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_061",
+     "location": {
+      "x": -50,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_061",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_062",
+     "location": {
+      "x": 0,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_062",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_063",
+     "location": {
+      "x": 50,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_063",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_064",
+     "location": {
+      "x": 100,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_064",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_065",
+     "location": {
+      "x": 150,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_065",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_066",
+     "location": {
+      "x": 200,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_066",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_067",
+     "location": {
+      "x": 250,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_067",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_068",
+     "location": {
+      "x": 300,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_068",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_069",
+     "location": {
+      "x": 350,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_069",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_070",
+     "location": {
+      "x": 400,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_070",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_071",
+     "location": {
+      "x": 450,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_071",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_072",
+     "location": {
+      "x": 500,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_072",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_073",
+     "location": {
+      "x": 550,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_073",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_074",
+     "location": {
+      "x": 600,
+      "y": -400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_074",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_075",
+     "location": {
+      "x": -600,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_075",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_076",
+     "location": {
+      "x": -550,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_076",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_077",
+     "location": {
+      "x": -500,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_077",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_078",
+     "location": {
+      "x": -450,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_078",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_079",
+     "location": {
+      "x": -400,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_079",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_080",
+     "location": {
+      "x": -350,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_080",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_081",
+     "location": {
+      "x": -300,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_081",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_082",
+     "location": {
+      "x": -250,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_082",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_083",
+     "location": {
+      "x": -200,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_083",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_084",
+     "location": {
+      "x": -150,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_084",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_085",
+     "location": {
+      "x": -100,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_085",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_086",
+     "location": {
+      "x": -50,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_086",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_087",
+     "location": {
+      "x": 0,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_087",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_088",
+     "location": {
+      "x": 50,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_088",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_089",
+     "location": {
+      "x": 100,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_089",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_090",
+     "location": {
+      "x": 150,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_090",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_091",
+     "location": {
+      "x": 200,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_091",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_092",
+     "location": {
+      "x": 250,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_092",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_093",
+     "location": {
+      "x": 300,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_093",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_094",
+     "location": {
+      "x": 350,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_094",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_095",
+     "location": {
+      "x": 400,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_095",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_096",
+     "location": {
+      "x": 450,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_096",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_097",
+     "location": {
+      "x": 500,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_097",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_098",
+     "location": {
+      "x": 550,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_098",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_099",
+     "location": {
+      "x": 600,
+      "y": -350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_099",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_2",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 2",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_100",
+     "location": {
+      "x": -600,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_100",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_101",
+     "location": {
+      "x": -550,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_101",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_102",
+     "location": {
+      "x": -500,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_102",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_103",
+     "location": {
+      "x": -450,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_103",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_104",
+     "location": {
+      "x": -400,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_104",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_105",
+     "location": {
+      "x": -350,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_105",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_106",
+     "location": {
+      "x": -300,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_106",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_107",
+     "location": {
+      "x": -250,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_107",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_108",
+     "location": {
+      "x": -200,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_108",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_109",
+     "location": {
+      "x": -150,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_109",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_110",
+     "location": {
+      "x": -100,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_110",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_111",
+     "location": {
+      "x": -50,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_111",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_112",
+     "location": {
+      "x": 0,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_112",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_113",
+     "location": {
+      "x": 50,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_113",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_114",
+     "location": {
+      "x": 100,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_114",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_115",
+     "location": {
+      "x": 150,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_115",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_116",
+     "location": {
+      "x": 200,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_116",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_117",
+     "location": {
+      "x": 250,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_117",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_118",
+     "location": {
+      "x": 300,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_118",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_119",
+     "location": {
+      "x": 350,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_119",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_120",
+     "location": {
+      "x": 400,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_120",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_121",
+     "location": {
+      "x": 450,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_121",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_122",
+     "location": {
+      "x": 500,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_122",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_123",
+     "location": {
+      "x": 550,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_123",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_124",
+     "location": {
+      "x": 600,
+      "y": -300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_124",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_125",
+     "location": {
+      "x": -600,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_125",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_126",
+     "location": {
+      "x": -550,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_126",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_127",
+     "location": {
+      "x": -500,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_127",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_128",
+     "location": {
+      "x": -450,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_128",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_129",
+     "location": {
+      "x": -400,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_129",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_130",
+     "location": {
+      "x": -350,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_130",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_131",
+     "location": {
+      "x": -300,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_131",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_132",
+     "location": {
+      "x": -250,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_132",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_133",
+     "location": {
+      "x": -200,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_133",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_134",
+     "location": {
+      "x": -150,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_134",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_135",
+     "location": {
+      "x": -100,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_135",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_136",
+     "location": {
+      "x": -50,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_136",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_137",
+     "location": {
+      "x": 0,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_137",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_138",
+     "location": {
+      "x": 50,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_138",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_139",
+     "location": {
+      "x": 100,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_139",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_140",
+     "location": {
+      "x": 150,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_140",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_141",
+     "location": {
+      "x": 200,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_141",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_142",
+     "location": {
+      "x": 250,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_142",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_143",
+     "location": {
+      "x": 300,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_143",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_144",
+     "location": {
+      "x": 350,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_144",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_145",
+     "location": {
+      "x": 400,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_145",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_146",
+     "location": {
+      "x": 450,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_146",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_147",
+     "location": {
+      "x": 500,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_147",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_148",
+     "location": {
+      "x": 550,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_148",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_149",
+     "location": {
+      "x": 600,
+      "y": -250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_149",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_3",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 3",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_150",
+     "location": {
+      "x": -600,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_150",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_151",
+     "location": {
+      "x": -550,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_151",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_152",
+     "location": {
+      "x": -500,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_152",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_153",
+     "location": {
+      "x": -450,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_153",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_154",
+     "location": {
+      "x": -400,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_154",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_155",
+     "location": {
+      "x": -350,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_155",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_156",
+     "location": {
+      "x": -300,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_156",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_157",
+     "location": {
+      "x": -250,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_157",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_158",
+     "location": {
+      "x": -200,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_158",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_159",
+     "location": {
+      "x": -150,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_159",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_160",
+     "location": {
+      "x": -100,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_160",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_161",
+     "location": {
+      "x": -50,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_161",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_162",
+     "location": {
+      "x": 0,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_162",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_163",
+     "location": {
+      "x": 50,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_163",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_164",
+     "location": {
+      "x": 100,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_164",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_165",
+     "location": {
+      "x": 150,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_165",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_166",
+     "location": {
+      "x": 200,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_166",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_167",
+     "location": {
+      "x": 250,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_167",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_168",
+     "location": {
+      "x": 300,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_168",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_169",
+     "location": {
+      "x": 350,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_169",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_170",
+     "location": {
+      "x": 400,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_170",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_171",
+     "location": {
+      "x": 450,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_171",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_172",
+     "location": {
+      "x": 500,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_172",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_173",
+     "location": {
+      "x": 550,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_173",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_174",
+     "location": {
+      "x": 600,
+      "y": -200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_174",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_175",
+     "location": {
+      "x": -600,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_175",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_176",
+     "location": {
+      "x": -550,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_176",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_177",
+     "location": {
+      "x": -500,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_177",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_178",
+     "location": {
+      "x": -450,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_178",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_179",
+     "location": {
+      "x": -400,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_179",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_180",
+     "location": {
+      "x": -350,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_180",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_181",
+     "location": {
+      "x": -300,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_181",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_182",
+     "location": {
+      "x": -250,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_182",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_183",
+     "location": {
+      "x": -200,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_183",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_184",
+     "location": {
+      "x": -150,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_184",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_185",
+     "location": {
+      "x": -100,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_185",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_186",
+     "location": {
+      "x": -50,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_186",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_187",
+     "location": {
+      "x": 0,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_187",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_188",
+     "location": {
+      "x": 50,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_188",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_189",
+     "location": {
+      "x": 100,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_189",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_190",
+     "location": {
+      "x": 150,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_190",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_191",
+     "location": {
+      "x": 200,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_191",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_192",
+     "location": {
+      "x": 250,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_192",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_193",
+     "location": {
+      "x": 300,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_193",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_194",
+     "location": {
+      "x": 350,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_194",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_195",
+     "location": {
+      "x": 400,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_195",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_196",
+     "location": {
+      "x": 450,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_196",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_197",
+     "location": {
+      "x": 500,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_197",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_198",
+     "location": {
+      "x": 550,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_198",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_199",
+     "location": {
+      "x": 600,
+      "y": -150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_199",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_4",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 4",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_200",
+     "location": {
+      "x": -600,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_200",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_201",
+     "location": {
+      "x": -550,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_201",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_202",
+     "location": {
+      "x": -500,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_202",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_203",
+     "location": {
+      "x": -450,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_203",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_204",
+     "location": {
+      "x": -400,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_204",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_205",
+     "location": {
+      "x": -350,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_205",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_206",
+     "location": {
+      "x": -300,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_206",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_207",
+     "location": {
+      "x": -250,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_207",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_208",
+     "location": {
+      "x": -200,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_208",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_209",
+     "location": {
+      "x": -150,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_209",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_210",
+     "location": {
+      "x": -100,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_210",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_211",
+     "location": {
+      "x": -50,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_211",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_212",
+     "location": {
+      "x": 0,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_212",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_213",
+     "location": {
+      "x": 50,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_213",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_214",
+     "location": {
+      "x": 100,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_214",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_215",
+     "location": {
+      "x": 150,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_215",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_216",
+     "location": {
+      "x": 200,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_216",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_217",
+     "location": {
+      "x": 250,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_217",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_218",
+     "location": {
+      "x": 300,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_218",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_219",
+     "location": {
+      "x": 350,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_219",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_220",
+     "location": {
+      "x": 400,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_220",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_221",
+     "location": {
+      "x": 450,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_221",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_222",
+     "location": {
+      "x": 500,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_222",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_223",
+     "location": {
+      "x": 550,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_223",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_224",
+     "location": {
+      "x": 600,
+      "y": -100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_224",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_225",
+     "location": {
+      "x": -600,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_225",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_226",
+     "location": {
+      "x": -550,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_226",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_227",
+     "location": {
+      "x": -500,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_227",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_228",
+     "location": {
+      "x": -450,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_228",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_229",
+     "location": {
+      "x": -400,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_229",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_230",
+     "location": {
+      "x": -350,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_230",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_231",
+     "location": {
+      "x": -300,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_231",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_232",
+     "location": {
+      "x": -250,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_232",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_233",
+     "location": {
+      "x": -200,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_233",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_234",
+     "location": {
+      "x": -150,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_234",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_235",
+     "location": {
+      "x": -100,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_235",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_236",
+     "location": {
+      "x": -50,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_236",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_237",
+     "location": {
+      "x": 0,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_237",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_238",
+     "location": {
+      "x": 50,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_238",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_239",
+     "location": {
+      "x": 100,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_239",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_240",
+     "location": {
+      "x": 150,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_240",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_241",
+     "location": {
+      "x": 200,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_241",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_242",
+     "location": {
+      "x": 250,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_242",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_243",
+     "location": {
+      "x": 300,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_243",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_244",
+     "location": {
+      "x": 350,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_244",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_245",
+     "location": {
+      "x": 400,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_245",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_246",
+     "location": {
+      "x": 450,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_246",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_247",
+     "location": {
+      "x": 500,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_247",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_248",
+     "location": {
+      "x": 550,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_248",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_249",
+     "location": {
+      "x": 600,
+      "y": -50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_249",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_5",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 5",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_250",
+     "location": {
+      "x": -600,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_250",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_251",
+     "location": {
+      "x": -550,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_251",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_252",
+     "location": {
+      "x": -500,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_252",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_253",
+     "location": {
+      "x": -450,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_253",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_254",
+     "location": {
+      "x": -400,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_254",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_255",
+     "location": {
+      "x": -350,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_255",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_256",
+     "location": {
+      "x": -300,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_256",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_257",
+     "location": {
+      "x": -250,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_257",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_258",
+     "location": {
+      "x": -200,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_258",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_259",
+     "location": {
+      "x": -150,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_259",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_260",
+     "location": {
+      "x": -100,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_260",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_261",
+     "location": {
+      "x": -50,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_261",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_262",
+     "location": {
+      "x": 0,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_262",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_263",
+     "location": {
+      "x": 50,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_263",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_264",
+     "location": {
+      "x": 100,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_264",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_265",
+     "location": {
+      "x": 150,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_265",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_266",
+     "location": {
+      "x": 200,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_266",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_267",
+     "location": {
+      "x": 250,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_267",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_268",
+     "location": {
+      "x": 300,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_268",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_269",
+     "location": {
+      "x": 350,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_269",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_270",
+     "location": {
+      "x": 400,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_270",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_271",
+     "location": {
+      "x": 450,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_271",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_272",
+     "location": {
+      "x": 500,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_272",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_273",
+     "location": {
+      "x": 550,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_273",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_274",
+     "location": {
+      "x": 600,
+      "y": 0,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_274",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_275",
+     "location": {
+      "x": -600,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_275",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_276",
+     "location": {
+      "x": -550,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_276",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_277",
+     "location": {
+      "x": -500,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_277",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_278",
+     "location": {
+      "x": -450,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_278",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_279",
+     "location": {
+      "x": -400,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_279",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_280",
+     "location": {
+      "x": -350,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_280",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_281",
+     "location": {
+      "x": -300,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_281",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_282",
+     "location": {
+      "x": -250,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_282",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_283",
+     "location": {
+      "x": -200,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_283",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_284",
+     "location": {
+      "x": -150,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_284",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_285",
+     "location": {
+      "x": -100,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_285",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_286",
+     "location": {
+      "x": -50,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_286",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_287",
+     "location": {
+      "x": 0,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_287",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_288",
+     "location": {
+      "x": 50,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_288",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_289",
+     "location": {
+      "x": 100,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_289",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_290",
+     "location": {
+      "x": 150,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_290",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_291",
+     "location": {
+      "x": 200,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_291",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_292",
+     "location": {
+      "x": 250,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_292",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_293",
+     "location": {
+      "x": 300,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_293",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_294",
+     "location": {
+      "x": 350,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_294",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_295",
+     "location": {
+      "x": 400,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_295",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_296",
+     "location": {
+      "x": 450,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_296",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_297",
+     "location": {
+      "x": 500,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_297",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_298",
+     "location": {
+      "x": 550,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_298",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_299",
+     "location": {
+      "x": 600,
+      "y": 50,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_299",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_6",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 6",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_300",
+     "location": {
+      "x": -600,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_300",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_301",
+     "location": {
+      "x": -550,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_301",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_302",
+     "location": {
+      "x": -500,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_302",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_303",
+     "location": {
+      "x": -450,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_303",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_304",
+     "location": {
+      "x": -400,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_304",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_305",
+     "location": {
+      "x": -350,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_305",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_306",
+     "location": {
+      "x": -300,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_306",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_307",
+     "location": {
+      "x": -250,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_307",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_308",
+     "location": {
+      "x": -200,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_308",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_309",
+     "location": {
+      "x": -150,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_309",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_310",
+     "location": {
+      "x": -100,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_310",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_311",
+     "location": {
+      "x": -50,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_311",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_312",
+     "location": {
+      "x": 0,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_312",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_313",
+     "location": {
+      "x": 50,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_313",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_314",
+     "location": {
+      "x": 100,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_314",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_315",
+     "location": {
+      "x": 150,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_315",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_316",
+     "location": {
+      "x": 200,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_316",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_317",
+     "location": {
+      "x": 250,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_317",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_318",
+     "location": {
+      "x": 300,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_318",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_319",
+     "location": {
+      "x": 350,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_319",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_320",
+     "location": {
+      "x": 400,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_320",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_321",
+     "location": {
+      "x": 450,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_321",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_322",
+     "location": {
+      "x": 500,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_322",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_323",
+     "location": {
+      "x": 550,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_323",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_324",
+     "location": {
+      "x": 600,
+      "y": 100,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_324",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_325",
+     "location": {
+      "x": -600,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_325",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_326",
+     "location": {
+      "x": -550,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_326",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_327",
+     "location": {
+      "x": -500,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_327",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_328",
+     "location": {
+      "x": -450,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_328",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_329",
+     "location": {
+      "x": -400,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_329",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_330",
+     "location": {
+      "x": -350,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_330",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_331",
+     "location": {
+      "x": -300,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_331",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_332",
+     "location": {
+      "x": -250,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_332",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_333",
+     "location": {
+      "x": -200,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_333",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_334",
+     "location": {
+      "x": -150,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_334",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_335",
+     "location": {
+      "x": -100,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_335",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_336",
+     "location": {
+      "x": -50,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_336",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_337",
+     "location": {
+      "x": 0,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_337",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_338",
+     "location": {
+      "x": 50,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_338",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_339",
+     "location": {
+      "x": 100,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_339",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_340",
+     "location": {
+      "x": 150,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_340",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_341",
+     "location": {
+      "x": 200,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_341",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_342",
+     "location": {
+      "x": 250,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_342",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_343",
+     "location": {
+      "x": 300,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_343",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_344",
+     "location": {
+      "x": 350,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_344",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_345",
+     "location": {
+      "x": 400,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_345",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_346",
+     "location": {
+      "x": 450,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_346",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_347",
+     "location": {
+      "x": 500,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_347",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_348",
+     "location": {
+      "x": 550,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_348",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_349",
+     "location": {
+      "x": 600,
+      "y": 150,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_349",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_7",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 7",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_350",
+     "location": {
+      "x": -600,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_350",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_351",
+     "location": {
+      "x": -550,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_351",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_352",
+     "location": {
+      "x": -500,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_352",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_353",
+     "location": {
+      "x": -450,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_353",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_354",
+     "location": {
+      "x": -400,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_354",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_355",
+     "location": {
+      "x": -350,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_355",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_356",
+     "location": {
+      "x": -300,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_356",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_357",
+     "location": {
+      "x": -250,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_357",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_358",
+     "location": {
+      "x": -200,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_358",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_359",
+     "location": {
+      "x": -150,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_359",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_360",
+     "location": {
+      "x": -100,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_360",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_361",
+     "location": {
+      "x": -50,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_361",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_362",
+     "location": {
+      "x": 0,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_362",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_363",
+     "location": {
+      "x": 50,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_363",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_364",
+     "location": {
+      "x": 100,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_364",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_365",
+     "location": {
+      "x": 150,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_365",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_366",
+     "location": {
+      "x": 200,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_366",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_367",
+     "location": {
+      "x": 250,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_367",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_368",
+     "location": {
+      "x": 300,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_368",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_369",
+     "location": {
+      "x": 350,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_369",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_370",
+     "location": {
+      "x": 400,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_370",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_371",
+     "location": {
+      "x": 450,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_371",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_372",
+     "location": {
+      "x": 500,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_372",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_373",
+     "location": {
+      "x": 550,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_373",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_374",
+     "location": {
+      "x": 600,
+      "y": 200,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_374",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_375",
+     "location": {
+      "x": -600,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_375",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_376",
+     "location": {
+      "x": -550,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_376",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_377",
+     "location": {
+      "x": -500,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_377",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_378",
+     "location": {
+      "x": -450,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_378",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_379",
+     "location": {
+      "x": -400,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_379",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_380",
+     "location": {
+      "x": -350,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_380",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_381",
+     "location": {
+      "x": -300,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_381",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_382",
+     "location": {
+      "x": -250,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_382",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_383",
+     "location": {
+      "x": -200,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_383",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_384",
+     "location": {
+      "x": -150,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_384",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_385",
+     "location": {
+      "x": -100,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_385",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_386",
+     "location": {
+      "x": -50,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_386",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_387",
+     "location": {
+      "x": 0,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_387",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_388",
+     "location": {
+      "x": 50,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_388",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_389",
+     "location": {
+      "x": 100,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_389",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_390",
+     "location": {
+      "x": 150,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_390",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_391",
+     "location": {
+      "x": 200,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_391",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_392",
+     "location": {
+      "x": 250,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_392",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_393",
+     "location": {
+      "x": 300,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_393",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_394",
+     "location": {
+      "x": 350,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_394",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_395",
+     "location": {
+      "x": 400,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_395",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_396",
+     "location": {
+      "x": 450,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_396",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_397",
+     "location": {
+      "x": 500,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_397",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_398",
+     "location": {
+      "x": 550,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_398",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_399",
+     "location": {
+      "x": 600,
+      "y": 250,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_399",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_8",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 8",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_400",
+     "location": {
+      "x": -600,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_400",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_401",
+     "location": {
+      "x": -550,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_401",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_402",
+     "location": {
+      "x": -500,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_402",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_403",
+     "location": {
+      "x": -450,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_403",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_404",
+     "location": {
+      "x": -400,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_404",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_405",
+     "location": {
+      "x": -350,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_405",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_406",
+     "location": {
+      "x": -300,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_406",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_407",
+     "location": {
+      "x": -250,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_407",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_408",
+     "location": {
+      "x": -200,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_408",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_409",
+     "location": {
+      "x": -150,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_409",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_410",
+     "location": {
+      "x": -100,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_410",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_411",
+     "location": {
+      "x": -50,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_411",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_412",
+     "location": {
+      "x": 0,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_412",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_413",
+     "location": {
+      "x": 50,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_413",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_414",
+     "location": {
+      "x": 100,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_414",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_415",
+     "location": {
+      "x": 150,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_415",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_416",
+     "location": {
+      "x": 200,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_416",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_417",
+     "location": {
+      "x": 250,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_417",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_418",
+     "location": {
+      "x": 300,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_418",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_419",
+     "location": {
+      "x": 350,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_419",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_420",
+     "location": {
+      "x": 400,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_420",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_421",
+     "location": {
+      "x": 450,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_421",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_422",
+     "location": {
+      "x": 500,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_422",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_423",
+     "location": {
+      "x": 550,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_423",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_424",
+     "location": {
+      "x": 600,
+      "y": 300,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_424",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_425",
+     "location": {
+      "x": -600,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_425",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_426",
+     "location": {
+      "x": -550,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_426",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_427",
+     "location": {
+      "x": -500,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_427",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_428",
+     "location": {
+      "x": -450,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_428",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_429",
+     "location": {
+      "x": -400,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_429",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_430",
+     "location": {
+      "x": -350,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_430",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_431",
+     "location": {
+      "x": -300,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_431",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_432",
+     "location": {
+      "x": -250,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_432",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_433",
+     "location": {
+      "x": -200,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_433",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_434",
+     "location": {
+      "x": -150,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_434",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_435",
+     "location": {
+      "x": -100,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_435",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_436",
+     "location": {
+      "x": -50,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_436",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_437",
+     "location": {
+      "x": 0,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_437",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_438",
+     "location": {
+      "x": 50,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_438",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_439",
+     "location": {
+      "x": 100,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_439",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_440",
+     "location": {
+      "x": 150,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_440",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_441",
+     "location": {
+      "x": 200,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_441",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_442",
+     "location": {
+      "x": 250,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_442",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_443",
+     "location": {
+      "x": 300,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_443",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_444",
+     "location": {
+      "x": 350,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_444",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_445",
+     "location": {
+      "x": 400,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_445",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_446",
+     "location": {
+      "x": 450,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_446",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_447",
+     "location": {
+      "x": 500,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_447",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_448",
+     "location": {
+      "x": 550,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_448",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_449",
+     "location": {
+      "x": 600,
+      "y": 350,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_449",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "ajout_9",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "objets 9",
+   "actions": [
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_450",
+     "location": {
+      "x": -600,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_450",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_451",
+     "location": {
+      "x": -550,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_451",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_452",
+     "location": {
+      "x": -500,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_452",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_453",
+     "location": {
+      "x": -450,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_453",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_454",
+     "location": {
+      "x": -400,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_454",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_455",
+     "location": {
+      "x": -350,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_455",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_456",
+     "location": {
+      "x": -300,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_456",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_457",
+     "location": {
+      "x": -250,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_457",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_458",
+     "location": {
+      "x": -200,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_458",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_459",
+     "location": {
+      "x": -150,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_459",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_460",
+     "location": {
+      "x": -100,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_460",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_461",
+     "location": {
+      "x": -50,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_461",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_462",
+     "location": {
+      "x": 0,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_462",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_463",
+     "location": {
+      "x": 50,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_463",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_464",
+     "location": {
+      "x": 100,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_464",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_465",
+     "location": {
+      "x": 150,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_465",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_466",
+     "location": {
+      "x": 200,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_466",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_467",
+     "location": {
+      "x": 250,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_467",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_468",
+     "location": {
+      "x": 300,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_468",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_469",
+     "location": {
+      "x": 350,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_469",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_470",
+     "location": {
+      "x": 400,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_470",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_471",
+     "location": {
+      "x": 450,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_471",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_472",
+     "location": {
+      "x": 500,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_472",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_473",
+     "location": {
+      "x": 550,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_473",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_474",
+     "location": {
+      "x": 600,
+      "y": 400,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_474",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_475",
+     "location": {
+      "x": -600,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_475",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_476",
+     "location": {
+      "x": -550,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_476",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_477",
+     "location": {
+      "x": -500,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_477",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_478",
+     "location": {
+      "x": -450,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_478",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_479",
+     "location": {
+      "x": -400,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_479",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_480",
+     "location": {
+      "x": -350,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_480",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_481",
+     "location": {
+      "x": -300,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_481",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_482",
+     "location": {
+      "x": -250,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_482",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_483",
+     "location": {
+      "x": -200,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_483",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_484",
+     "location": {
+      "x": -150,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_484",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_485",
+     "location": {
+      "x": -100,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_485",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_486",
+     "location": {
+      "x": -50,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_486",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_487",
+     "location": {
+      "x": 0,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_487",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_488",
+     "location": {
+      "x": 50,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_488",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_489",
+     "location": {
+      "x": 100,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_489",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_490",
+     "location": {
+      "x": 150,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_490",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_491",
+     "location": {
+      "x": 200,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_491",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_492",
+     "location": {
+      "x": 250,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_492",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_493",
+     "location": {
+      "x": 300,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_493",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_494",
+     "location": {
+      "x": 350,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_494",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_495",
+     "location": {
+      "x": 400,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_495",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_496",
+     "location": {
+      "x": 450,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_496",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_497",
+     "location": {
+      "x": 500,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_497",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_498",
+     "location": {
+      "x": 550,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_498",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "spawn",
+     "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+     "name": "Perf_499",
+     "location": {
+      "x": 600,
+      "y": 450,
+      "z": 60
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Perf_499",
+     "property": "StaticMeshComponent.Mobility",
+     "value": "Movable"
+    }
+   ]
+  },
+  "expect_json": {
+   "count": 100
+  }
+ },
+ {
+  "name": "bench_500",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true,
+   "resolution_matches_request": true
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_A_500",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{bench_A.request_id}}",
+   "after": "{{bench_500.request_id}}"
+  },
+  "keep": true
+ },
+ {
+  "name": "enregistrer_reference500",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "save_as",
+   "save_path": "/Game/Maps/Reference500"
+  },
+  "keep": true
+ }
+]

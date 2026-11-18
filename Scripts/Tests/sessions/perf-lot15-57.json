@@ -1,0 +1,263 @@
+[
+ {
+  "name": "editeur_A",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "editeur_B",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_editeur_identique",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{editeur_A.request_id}}",
+   "after": "{{editeur_B.request_id}}"
+  },
+  "expect_json": {
+   "verdict": "dans le bruit"
+  },
+  "keep": true
+ },
+ {
+  "name": "ouvrir_500",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Reference500"
+  }
+ },
+ {
+  "name": "editeur_500",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference500",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_editeur_500",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{editeur_A.request_id}}",
+   "after": "{{editeur_500.request_id}}"
+  },
+  "expect_json": {},
+  "keep": true
+ },
+ {
+  "name": "ouvrir_reference",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Reference"
+  }
+ },
+ {
+  "name": "editeur_bas_720p",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 2,
+   "runs": 3,
+   "wait": true,
+   "quality": "bas",
+   "width": 1280,
+   "height": 720
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "editeur_parcours",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 8,
+   "warmup_seconds": 2,
+   "runs": 1,
+   "wait": true,
+   "stat_unit": true,
+   "path": [
+    {
+     "position": [
+      800,
+      -800,
+      400
+     ],
+     "target": [
+      0,
+      0,
+      50
+     ]
+    },
+    {
+     "position": [
+      0,
+      -900,
+      300
+     ],
+     "target": [
+      0,
+      0,
+      50
+     ]
+    },
+    {
+     "position": [
+      -800,
+      -600,
+      500
+     ],
+     "target": [
+      0,
+      0,
+      50
+     ]
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "paquet_A",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 5,
+   "warmup_seconds": 3,
+   "runs": 3,
+   "wait": true,
+   "target": "package",
+   "package": "C:/Users/thiba/Game/UnrealClaudeBuilds/jeu57/Windows/UCVerificationGame.exe"
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "paquet_B",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 5,
+   "warmup_seconds": 3,
+   "runs": 3,
+   "wait": true,
+   "target": "package",
+   "package": "C:/Users/thiba/Game/UnrealClaudeBuilds/jeu57/Windows/UCVerificationGame.exe"
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "paquet_500",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference500",
+   "seconds": 5,
+   "warmup_seconds": 3,
+   "runs": 3,
+   "wait": true,
+   "target": "package",
+   "package": "C:/Users/thiba/Game/UnrealClaudeBuilds/jeu57/Windows/UCVerificationGame.exe"
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_paquet_identique",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{paquet_A.request_id}}",
+   "after": "{{paquet_B.request_id}}"
+  },
+  "expect_json": {
+   "verdict": "dans le bruit"
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_paquet_500",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{paquet_A.request_id}}",
+   "after": "{{paquet_500.request_id}}"
+  },
+  "expect_json": {
+   "verdict": "plus lent"
+  },
+  "keep": true
+ },
+ {
+  "name": "compare_editeur_paquet",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "compare",
+   "before": "{{editeur_A.request_id}}",
+   "after": "{{paquet_A.request_id}}"
+  },
+  "expect_json": {},
+  "keep": true
+ }
+]

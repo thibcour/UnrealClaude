@@ -1,0 +1,19 @@
+[
+ {
+  "name": "intel_reference",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Reference",
+   "seconds": 4,
+   "warmup_seconds": 3,
+   "runs": 3,
+   "wait": true
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ }
+]
