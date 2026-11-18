@@ -146,6 +146,8 @@ FMCPToolResult FMCPTool_BlueprintQuery::ExecuteGetNodes(const TSharedRef<FJsonOb
 
 	FString GraphName = ExtractOptionalString(Params, TEXT("graph_name"));
 	int32 Limit = FMath::Clamp(ExtractOptionalNumber<int32>(Params, TEXT("limit"), 100), 1, 1000);
+	const FString Detail = ExtractOptionalString(Params, TEXT("detail"), TEXT("court"));
+	const bool bFullDetail = Detail.Equals(TEXT("complet"), ESearchCase::IgnoreCase) || Detail.Equals(TEXT("full"), ESearchCase::IgnoreCase);
 
 	TArray<UEdGraph*> TargetGraphs = CollectGraphs(Blueprint, GraphName);
 	if (TargetGraphs.Num() == 0 && !GraphName.IsEmpty())
@@ -165,6 +167,23 @@ FMCPToolResult FMCPTool_BlueprintQuery::ExecuteGetNodes(const TSharedRef<FJsonOb
 			TotalNodes++;
 			if (NodesArray.Num() >= Limit) continue;
 
+			if (!bFullDetail)
+			{
+				// Short form (B2): id usable by connect_pins, title, graph and existing links.
+				TSharedPtr<FJsonObject> Brief = MakeShared<FJsonObject>();
+				Brief->SetStringField(TEXT("node_id"), FBlueprintGraphEditor::GetNodeId(Node));
+				Brief->SetStringField(TEXT("title"), Node->GetNodeTitle(ENodeTitleType::ListView).ToString());
+				Brief->SetStringField(TEXT("graph"), Graph->GetName());
+				TArray<TSharedPtr<FJsonValue>> Links;
+				for (UEdGraphPin* Pin : Node->Pins)
+					if (Pin && Pin->Direction == EGPD_Output)
+						for (UEdGraphPin* To : Pin->LinkedTo)
+							if (To && To->GetOwningNode())
+								Links.Add(MakeShared<FJsonValueString>(Pin->PinName.ToString() + TEXT(" -> ") + FBlueprintGraphEditor::GetNodeId(To->GetOwningNode()) + TEXT(".") + To->PinName.ToString()));
+				if (!Links.IsEmpty()) Brief->SetArrayField(TEXT("links"), Links);
+				NodesArray.Add(MakeShared<FJsonValueObject>(Brief));
+				continue;
+			}
 			TSharedPtr<FJsonObject> NodeObj = FBlueprintGraphEditor::SerializeNodeInfo(Node);
 			NodeObj->SetStringField(TEXT("title"), Node->GetNodeTitle(ENodeTitleType::FullTitle).ToString());
 			NodeObj->SetStringField(TEXT("node_guid"), Node->NodeGuid.ToString());

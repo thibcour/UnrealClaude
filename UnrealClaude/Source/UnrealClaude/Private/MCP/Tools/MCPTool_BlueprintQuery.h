@@ -56,6 +56,8 @@ public:
 				TEXT("Name substring filter"), false),
 			FMCPToolParameter(TEXT("limit"), TEXT("number"),
 				TEXT("Maximum results to return (1-1000, default: 25)"), false, TEXT("25")),
+			FMCPToolParameter(TEXT("detail"), TEXT("string"),
+				TEXT("get_nodes: court (default: node_id, title, graph, links) or complet (pins and positions)"), false, TEXT("court")),
 			FMCPToolParameter(TEXT("blueprint_path"), TEXT("string"),
 				TEXT("Full Blueprint asset path (required for inspect/get_graph)"), false),
 			FMCPToolParameter(TEXT("include_variables"), TEXT("boolean"),
