@@ -88,7 +88,13 @@ try {
     if (Test-Path -LiteralPath (Join-Path $bridge 'node_modules')) { Say 'OK' 'node_modules du pont déjà présent' }
     else {
         Push-Location -LiteralPath $bridge
-        try { & $npm ci --ignore-scripts --no-audit --no-fund; if ($LASTEXITCODE -ne 0) { throw ('npm ci a échoué (code ' + $LASTEXITCODE + ').') } }
+        # Through cmd so npm notices on stderr stay plain text: Windows PowerShell 5.1 can turn
+        # a native program's stderr into terminating errors when its own output is redirected.
+        try {
+            $npmOutput = & "$env:SystemRoot\System32\cmd.exe" /d /c ('"' + $npm + '" ci --ignore-scripts --no-audit --no-fund 2>&1')
+            $npmOutput | Where-Object { "$_".Trim() } | ForEach-Object { Write-Output ('    npm : ' + $_) }
+            if ($LASTEXITCODE -ne 0) { throw ('npm ci a échoué (code ' + $LASTEXITCODE + ').') }
+        }
         finally { Pop-Location }
         Say 'OK' 'Dépendances du pont installées (npm ci --ignore-scripts)'
     }
