@@ -5,7 +5,8 @@
 param(
  [Parameter(Mandatory=$true)][string]$EngineRoot,
  [Parameter(Mandatory=$true)][string]$ProjectPath,
- [Parameter(Mandatory=$true)][string]$PythonExecutable,
+ # Optional: by default the Python 3 shipped with the engine (no separate install).
+ [string]$PythonExecutable='',
  [Parameter(Mandatory=$true)][string]$ReportRoot,
  [ValidateRange(60,3600)][int]$TimeoutSeconds=900
 )
@@ -13,6 +14,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 Import-Module (Join-Path $PSScriptRoot '..\UnrealProcess.psm1') -Force
 if([IO.Path]::GetFileNameWithoutExtension($ProjectPath) -ne 'UCVerificationGame'){throw 'Use the disposable UCVerificationGame fixture.'}
+if(-not $PythonExecutable){Import-Module (Join-Path $PSScriptRoot '..\Prerequisites.psm1') -Force;$PythonExecutable=Get-UnrealPython -EngineRoot $EngineRoot}
 $run=Join-Path ([IO.Path]::GetFullPath($ReportRoot)) ('real-import-'+[DateTime]::UtcNow.ToString('yyyyMMddTHHmmss')+'-'+[guid]::NewGuid().ToString('N').Substring(0,8))
 [IO.Directory]::CreateDirectory($run)|Out-Null
 $fixtures=Join-Path $run 'fixtures'

@@ -3,7 +3,8 @@
 param(
  [Parameter(Mandatory=$true)][string]$EngineRoot,
  [Parameter(Mandatory=$true)][string]$ProjectPath,
- [Parameter(Mandatory=$true)][string]$NodeExecutable,
+ # Optional: by default the node found on the PATH (Node.js 18+), never a bundled runtime.
+ [string]$NodeExecutable='',
  [Parameter(Mandatory=$true)][string]$BridgeDirectory,
  [Parameter(Mandatory=$true)][string]$ReportRoot,
  [ValidateSet('Play','Blueprint','Capture','Benchmark','Asset','Refusal','Diagnostics')][string]$Suite='Play',
@@ -23,6 +24,7 @@ $result=[ordered]@{schema_version=1;status='precondition_failed';exit_code=2;edi
 $child=$null;$stdout=$null;$stderr=$null
 try {
  if([IO.Path]::GetFileNameWithoutExtension($ProjectPath) -ne 'UCVerificationGame'){throw 'Use the disposable UCVerificationGame fixture.'}
+ if(-not $NodeExecutable){Import-Module (Join-Path $PSScriptRoot 'Prerequisites.psm1') -Force;$NodeExecutable=Get-NodeExecutable}
  if(Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue){throw 'Port 3000 is already in use; no existing process will be stopped.'}
  $exe=Join-Path $EngineRoot 'Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
  foreach($file in @($exe,$ProjectPath,$NodeExecutable,(Join-Path $BridgeDirectory 'index.js'))){if(-not (Test-Path -LiteralPath $file -PathType Leaf)){throw ('Missing file: '+$file)}}

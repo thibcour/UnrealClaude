@@ -128,11 +128,11 @@ Compilation et essai automatique :
 
 ```powershell
 .\Scripts\BuildPlugin.ps1 -EngineRoot 'C:\Program Files\Epic Games\UE_5.7' -PackagePath 'C:\UEBuilds\Plugin-neuf' -ReportRoot 'C:\UEBuilds\Rapports'
-.\Scripts\TestMcpEditor.ps1 -Suite Benchmark -EngineRoot 'C:\Program Files\Epic Games\UE_5.7' -ProjectPath 'C:\Users\thiba\Game\UCValidation\UE57-00046735\UCVerificationGame.uproject' -NodeExecutable 'C:\Program Files\nodejs\node.exe' -BridgeDirectory 'CHEMIN_DU_FORK\UnrealClaude\Resources\mcp-bridge' -ReportRoot 'C:\UEBuilds\MCP'
+.\Scripts\TestMcpEditor.ps1 -Suite Benchmark -EngineRoot 'C:\Program Files\Epic Games\UE_5.7' -ProjectPath 'C:\Users\thiba\Game\UCValidation\UE57-00046735\UCVerificationGame.uproject' -BridgeDirectory 'CHEMIN_DU_FORK\UnrealClaude\Resources\mcp-bridge' -ReportRoot 'C:\UEBuilds\MCP'
 ```
 
-Le Node de la commande est à adapter; les essais réels utilisent le Node24.22.1
-embarqué dans le runtime Codex. Attendu : sept contrôles réussis, code0, données
+Node est pris dans le PATH (Node.js 18+, voir Scripts/Prerequisites.psm1); les
+premiers essais réels avaient utilisé un Node 24.22.1 local. Attendu : sept contrôles réussis, code0, données
 brutes et résultats structurés. Compilations réelles : benchmark-rhi-build-57.json
 et benchmark-lifecycle-build-57.json dans lot0-validation.
 Fichiers : Private/Verification/BenchmarkService.*, RHICounterSampler.*, outil
