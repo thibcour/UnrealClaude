@@ -38,3 +38,24 @@ termine le processus de force après l'écriture du rapport : sous Windows, Unre
 Mesuré sous UE 5.7.4 (Development, sans rendu) : les 7 cas de la fixture donnent
 les codes attendus dans le jeu empaqueté et dans l'éditeur `-game`. Détails et
 preuves : `docs/LOT8_RESULTATS.md`. Test C++ : `UnrealClaude.Runtime.RegistryAndSeed`.
+
+## Mesure de performance dans le jeu empaqueté (lot 15)
+
+Avec `-GameBench=<secondes par passage>`, le compagnon mesure le jeu lui-même, sans
+éditeur : il attend que la carte joue, préchauffe, mesure plusieurs passages, écrit un
+rapport JSON (mêmes champs que l'outil MCP `benchmark_scene`) puis quitte.
+Codes : 0 mesure faite, 1 mesure échouée, 2 arguments invalides, 124 délai.
+Inactif en Shipping (les compteurs du moteur y sont absents).
+
+```powershell
+.\Scripts\RunGameBench.ps1 -Executable 'D:\Paquet\Windows\MonJeu.exe' -Map /Game/Maps/MaCarte `
+  -Seconds 10 -Runs 3 -Width 1920 -Height 1080 -Quality haut
+```
+
+Options du jeu : `-GameBenchWarmup=`, `-GameBenchRuns=`, `-GameBenchReport=`,
+`-GameBenchQuality=bas|moyen|haut|epique|cinematique` (relue après réglage, puis
+rétablie avant de quitter), `-GameBenchPath=<fichier {"points":[{position,target},...]}>`
+(caméra qui suit le trajet), `-GameBenchStatUnit`, `-GameBenchTimeout=`. Taille et
+fenêtre : options du moteur `-ResX= -ResY= -windowed/-fullscreen`.
+Le module partage `Private/UCPerfCore.h` avec le plugin d'éditeur (copie identique,
+contrôlée par `Scripts/Tests/Check-PerfCoreSync.ps1`). Détails : `docs/LOT15_RESULTATS.md`.
