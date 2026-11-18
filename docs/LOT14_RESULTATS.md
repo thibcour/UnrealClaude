@@ -30,7 +30,7 @@ Claude Code l'utilise.
 | A2 | Chaque modification prend 2,0 s | Attente fixe trouvée : le pont attendait l'intervalle complet (2 s) avant le premier contrôle d'état de la tâche. Le contrôle commence à 15 ms et double jusqu'à 2 s. | 20 modifications : voir tableau avant/après | Corrigé |
 | A3 | `unreal_get_project_context` : « Untitled_0 », 2 acteurs, 0 Blueprint, 0 asset | Le contexte (calculé au démarrage, avant le chargement de la carte et du registre d'assets) est recalculé à chaque appel ; le registre est parcouru s'il est encore en chargement. | `contexte_projet` : niveau Reference, acteurs, assets et Blueprints réels | Corrigé |
 | A4 | `unreal_get_output_log` lit un vieux journal | Lit d'abord le journal **réellement écrit** par l'éditeur (`-abslog` compris), après vidage du tampon. | `journal_bonjour` : `log_file` = journal de la session en cours ; contient « LogBlueprintUserMessages: [Essai_Bonjour] Bonjour » | Corrigé |
-| A5 | Accents cassés (« �v�nement BeginPlay ») | **Non reproduit.** Le serveur envoie `application/json;charset=utf-8` (vérifié dans le code du moteur 5.8.4) et lit les requêtes en UTF-8 ; le pont transmet de l'UTF-8. Ajout : chaque réponse de chaque session est contrôlée (caractère U+FFFD ou UTF-8 lu en Latin-1 = échec). | Éditeur en français : « Événement BeginPlay » intact dans `get_nodes`, « Serveur connecté » intact dans le journal ; **0 caractère cassé** dans toutes les réponses des sessions 5.7.4 et 5.8.4. | Non reproduit ; cause probable côté client (console Windows ou lecteur non UTF-8). Si cela revient, noter l'appel exact. |
+| A5 | Accents cassés (« �v�nement BeginPlay ») | **Non reproduit.** Le serveur envoie `application/json;charset=utf-8` (vérifié dans le code du moteur 5.8.4) et lit les requêtes en UTF-8 ; le pont transmet de l'UTF-8. Ajout : chaque réponse de chaque session est contrôlée (caractère U+FFFD ou UTF-8 lu en Latin-1 = échec). | Éditeur en français : « Événement BeginPlay » intact dans `get_nodes`, « Serveur connecté » intact dans le journal ; **0 caractère cassé** dans toutes les réponses des sessions 5.7.4 et 5.8.4. | Pas un défaut du pont : le contre-essai de Claude a confirmé que les « � » venaient de sa console Windows. |
 | A6 | `get_nodes` rend `node_id: ""` pour les évènements | Repli sur le `NodeGuid` du nœud (déjà accepté par `connect_pins`). | BeginPlay → PrintString relié **par identifiant**, compilé, partie lancée : « Bonjour » lu dans le journal (A4). | Corrigé |
 | A7 | Noms de chemin incohérents | `asset_path` accepté partout comme alias de `blueprint_path` / `object_path` (y compris dans les tâches longues) ; `blueprint create` accepte un seul `asset_path` ; doc `unreal_ue` corrigée. | `bp_creer_alias`, `bp_compiler_alias`, `texte_asset_alias` ; tests C++ `UnrealClaude.MCP.ParamHelp.Aliases` | Corrigé |
 | A8 | Le libellé reste « StaticMeshActor » | Le nom demandé devient aussi le libellé (`SetActorLabel`). | `pose_colonne` / `lot_echec_verif` : `label` = nom demandé | Corrigé |
@@ -171,11 +171,11 @@ depuis les sources finales ; anciens dossiers renommés `…-avant-lot14`
 ## Ce qui n'a pas pu être corrigé, et pourquoi
 
 - **A5 (accents)** : non reproduit malgré un éditeur en français ; aucune
-  correction n'a été inventée. La vérification automatique reste en place dans
+  correction n'a été inventée. Le contre-essai de Claude a confirmé que la cause
+  était l'affichage de sa console Windows. La vérification automatique reste en place dans
   `Scripts/Tests/Mcp-Session.mjs`.
-- Les fichiers texte `.uasset.json` d'un Blueprint **supprimé** restent sur le
-  disque (comportement antérieur au lot, non demandé ici) : à traiter dans un
-  lot ultérieur si gênant.
+- Fichiers texte d'un Blueprint supprimé : **corrigé ensuite** (voir la dernière
+  section).
 - Configuration Test, Claude Code lui-même, panneau Claude interactif : inchangé
   (voir lot 12).
 
@@ -200,3 +200,22 @@ Rejouer une session :
 ```powershell
 & Scripts\Tests\Run-McpSession.ps1 -EngineRoot 'C:\Program Files\Epic Games\UE_5.8' -ProjectPath <UCVerificationGame.uproject> -StepsFile Scripts\Tests\sessions\rejeu-claude-lot14.json -ReportRoot <dossier> -Culture fr
 ```
+
+## Suite : les 4 restes du contre-essai de Claude (18 novembre, 10 h)
+
+Le contre-essai de Claude (fin de `ESSAI_CLAUDE_2026-11-18.md`) confirme A1, A2,
+A3, A6, A7, A8 et toute la partie B, et explique A5 : les « � » venaient de
+l'affichage de sa console Windows, pas du pont. Il restait 4 points, tous corrigés
+(preuves relatives à `lot0-validation/lot14b/` et `lot14/restes-5x/`).
+
+| # | Reste | Correction | Preuve |
+|---|---|---|---|
+| 1 | `add_node` PrintString avec `node_params: {"InString": …}` : texte ignoré sans rien dire | Toute clé de `node_params` qui n'est pas une option de création (`function`, `target_class`, `event`, `variable`, `num_outputs`, `pin_values`) règle la broche d'entrée du même nom, relue ; la réponse liste `pins_set` (« set InString=Bonjour de Claude »). Clé inconnue → erreur qui liste les broches réglables, nœud non créé. Même règle pour `add_nodes`. | Session `restes-contre-essai` : « Bonjour de Claude » lu dans le journal **pendant la partie** (`[Restes_Bonjour] Bonjour de Claude`) ; clé `Texte` refusée, aucun nœud ajouté |
+| 2 | Notes de paramètres coupées à 77 caractères | La coupure venait de la conversion compacte du pont. Les formats indispensables restent entiers : `actions` de `unreal_batch`, `views` de `capture_board`, `location`/`rotation`/`scale`, `property`. Liste : **14 856 caractères** (toujours sous 15 000). | Tests du pont 269 + 1 ignoré ; liste mesurée dans chaque session |
+| 3 | Projets de test avec l'ancien pont | `Install-IntoProject.ps1 -Force` relancé sur les projets 5.7 et 5.8 (ancien plugin déplacé dans `Saved\UnrealClaude-avant-installation-*`) ; Doctor : « Tout est prêt ». | `install-5x.log`, `doctor-5x.log` ; session rejouée **avec le pont installé dans chaque projet** : 18/18 en 5.8.4 et 5.7.4 (`pont-projet-5x/`) |
+| 4 | Fichiers texte d'un Blueprint supprimé laissés sur le disque | `asset delete` efface aussi `.json` / `.asset.json`, une fois le binaire réellement supprimé ; la réponse liste `removed_text_files`. | `bp_supprimer` puis `texte_supprime` (« Fichier texte absent ») |
+
+Revérification complète après ces corrections, sur les deux moteurs : C++
+**294/294**, 7 suites MCP réussies, sessions 63/63, 32/32 et 18/18, 0 caractère
+cassé (`lot14/run-all-restes.log`). Paquets final57/final58 reconstruits (anciens :
+`…-avant-restes`).

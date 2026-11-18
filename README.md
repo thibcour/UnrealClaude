@@ -31,7 +31,7 @@ s'ajoute. Détails et mesures : [résultats du lot 14](docs/LOT14_RESULTATS.md).
 | `unreal_batch` | plusieurs spawn / set_property / move / delete en une transaction annulable ; un échec annule tout et nomme l'action fautive |
 | `capture_board` : vue `{actor_name, angle: dessus\|face\|cote\|trois_quarts}` et `same_as: <request_id>` | cadrer un objet sans calculer de coordonnées ; avant/après au cadrage identique (`pairs`) |
 | `unreal_save_level` | enregistrer le niveau ouvert |
-| `unreal_get_ue_context { tool: "<nom>" }` | aide complète d'un outil (la liste d'outils est passée de 31 678 à 14 555 caractères) |
+| `unreal_get_ue_context { tool: "<nom>" }` | aide complète d'un outil (la liste d'outils est passée de 31 678 à 14 856 caractères ; les formats de `batch` et des vues de capture y restent entiers) |
 | erreurs actionnables | ex. « operation manquante : export, read, manifest, export_all » |
 
 ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.7-313131?style=flat&logo=unrealengine&logoColor=white)

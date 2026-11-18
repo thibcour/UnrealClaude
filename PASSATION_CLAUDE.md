@@ -19,6 +19,10 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
   référence éclairée (`UCFixture.LightReferenceMap`). Rejouer une session
   mesurée : `Scripts\Tests\Run-McpSession.ps1 … -Culture fr` (voir le doc).
   Suite C++ : **294 tests attendus** (`Tests\ExpectedAutomationTests.txt`).
+  Contre-essai de Claude : A5 venait de sa console (pas du pont) ; ses 4 restes
+  sont corrigés (add_node règle les broches de node_params, notes de paramètres
+  entières, projets de test réinstallés avec le pont à jour, fichiers texte
+  supprimés avec l'asset). Session : `Scripts\Tests\sessions\restes-contre-essai.json`.
   Suite Refusal : définir `$env:UC_MODEL_FIXTURES` (dossier
   `lot0-validation\model-fixtures`) avant de la lancer.
 - **Dépôts privés** : `origin` = github.com/thibcour/UnrealClaude (branche master),
