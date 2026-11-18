@@ -6,6 +6,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/GameModeBase.h"
+#include "Types/SlateEnums.h"
 #include "InputTestFixture.generated.h"
 
 class UInputAction;
@@ -22,8 +23,12 @@ public:
 	virtual void PlayerTick(float DeltaTime) override;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> ClearAction;
 	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> Mapping;
+	// Lot 16 (Q2): UI made by widget_blueprint, if present (/Game/UI/WBP_UCTest).
+	UFUNCTION() void OnPlaceButton();
+	UFUNCTION() void OnNameCommitted(const FText& Text, ETextCommit::Type Method);
 private:
 	void Place();
+	void PlaceAt(const FVector& Location);
 	void RemoveLast();
 	void WheelUp() { NextScale = FMath::Min(NextScale * 1.5f, 8.f); }
 	void WheelDown() { NextScale = FMath::Max(NextScale / 1.5f, 0.25f); }

@@ -11,6 +11,10 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedPlayerInput.h"
 #include "Components/InputComponent.h"
+#include "Blueprint/UserWidget.h"
+#include "Blueprint/WidgetTree.h"
+#include "Components/Button.h"
+#include "Components/EditableTextBox.h"
 
 AUCInputTestController::AUCInputTestController()
 {
@@ -27,7 +31,19 @@ void AUCInputTestController::BeginPlay()
 	ClearAction = NewObject<UInputAction>(this, TEXT("IA_UCToutSupprimer")); ClearAction->ValueType = EInputActionValueType::Boolean;
 	Mapping = NewObject<UInputMappingContext>(this, TEXT("IMC_UCInputTest")); Mapping->MapKey(ClearAction, EKeys::K);
 	if (UEnhancedInputLocalPlayerSubsystem* Sub = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer())) Sub->AddMappingContext(Mapping, 0);
+	// Lot 16 (Q2): show the UI built through widget_blueprint, if it exists.
+	if (UClass* UIClass = LoadClass<UUserWidget>(nullptr, TEXT("/Game/UI/WBP_UCTest.WBP_UCTest_C")))
+		if (UUserWidget* UI = CreateWidget<UUserWidget>(this, UIClass))
+		{
+			UI->AddToViewport();
+			if (UButton* B = Cast<UButton>(UI->WidgetTree->FindWidget(TEXT("BoutonPoser")))) B->OnClicked.AddDynamic(this, &AUCInputTestController::OnPlaceButton);
+			if (UEditableTextBox* E = Cast<UEditableTextBox>(UI->WidgetTree->FindWidget(TEXT("ChampNom")))) E->OnTextCommitted.AddDynamic(this, &AUCInputTestController::OnNameCommitted);
+			UE_LOG(LogTemp, Display, TEXT("UCInputTest: interface WBP_UCTest affichée"));
+		}
 }
+
+void AUCInputTestController::OnPlaceButton() { UE_LOG(LogTemp, Display, TEXT("UCInputTest: bouton BoutonPoser cliqué")); PlaceAt(FVector(0, 300, 0)); }
+void AUCInputTestController::OnNameCommitted(const FText& Text, ETextCommit::Type Method) { UE_LOG(LogTemp, Display, TEXT("UCInputTest: nom saisi = %s"), *Text.ToString()); }
 
 void AUCInputTestController::SetupInputComponent()
 {
@@ -54,6 +70,12 @@ void AUCInputTestController::Place()
 {
 	FHitResult Hit;
 	if (!GetHitResultUnderCursor(ECC_Visibility, false, Hit)) { UE_LOG(LogTemp, Display, TEXT("UCInputTest: clic sans rien sous le curseur")); return; }
+	PlaceAt(Hit.Location);
+}
+
+void AUCInputTestController::PlaceAt(const FVector& Location)
+{
+	const FHitResult Hit(nullptr, nullptr, Location, FVector::UpVector);
 	// Requested name: if it is taken, the engine picks a free one instead of failing.
 	FActorSpawnParameters P; P.Name = FName(TEXT("UCInputPlaced"), ++Counter); P.NameMode = FActorSpawnParameters::ESpawnActorNameMode::Requested;
 	P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;

@@ -1,0 +1,350 @@
+[
+ {
+  "name": "wbp_creer",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "create"
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_panneau",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "add",
+   "type": "vertical_box",
+   "name": "Panneau",
+   "anchors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": [
+    40,
+    40
+   ],
+   "size": [
+    420,
+    260
+   ]
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_titre",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "add",
+   "type": "text",
+   "name": "Titre",
+   "parent": "Panneau",
+   "text": "Essai UI",
+   "font_size": 28
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_bouton",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "add",
+   "type": "button",
+   "name": "BoutonPoser",
+   "parent": "Panneau",
+   "text": "Poser une sphère"
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_champ",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "add",
+   "type": "text_field",
+   "name": "ChampNom",
+   "parent": "Panneau",
+   "hint": "Votre nom"
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_image",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "add",
+   "type": "image",
+   "name": "Pastille",
+   "anchors": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "position": [
+    -100,
+    40
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "color": [
+    0.9,
+    0.1,
+    0.1,
+    1
+   ]
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_modifier_titre",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "set",
+   "name": "Titre",
+   "text": "Interface de test",
+   "font_size": 32
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_ajout_temporaire",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "add",
+   "type": "text",
+   "name": "Temporaire",
+   "text": "à retirer"
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_retrait",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "remove",
+   "name": "Temporaire"
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  }
+ },
+ {
+  "name": "wbp_lire",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "read"
+  },
+  "expect_json": {
+   "compiled": true,
+   "saved": true
+  },
+  "expect_contains": [
+   "Interface de test",
+   "BoutonPoser",
+   "ChampNom",
+   "\"anchors\":\"1,0,1,0\"",
+   "Poser une sphère"
+  ],
+  "keep": true
+ },
+ {
+  "name": "erreur_type",
+  "tool": "unreal_widget_blueprint",
+  "args": {
+   "asset_path": "/Game/UI/WBP_UCTest",
+   "operation": "add",
+   "type": "curseur",
+   "name": "X"
+  },
+  "expect_error": true,
+  "expect_contains": "inconnu"
+ },
+ {
+  "name": "ouvrir_carte",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/InputTest"
+  }
+ },
+ {
+  "name": "partie",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "timeout_seconds": 30
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "attente",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "wait",
+   "seconds": 1,
+   "wait": true,
+   "timeout_seconds": 20
+  }
+ },
+ {
+  "name": "ui_arbre",
+  "tool": "unreal_ui",
+  "args": {
+   "operation": "tree"
+  },
+  "expect_contains": [
+   "BoutonPoser",
+   "Interface de test",
+   "ChampNom",
+   "Pastille"
+  ],
+  "keep": true
+ },
+ {
+  "name": "ui_clic_bouton",
+  "tool": "unreal_ui",
+  "args": {
+   "operation": "click",
+   "name": "BoutonPoser"
+  },
+  "expect_json": {
+   "handled_by_slate": true
+  },
+  "keep": true
+ },
+ {
+  "name": "attente_clic",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "wait",
+   "seconds": 0.5,
+   "wait": true,
+   "timeout_seconds": 20
+  }
+ },
+ {
+  "name": "acteurs_apres_bouton",
+  "tool": "unreal_get_level_actors",
+  "args": {
+   "world": "pie",
+   "name_filter": "UCInputPlaced",
+   "brief": false
+  },
+  "expect_json": {
+   "actors.length": 1
+  },
+  "keep": true
+ },
+ {
+  "name": "ui_saisie",
+  "tool": "unreal_ui",
+  "args": {
+   "operation": "type",
+   "name": "ChampNom",
+   "text": "Bonjour UI",
+   "commit": true
+  },
+  "expect_json": {
+   "matches": true
+  },
+  "keep": true
+ },
+ {
+  "name": "ui_arbre_apres",
+  "tool": "unreal_ui",
+  "args": {
+   "operation": "tree"
+  },
+  "expect_contains": "Bonjour UI"
+ },
+ {
+  "name": "ui_capture",
+  "tool": "unreal_ui",
+  "args": {
+   "operation": "screenshot"
+  },
+  "keep": true
+ },
+ {
+  "name": "erreur_widget_absent",
+  "tool": "unreal_ui",
+  "args": {
+   "operation": "click",
+   "name": "NExistePas"
+  },
+  "expect_error": true,
+  "expect_contains": "introuvable"
+ },
+ {
+  "name": "journal",
+  "tool": "unreal_get_output_log",
+  "args": {
+   "lines": 400,
+   "filter": "UCInputTest"
+  },
+  "expect_contains": [
+   "interface WBP_UCTest affichée",
+   "bouton BoutonPoser cliqué",
+   "nom saisi = Bonjour UI"
+  ]
+ },
+ {
+  "name": "arret",
+  "tool": "unreal_play_session",
+  "args": {
+   "operation": "stop",
+   "wait": true,
+   "timeout_seconds": 30
+  }
+ },
+ {
+  "name": "retour_reference",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Reference"
+  }
+ }
+]
