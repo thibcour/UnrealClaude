@@ -47,4 +47,33 @@ function Get-UnrealPython {
     return $python
 }
 
-Export-ModuleMember -Function Update-SessionPath, Get-NodeInfo, Get-NodeExecutable, Get-NpmCommand, Get-UnrealPython
+function Get-EngineVersion {
+    param([Parameter(Mandatory = $true)][string]$EngineRoot)
+    $file = Join-Path $EngineRoot 'Engine\Build\Build.version'
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return $null }
+    $v = Get-Content -LiteralPath $file -Raw | ConvertFrom-Json
+    return ('{0}.{1}.{2}' -f $v.MajorVersion, $v.MinorVersion, $v.PatchVersion)
+}
+
+function Find-UnrealEngine {
+    <# Engine root for '5.7' or '5.8': explicit root, then Epic Launcher list, then
+       the default install folder. Returns $null when not found. #>
+    param([Parameter(Mandatory = $true)][ValidateSet('5.7', '5.8')][string]$Version, [string]$EngineRoot = '')
+    $candidates = @()
+    if ($EngineRoot) { $candidates += $EngineRoot }
+    $launcher = Join-Path $env:ProgramData 'Epic\UnrealEngineLauncher\LauncherInstalled.dat'
+    if (Test-Path -LiteralPath $launcher -PathType Leaf) {
+        try {
+            $list = (Get-Content -LiteralPath $launcher -Raw | ConvertFrom-Json).InstallationList
+            $candidates += @($list | Where-Object { $_.AppName -eq ('UE_' + $Version) } | ForEach-Object { $_.InstallLocation })
+        } catch { }
+    }
+    $candidates += (Join-Path $env:ProgramFiles ('Epic Games\UE_' + $Version))
+    foreach ($root in $candidates) {
+        $found = Get-EngineVersion -EngineRoot $root
+        if ($found -and $found.StartsWith($Version + '.')) { return [pscustomobject]@{ Root = (Resolve-Path -LiteralPath $root).Path; Version = $found } }
+    }
+    return $null
+}
+
+Export-ModuleMember -Function Update-SessionPath, Get-NodeInfo, Get-NodeExecutable, Get-NpmCommand, Get-UnrealPython, Get-EngineVersion, Find-UnrealEngine
