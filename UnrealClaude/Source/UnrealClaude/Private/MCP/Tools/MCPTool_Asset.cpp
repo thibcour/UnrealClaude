@@ -15,6 +15,8 @@
 #include "UObject/PropertyAccessUtil.h"
 #include "Engine/SkeletalMesh.h"
 #include "Dom/JsonValue.h"
+#include "HAL/FileManager.h"
+#include "Verification/TextExportCommon.h"
 
 FMCPToolInfo FMCPTool_Asset::GetInfo() const
 {
@@ -890,14 +892,29 @@ FMCPToolResult FMCPTool_Asset::ExecuteDeleteAsset(const TSharedRef<FJsonObject>&
 		return FMCPToolResult::Error(FString::Printf(TEXT("Asset does not exist: %s"), *AssetPath));
 	}
 
+	// Readable text files written next to the binary (Blueprint ".json", asset ".asset.json").
+	FString BinaryFile, RelativeFile, PathError;
+	const bool bHasProjectFile = UnrealClaudeText::ProjectFile(FPackageName::ObjectPathToPackageName(AssetPath), BinaryFile, RelativeFile, PathError, true);
+
 	if (!UEditorAssetLibrary::DeleteAsset(AssetPath))
 	{
 		return FMCPToolResult::Error(FString::Printf(TEXT("Failed to delete asset: %s"), *AssetPath));
 	}
 
+	// Lot 14 follow-up: the text files go with the asset, once the binary is really gone.
+	TArray<TSharedPtr<FJsonValue>> RemovedText;
+	if (bHasProjectFile && !IFileManager::Get().FileExists(*BinaryFile))
+		for (const TCHAR* Suffix : { TEXT(".json"), TEXT(".asset.json") })
+		{
+			const FString Sidecar = BinaryFile + Suffix;
+			if (IFileManager::Get().FileExists(*Sidecar) && IFileManager::Get().Delete(*Sidecar, false, true, true))
+				RemovedText.Add(MakeShared<FJsonValueString>(RelativeFile + Suffix));
+		}
+
 	TSharedPtr<FJsonObject> Data = MakeShared<FJsonObject>();
 	Data->SetStringField(TEXT("asset_path"), AssetPath);
 	Data->SetBoolField(TEXT("deleted"), true);
+	Data->SetArrayField(TEXT("removed_text_files"), RemovedText);
 	return FMCPToolResult::Success(FString::Printf(TEXT("Deleted asset: %s"), *AssetPath), Data);
 }
 
