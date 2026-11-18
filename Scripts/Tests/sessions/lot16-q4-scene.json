@@ -1,0 +1,202 @@
+[
+ {
+  "name": "export_origine",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "export",
+   "file": "Saved/UnrealClaude/Scenes/q4-origine.scene.json"
+  },
+  "keep": true
+ },
+ {
+  "name": "export_travail",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "export",
+   "file": "Saved/UnrealClaude/Scenes/q4.scene.json",
+   "compare_with": "Saved/UnrealClaude/Scenes/q4-origine.scene.json"
+  },
+  "expect_json": {
+   "identical": true
+  },
+  "keep": true
+ },
+ {
+  "name": "fichier_cube_monte",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Scenes/q4.scene.json",
+   "find": "\"FixtureCube\",\r\n\t\t\t\"location\": \r\n\t\t\t[\r\n\t\t\t\t0,\r\n\t\t\t\t0,\r\n\t\t\t\t50\r\n",
+   "replace": "\"FixtureCube\",\r\n\t\t\t\"location\": \r\n\t\t\t[\r\n\t\t\t\t0,\r\n\t\t\t\t0,\r\n\t\t\t\t150\r\n"
+  }
+ },
+ {
+  "name": "fichier_cube_tourne",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Scenes/q4.scene.json",
+   "find": "\"/Engine/BasicShapes/Cube.Cube\",\r\n\t\t\t\"properties\": \r\n\t\t\t{\r\n\t\t\t},\r\n\t\t\t\"rotation\": \r\n\t\t\t[\r\n\t\t\t\t0,\r\n\t\t\t\t0,",
+   "replace": "\"/Engine/BasicShapes/Cube.Cube\",\r\n\t\t\t\"properties\": \r\n\t\t\t{\r\n\t\t\t},\r\n\t\t\t\"rotation\": \r\n\t\t\t[\r\n\t\t\t\t0,\r\n\t\t\t\t45,"
+  }
+ },
+ {
+  "name": "fichier_soleil",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Scenes/q4.scene.json",
+   "find": "\"Intensity\": \r\n\t\t\t\t\t\"6.000000\"",
+   "replace": "\"Intensity\": \r\n\t\t\t\t\t\"3.000000\""
+  }
+ },
+ {
+  "name": "fichier_retire_depart",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Scenes/q4.scene.json",
+   "find": "\t\t{\r\n\t\t\t\"class\": \r\n\t\t\t\"/Script/Engine.PlayerStart\",\r\n\t\t\t\"components\": \r\n\t\t\t{\r\n\t\t\t},\r\n\t\t\t\"label\": \r\n\t\t\t\"FixturePlayerStart\",\r\n\t\t\t\"location\": \r\n\t\t\t[\r\n\t\t\t\t500,\r\n\t\t\t\t-500,\r\n\t\t\t\t350\r\n\t\t\t],\r\n\t\t\t\"properties\": \r\n\t\t\t{\r\n\t\t\t},\r\n\t\t\t\"rotation\": \r\n\t\t\t[\r\n\t\t\t\t-22.99,\r\n\t\t\t\t135,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"scale\": \r\n\t\t\t[\r\n\t\t\t\t1,\r\n\t\t\t\t1,\r\n\t\t\t\t1\r\n\t\t\t],\r\n\t\t\t\"tags\": \r\n\t\t\t[]\r\n\t\t},\r\n",
+   "replace": ""
+  }
+ },
+ {
+  "name": "fichier_ajoute_cylindre",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Scenes/q4.scene.json",
+   "find": "\t\t}\r\n\t],\r\n\t\"coverage\"",
+   "replace": "\t\t},\r\n\t\t{\r\n\t\t\t\"class\": \r\n\t\t\t\"/Script/Engine.StaticMeshActor\",\r\n\t\t\t\"components\": \r\n\t\t\t{\r\n\t\t\t\t\"StaticMeshComponent0\": \r\n\t\t\t\t{\r\n\t\t\t\t\t\"CastShadow\": \r\n\t\t\t\t\t\"False\"\r\n\t\t\t\t}\r\n\t\t\t},\r\n\t\t\t\"label\": \r\n\t\t\t\"Q4Cylindre\",\r\n\t\t\t\"location\": \r\n\t\t\t[\r\n\t\t\t\t300,\r\n\t\t\t\t200,\r\n\t\t\t\t100\r\n\t\t\t],\r\n\t\t\t\"material\": \r\n\t\t\t\"/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial\",\r\n\t\t\t\"mesh\": \r\n\t\t\t\"/Engine/BasicShapes/Cylinder.Cylinder\",\r\n\t\t\t\"properties\": \r\n\t\t\t{\r\n\t\t\t},\r\n\t\t\t\"rotation\": \r\n\t\t\t[\r\n\t\t\t\t0,\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"scale\": \r\n\t\t\t[\r\n\t\t\t\t1,\r\n\t\t\t\t1,\r\n\t\t\t\t2\r\n\t\t\t],\r\n\t\t\t\"tags\": \r\n\t\t\t[\r\n\t\t\t\t\"q4\"\r\n\t\t\t]\r\n\t\t}\r\n\t],\r\n\t\"coverage\""
+  }
+ },
+ {
+  "name": "simulation",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "apply",
+   "file": "Saved/UnrealClaude/Scenes/q4.scene.json",
+   "dry_run": true
+  },
+  "expect_json": {
+   "change_count": 5,
+   "create": 1,
+   "delete": 1,
+   "update": 2,
+   "dry_run": true
+  },
+  "keep": true
+ },
+ {
+  "name": "niveau_inchange_apres_simulation",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "export",
+   "file": "Saved/UnrealClaude/Scenes/q4-apres-simulation.scene.json",
+   "compare_with": "Saved/UnrealClaude/Scenes/q4-origine.scene.json"
+  },
+  "expect_json": {
+   "identical": true
+  },
+  "keep": true
+ },
+ {
+  "name": "appliquer",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "apply",
+   "file": "Saved/UnrealClaude/Scenes/q4.scene.json"
+  },
+  "expect_json": {
+   "change_count": 5,
+   "verified": true,
+   "undoable_as_one_step": true
+  },
+  "keep": true
+ },
+ {
+  "name": "reexport_identique",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "export",
+   "file": "Saved/UnrealClaude/Scenes/q4-apres.scene.json",
+   "compare_with": "Saved/UnrealClaude/Scenes/q4.scene.json"
+  },
+  "expect_json": {
+   "identical": true
+  },
+  "keep": true
+ },
+ {
+  "name": "acteurs_apres",
+  "tool": "unreal_get_level_actors",
+  "args": {},
+  "expect_contains": [
+   "Q4Cylindre"
+  ],
+  "keep": true
+ },
+ {
+  "name": "reappliquer_rien",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "apply",
+   "file": "Saved/UnrealClaude/Scenes/q4.scene.json"
+  },
+  "expect_json": {
+   "change_count": 0
+  }
+ },
+ {
+  "name": "annuler",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "undo"
+  }
+ },
+ {
+  "name": "retour_origine_apres_annulation",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "export",
+   "file": "Saved/UnrealClaude/Scenes/q4-annule.scene.json",
+   "compare_with": "Saved/UnrealClaude/Scenes/q4-origine.scene.json"
+  },
+  "expect_json": {
+   "identical": true
+  },
+  "keep": true
+ },
+ {
+  "name": "fichier_mesh_inexistant",
+  "tool": "#edit_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Scenes/q4.scene.json",
+   "find": "\"/Engine/BasicShapes/Cylinder.Cylinder\"",
+   "replace": "\"/Engine/BasicShapes/Inexistant.Inexistant\""
+  }
+ },
+ {
+  "name": "appliquer_erreur",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "apply",
+   "file": "Saved/UnrealClaude/Scenes/q4.scene.json"
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "Q4Cylindre",
+   "mesh introuvable"
+  ],
+  "keep": true
+ },
+ {
+  "name": "niveau_inchange_apres_erreur",
+  "tool": "unreal_scene",
+  "args": {
+   "operation": "export",
+   "file": "Saved/UnrealClaude/Scenes/q4-apres-erreur.scene.json",
+   "compare_with": "Saved/UnrealClaude/Scenes/q4-origine.scene.json"
+  },
+  "expect_json": {
+   "identical": true
+  },
+  "keep": true
+ }
+]

@@ -1,4 +1,4 @@
-# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 298 names; lot 16 adds Input.StepValidation; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter). One per line; lines starting with # are ignored.
+# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 299 names; lot 16 adds Input.StepValidation and Scene.FormatValidation; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter). One per line; lines starting with # are ignored.
 UnrealClaude.Blueprint.BatchPrevalidation
 UnrealClaude.Blueprint.EmptyAndReadonlyDefaults
 UnrealClaude.Blueprint.FailedBatchRestoresSource
@@ -279,6 +279,7 @@ UnrealClaude.Performance.Inputs
 UnrealClaude.Performance.Limiter
 UnrealClaude.Performance.Percentiles
 UnrealClaude.Runtime.RegistryAndSeed
+UnrealClaude.Scene.FormatValidation
 UnrealClaude.ScriptType.StringToType.EditorUtilityFallsBackToConsole
 UnrealClaude.ScriptType.StringToType.KnownValues
 UnrealClaude.ScriptType.TypeToString.NoEditorUtilityCase
