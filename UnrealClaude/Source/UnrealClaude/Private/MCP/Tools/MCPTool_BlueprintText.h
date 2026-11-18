@@ -139,7 +139,7 @@ public:
 				FString File, Relative;
 				if (!UnrealClaudeText::ProjectFile(FPackageName::ObjectPathToPackageName(Path), File, Relative, Error, true)) return FMCPToolResult::Error(Error);
 				File += TEXT(".json"); const int64 Size = IFileManager::Get().FileSize(*File);
-				if (Size < 0 || Size > 16 * 1024 * 1024) return FMCPToolResult::Error(TEXT("Missing or oversized sidecar"));
+				if (Size < 0 || Size > 16 * 1024 * 1024) return FMCPToolResult::Error(TEXT("Fichier texte absent ou trop gros : lancer d'abord operation export pour ce Blueprint (Missing or oversized sidecar)"));
 				FString Text;
 				if (!FFileHelper::LoadFileToString(Text, *File) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), O)) return FMCPToolResult::Error(TEXT("Invalid sidecar JSON"));
 				FString Hash; const bool bBinaryExists=IFileManager::Get().FileExists(*File.LeftChop(5));

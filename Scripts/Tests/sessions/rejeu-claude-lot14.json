@@ -228,6 +228,17 @@
   "expect_contains": "BP_RejeuLot14"
  },
  {
+  "name": "bp_vide_exporter",
+  "tool": "unreal_blueprint_text",
+  "args": {
+   "operation": "export",
+   "asset_path": "/Game/McpVerification/BP_RejeuLot14.BP_RejeuLot14"
+  },
+  "expect_json": {
+   "detail": "court"
+  }
+ },
+ {
   "name": "bp_vide_court",
   "tool": "unreal_blueprint_text",
   "args": {
