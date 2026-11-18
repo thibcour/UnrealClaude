@@ -74,6 +74,11 @@ public class UnrealClaude : ModuleRules
 		// Clipboard support (FPlatformApplicationMisc) on all platforms
 		PrivateDependencyModuleNames.Add("ApplicationCore");
 
+		// Lot 15: shared performance core (Verification/UCPerfCore.h, same file as in
+		// UnrealClaudeTestRuntime); a module-specific namespace keeps the copies apart.
+		PrivateDefinitions.Add("UCPERF_NAMESPACE=UCPerfEditor");
+		if (Target.Platform == UnrealTargetPlatform.Win64) PublicSystemLibraries.Add("dxgi.lib");
+
 		// Windows only
 		if (Target.Platform == UnrealTargetPlatform.Win64)
 		{
