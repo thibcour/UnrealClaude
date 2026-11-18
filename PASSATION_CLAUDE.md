@@ -1,11 +1,33 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 17 novembre 2026, après les premiers essais réels du lot 5.**
+**Point de reprise : 18 novembre 2026, après le lot 12 (usage réel avec Claude Code).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
 
-## 1. Résumé pour le créateur
+## 0. État actuel (à lire d'abord)
+
+- **Tous les lots 0 à 12 et le portage 5.8.4 sont faits et vérifiés** par de vrais
+  essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Dépôts privés** : `origin` = github.com/thibcour/UnrealClaude (branche master),
+  `upstream` = Natfii/UnrealClaude. Sous-module `UnrealClaude/Resources/mcp-bridge` :
+  `origin` = thibcour/ue5-mcp-bridge, `upstream` = Natfii. L'historique publié sur
+  thibcour part d'un commit unique (b856328) : l'historique amont contient des
+  binaires LFS absents de ce PC. Fusionner l'amont demandera
+  `--allow-unrelated-histories`.
+- **Node.js LTS v26.13.1 installé** (C:\Program Files\nodejs, via winget, accepté par
+  l'utilisateur). Les scripts trouvent Node par le PATH (Scripts/Prerequisites.psm1)
+  et Python dans le moteur ; plus aucune dépendance au runtime de Codex.
+- **Usage sur un vrai projet** : `Scripts\Install-IntoProject.ps1`, `Scripts\Doctor.ps1`,
+  guide docs/BRANCHER_CLAUDE_CODE.md, modèle Templates/ProjetJeu. Bout en bout réussi
+  en 5.7.4 et 5.8.4 (docs/LOT12_RESULTATS.md).
+- **Non vérifié** : Claude Code lui-même n'est pas installé sur ce PC (`claude mcp add`,
+  `/mcp`) ; configuration Test impossible avec le moteur du Launcher ; fenêtre
+  d'autorisation acceptée par une personne ; panneau Claude interactif.
+- Les sections 1 à 11 ci-dessous gardent l'historique du 17 novembre ; quand elles
+  contredisent cette section, cette section fait foi.
+
+## 1. Résumé pour le créateur (historique du 17 novembre)
 
 Le fork est dans une copie locale distincte de Hellas. Les compilations de
 référence et du fork ont réussi sous Unreal 5.7.4. Le lancement d'une partie,
@@ -75,21 +97,17 @@ Le cwd hérité du chat peut pointer vers Hellas; préciser le dossier de travai
 Ne pas travailler dans l'ancien projet Hellas ni régénérer le plan depuis Word.
 
 ```text
-Runtime utilisé, encore présent lors du checkpoint :
-C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1112-737-0_26.1112.737.0_x64__3k8sg7r9htsxt\dependencies
-Node = <runtime>\node\bin\node.exe
-Python = <runtime>\python\python.exe
-PowerShell7 = <runtime>\native\powershell\pwsh.exe
-PowerShell5 = C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Node.js = trouvé par le PATH (installé : C:\Program Files\nodejs, v26.13.1 LTS)
+npm     = npm.cmd du même dossier
+Python  = celui du moteur : <UE>\Engine\Binaries\ThirdParty\Python3\Win64\python.exe
+PowerShell5 = C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe (suffit)
 ```
 
-Ces chemins WindowsApps peuvent changer avec une mise à jour Codex. Le Node
-sous le runtime `v26-1116-1220-0_26.1116.1220.0` est maintenant présent dans le
-PATH du shell; le runtime plus ancien ci-dessus, réellement utilisé pour les
-tests, reste accessible. `Get-Command node` permet de retrouver le chemin courant.
-Le Node
-système/nouveau npm et le CLI Claude ne sont pas installés/authentifiés dans ce
-travail. Les tests MCP locaux n'en ont pas besoin et n'utilisent aucune clé.
+Ne jamais pointer les scripts vers le dossier WindowsApps\OpenAI.Codex : les premiers
+lots l'avaient fait faute de Node installé ; ce n'est plus nécessaire. PowerShell 7
+n'existe sur ce PC que dans ce dossier ; il ne sert qu'à vérifier la compatibilité.
+Le CLI Claude n'est pas installé dans ce travail. Les tests MCP locaux n'en ont pas
+besoin et n'utilisent aucune clé.
 Pour utiliser le panneau Claude ensuite, l'utilisateur devra gérer son authentification.
 Ne pas chercher ses identifiants dans les fichiers de son compte.
 
@@ -317,9 +335,16 @@ $repo = 'C:\Users\thiba\.codex\visualizations\2026\11\15\01a1e0d0-8534-73a2-b67c
 $proof = Join-Path (Split-Path -Parent $repo) 'lot0-validation'
 $engine = 'C:\Program Files\Epic Games\UE_5.7'
 $project = 'C:\Users\thiba\Game\UCValidation\UE57-00046735\UCVerificationGame.uproject'
-$runtime = 'C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1112-737-0_26.1112.737.0_x64__3k8sg7r9htsxt\dependencies'
-$node = Join-Path $runtime 'node\bin\node.exe'
 $bridge = Join-Path $repo 'UnrealClaude\Resources\mcp-bridge'
+# Node et Python ne sont plus passés en paramètre : PATH et Python du moteur.
+```
+
+Usage sur un vrai projet (lot 12) :
+
+```powershell
+& "$repo\Scripts\Install-IntoProject.ps1" -Project 'D:\Jeux\MonJeu\MonJeu.uproject' -Engine 5.7
+& "$repo\Scripts\Doctor.ps1" -Project 'D:\Jeux\MonJeu\MonJeu.uproject'
+& "$repo\Scripts\Tests\Test-EndToEnd.ps1" -Engine 5.8 -ReportRoot "$proof\lot12\bout-en-bout"
 ```
 
 Compiler le plugin complet vers un **nouveau dossier hors des sources** :
@@ -358,8 +383,9 @@ Préférer ExpectedTests explicites pour éviter un faux succès de filtre.
 Suites MCP déjà prêtes (une à la fois) :
 
 ```powershell
-& "$repo\Scripts\TestMcpEditor.ps1" -Suite Play -EngineRoot $engine -ProjectPath $project -NodeExecutable $node -BridgeDirectory $bridge -ReportRoot "$proof\mcp-play"
-# Suite Blueprint, Capture ou Benchmark avec les mêmes autres paramètres.
+& "$repo\Scripts\TestMcpEditor.ps1" -Suite Play -EngineRoot $engine -ProjectPath $project -BridgeDirectory $bridge -ReportRoot "$proof\mcp-play"
+# Suites : Play, Blueprint, Capture, Benchmark, Asset, Refusal, Diagnostics.
+# 5.8.4 : -ExpectedEngineVersion 5.8.4 ; carte Intel : -GraphicsAdapter 1.
 ```
 
 Ce runner est limité à la fixture UCVerificationGame et à5.7.4. Il vérifie que
@@ -390,8 +416,8 @@ joueur. Répéter ensuite sur le véritable .exe empaqueté.
 Tests hors moteur, sans passer par npm global :
 
 ```powershell
-& $node "$bridge\node_modules\vitest\vitest.mjs" run
-& (Join-Path $runtime 'python\python.exe') "$repo\Scripts\Tests\test_import_recipe.py"
+node "$bridge\node_modules\vitest\vitest.mjs" run
+& "$engine\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "$repo\Scripts\Tests\test_import_recipe.py"
 & 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe' -NoProfile -ExecutionPolicy Bypass -File "$repo\Scripts\Tests\Test-Lot0.ps1" -WorkRoot $proof
 # Autres suites : Test-AutomationRunner, Test-AssetText, Test-BuildAndCrash, Test-GameTestRunner.
 ```
