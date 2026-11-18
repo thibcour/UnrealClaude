@@ -100,7 +100,7 @@ void FMCPToolRegistry::RegisterBuiltinTools()
 	RegisterTool(MakeShared<FMCPTool_SaveLevel>());
 	RegisterTool(MakeShared<FMCPTool_Diagnostics>());
 	RegisterTool(MakeShared<FMCPTool_CaptureBoard>(MakeShared<FCaptureBoardService>(VerificationActivity)));
-	RegisterTool(MakeShared<FMCPTool_Benchmark>(MakeShared<FBenchmarkService>(VerificationActivity)));
+	RegisterTool(MakeShared<FMCPTool_Benchmark>(MakeShared<FBenchmarkService>(VerificationActivity), MakeShared<FPackagedBenchRunner>(VerificationActivity)));
 
 	RegisterTool(MakeShared<FMCPTool_ExecuteScript>());
 	RegisterTool(MakeShared<FMCPTool_CleanupScripts>());
