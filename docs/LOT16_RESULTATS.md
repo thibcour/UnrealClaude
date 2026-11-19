@@ -627,9 +627,61 @@ obtenue (`size_cm`).
 Interchange) ne sont pas exposés ; ce sont les réglages communs ci-dessus qui
 sont appliqués après l’import.
 
+## Q5 — Terrain et végétation
+
+Le serveur d’Epic n’a **aucun outil de Landscape**. Pour des règles de dispersion
+avancées, il faut utiliser son `PCGToolset`. Ce point fait le reste.
+
+**Ce qui existe** : `unreal_ue { domain:"terrain" }` (outil `terrain`) :
+- `landscape` : Landscape créé depuis une **carte de hauteurs 16 bits**
+  (`.r16`/`.raw` carré, ou PNG en niveaux de gris) :
+  - taille en mètres (`size_m`) et dénivelé (`height_m`) ;
+  - nombre de composants, la carte étant ramenée à une résolution valide ;
+  - **couches peintes depuis des masques** (`layers: [{name, mask}]`) : les
+    objets de couche sont créés, puis les poids relus après fusion ;
+  - matériau en option ;
+  - la réponse donne des hauteurs relues à quelques points et le poids moyen
+    de chaque couche ;
+- `scatter` : instances dans **un seul composant HISM** (instanciation
+  hiérarchique), posées à la hauteur du terrain, avec rotation aléatoire,
+  `seed` et `scale_range` :
+  - soit depuis une **liste de points** ;
+  - soit depuis un **masque de densité** et un nombre voulu ;
+  - les points hors du terrain sont comptés.
+
+**Preuve réelle** (`58-q5/`, session `lot16-q5-terrain.json`, **14 étapes
+réussies**) :
+- carte vierge avec soleil, atmosphère et lumière du ciel, enregistrée sous
+  `/Game/Maps/Q5Terrain` ;
+- **terrain de 2 km**, 1 009 × 1 009 sommets, 64 composants, dénivelé 200 m :
+  - hauteur relue au centre : −16,03 m, exactement la valeur attendue d’après
+    la carte ;
+  - couches « Herbe » et « Roche » : poids moyens relus **0,784 et 0,215**,
+    identiques aux masques ;
+- **10 000 arbres** (cônes de 2 à 4 m) répandus d’après un masque de forêt :
+  10 000 instances, aucune hors du terrain ;
+- 4 points posés à la main : 3 posés, 1 signalé hors du terrain ;
+- captures en vue haute et en vue basse (`terrain-vue-haute.png`,
+  `terrain-vue-basse.png`) : collines et arbres visibles ;
+- **mesure de performance** en partie dans l’éditeur, en 1920 × 1080 : image
+  médiane 30,9 ms (p95 46,5), **limitée par le thread de jeu** (31,2 ms), GPU
+  10,9 ms, 238 appels de dessin ;
+- carte de hauteurs absente et opération inconnue : refus clairs.
+
+Défaut trouvé pendant la preuve, puis corrigé : les poids des couches relus
+valaient 0. Les poids importés restent dans la couche d’édition jusqu’à leur
+fusion : l’outil force maintenant cette fusion avant de relire.
+
+**Limites**
+- Pas de matériau de terrain fourni : sans matériau, les couches sont peintes et
+  relues, mais pas visibles à l’écran.
+- Le terrain est une seule pièce, sans World Partition ni régions.
+- La mesure ci-dessus vient de l’éditeur, qui ajoute sa propre charge au thread
+  de jeu.
+
 ## Reste à faire
 
-- Points gardés : Q5, Q8 (après évaluation), Q11.
+- Points gardés : Q8 (après évaluation), Q11.
 - Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.

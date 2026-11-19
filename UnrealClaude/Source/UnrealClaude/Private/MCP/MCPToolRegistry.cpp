@@ -30,6 +30,7 @@
 #include "Tools/MCPTool_Board.h"
 #include "Tools/MCPTool_DataTable.h"
 #include "Tools/MCPTool_ImportBatch.h"
+#include "Tools/MCPTool_Terrain.h"
 #include "Tools/MCPTool_Diagnostics.h"
 #include "Tools/MCPTool_CaptureBoard.h"
 #include "Tools/MCPTool_Benchmark.h"
@@ -114,6 +115,7 @@ void FMCPToolRegistry::RegisterBuiltinTools()
 	RegisterTool(MakeShared<FMCPTool_Board>());
 	RegisterTool(MakeShared<FMCPTool_DataTable>());
 	RegisterTool(MakeShared<FMCPTool_ImportBatch>());
+	RegisterTool(MakeShared<FMCPTool_Terrain>());
 	RegisterTool(MakeShared<FMCPTool_Diagnostics>());
 	RegisterTool(MakeShared<FMCPTool_CaptureBoard>(MakeShared<FCaptureBoardService>(VerificationActivity)));
 	RegisterTool(MakeShared<FMCPTool_Benchmark>(MakeShared<FBenchmarkService>(VerificationActivity), MakeShared<FPackagedBenchRunner>(VerificationActivity)));

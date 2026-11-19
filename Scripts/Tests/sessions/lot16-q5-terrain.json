@@ -1,0 +1,232 @@
+[
+ {
+  "name": "carte_vierge",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "new"
+  }
+ },
+ {
+  "name": "soleil",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Script/Engine.DirectionalLight",
+   "name": "Q5Soleil",
+   "rotation": {
+    "pitch": -40,
+    "yaw": 30,
+    "roll": 0
+   }
+  }
+ },
+ {
+  "name": "atmosphere",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Script/Engine.SkyAtmosphere",
+   "name": "Q5Atmosphere"
+  }
+ },
+ {
+  "name": "lumiere_ciel",
+  "tool": "unreal_spawn_actor",
+  "args": {
+   "class": "/Script/Engine.SkyLight",
+   "name": "Q5Ciel"
+  }
+ },
+ {
+  "name": "ciel_temps_reel",
+  "tool": "unreal_set_property",
+  "args": {
+   "actor_name": "Q5Ciel",
+   "property": "LightComponent.bRealTimeCapture",
+   "value": true
+  }
+ },
+ {
+  "name": "enregistrer_sous",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "save_as",
+   "save_path": "/Game/Maps/Q5Terrain"
+  }
+ },
+ {
+  "name": "terrain_2km",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "landscape",
+   "params": {
+    "heightmap": "Saved/UnrealClaude/Q5/hauteurs.r16",
+    "size_m": 2000,
+    "height_m": 200,
+    "components": 8,
+    "name": "Q5Terrain",
+    "layers": [
+     {
+      "name": "Herbe",
+      "mask": "Saved/UnrealClaude/Q5/herbe.r8"
+     },
+     {
+      "name": "Roche",
+      "mask": "Saved/UnrealClaude/Q5/roche.r8"
+     }
+    ]
+   }
+  },
+  "expect_contains": [
+   "\"size_m\":2000",
+   "\"components\":64",
+   "mean_weight_read_back",
+   "height_probes",
+   "\"mean_weight_read_back\":0.784",
+   "\"mean_weight_read_back\":0.215",
+   "\"height_cm\":-1603"
+  ],
+  "keep": true
+ },
+ {
+  "name": "foret_10000",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "scatter",
+   "params": {
+    "mesh": "/Engine/BasicShapes/Cone.Cone",
+    "landscape": "Q5Terrain",
+    "mask": "Saved/UnrealClaude/Q5/foret.r8",
+    "count": 10000,
+    "seed": 7,
+    "scale_range": [
+     2,
+     4
+    ],
+    "name": "Q5Foret"
+   }
+  },
+  "expect_contains": "\"instances\":10000",
+  "keep": true
+ },
+ {
+  "name": "points_a_la_main",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "scatter",
+   "params": {
+    "mesh": "/Engine/BasicShapes/Cylinder.Cylinder",
+    "landscape": "Q5Terrain",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      5000,
+      5000
+     ],
+     [
+      -5000,
+      2000
+     ],
+     [
+      900000,
+      0
+     ]
+    ],
+    "name": "Q5Reperes"
+   }
+  },
+  "expect_contains": [
+   "\"instances\":3",
+   "\"outside_landscape\":1"
+  ],
+  "keep": true
+ },
+ {
+  "name": "enregistrer",
+  "tool": "unreal_save_level",
+  "args": {}
+ },
+ {
+  "name": "capture",
+  "tool": "unreal_capture_board",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "width": 1280,
+   "height": 720,
+   "views": [
+    {
+     "position": [
+      -90000,
+      -90000,
+      60000
+     ],
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "fov": 60
+    },
+    {
+     "position": [
+      -30000,
+      -30000,
+      8000
+     ],
+     "target": [
+      0,
+      0,
+      3000
+     ],
+     "fov": 60
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  },
+  "keep": true
+ },
+ {
+  "name": "mesure",
+  "tool": "unreal_benchmark_scene",
+  "args": {
+   "operation": "start",
+   "map": "/Game/Maps/Q5Terrain",
+   "seconds": 8,
+   "wait": true,
+   "timeout_seconds": 300
+  },
+  "keep": true
+ },
+ {
+  "name": "hauteurs_absentes",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "landscape",
+   "params": {
+    "heightmap": "Saved/UnrealClaude/Q5/nexiste.r16"
+   }
+  },
+  "expect_error": true,
+  "expect_contains": "introuvable"
+ },
+ {
+  "name": "operation_inconnue",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "peindre",
+   "params": {}
+  },
+  "expect_error": true,
+  "expect_contains": "landscape, scatter"
+ }
+]

@@ -93,5 +93,7 @@ public class UnrealClaude : ModuleRules
 		}
 		// Lot 16 (Q7): import_batch scales imported geometry.
 		PrivateDependencyModuleNames.AddRange(new string[] { "MeshDescription", "StaticMeshDescription" });
+		// Lot 16 (Q5): terrain tool.
+		PrivateDependencyModuleNames.AddRange(new string[] { "Landscape", "Foliage" });
 	}
 }
