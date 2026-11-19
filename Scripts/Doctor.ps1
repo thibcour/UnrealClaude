@@ -102,15 +102,70 @@ if ($projectDir) {
     }
 }
 
-# --- Port 3000 ----------------------------------------------------------------------------------
-$listen = @(Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue)
-if ($listen.Count -eq 0) { Line 'OK' 'Port 3000' 'libre : l''éditeur pourra y démarrer son serveur MCP' }
+# --- Notre serveur (port 3000 par défaut, ou celui du .mcp.json) -------------------------------------
+$ourPort = 3000; $epicUrl = $null; $epicWanted = $false
+if ($projectDir) {
+    try {
+        $cfg2 = Get-Content -LiteralPath (Join-Path $projectDir '.mcp.json') -Raw -ErrorAction Stop | ConvertFrom-Json
+        $u2 = if ($cfg2.mcpServers.PSObject.Properties['unreal']) { $cfg2.mcpServers.unreal } else { $null }
+        if ($u2 -and $u2.PSObject.Properties['env'] -and $u2.env.PSObject.Properties['UNREAL_MCP_URL'] -and ($u2.env.UNREAL_MCP_URL -match ':(\d+)')) { $ourPort = [int]$Matches[1] }
+        foreach ($n in 'unreal-epic', 'unreal-mcp') { if (-not $epicUrl -and $cfg2.mcpServers.PSObject.Properties[$n]) { $epicUrl = $cfg2.mcpServers.$n.url } }
+    } catch { }
+    if ($uproject -and $uproject.PSObject.Properties['Plugins']) { $epicWanted = [bool](@($uproject.Plugins) | Where-Object { $_.Name -eq 'ModelContextProtocol' -and $_.Enabled }) }
+}
+$listen = @(Get-NetTCPConnection -LocalPort $ourPort -State Listen -ErrorAction SilentlyContinue)
+if ($listen.Count -eq 0) { Line 'OK' ('Port ' + $ourPort) 'libre : l''éditeur pourra y démarrer notre serveur MCP' }
 else {
-    $answer = $null
-    try { $answer = Invoke-RestMethod -Uri 'http://127.0.0.1:3000/mcp/status' -TimeoutSec 3 } catch { }
+    # Read as text: the status carries the whole tool list, which ConvertFrom-Json (PowerShell 5.1)
+    # can fail to parse; the two fields needed are read directly.
+    $answer = $null; $count = 0
+    try {
+        $raw = Invoke-WebRequest -Uri ('http://127.0.0.1:' + $ourPort + '/mcp/status') -TimeoutSec 5 -UseBasicParsing
+        $text = [Text.Encoding]::UTF8.GetString($raw.RawContentStream.ToArray())
+        if ($text -match '"status"\s*:\s*"running"') { $answer = $true }
+        if ($text -match '"toolCount"\s*:\s*(\d+)') { $count = [int]$Matches[1] }
+    } catch { }
     $owner = (Get-Process -Id $listen[0].OwningProcess -ErrorAction SilentlyContinue).ProcessName
-    if ($answer) { Line 'OK' 'Port 3000' ('le serveur MCP Unreal répond (processus ' + $owner + ')') }
-    else { Line 'À FAIRE' 'Port 3000' ('occupé par « ' + $owner + ' » qui n''est pas le serveur Unreal : fermer ce programme') }
+    if ($answer -and $count -gt 0) { Line 'OK' ('Port ' + $ourPort) ('notre serveur MCP répond, ' + $count + ' outils (processus ' + $owner + ')') }
+    elseif ($answer) { Line 'À FAIRE' ('Port ' + $ourPort) 'notre serveur répond mais sa liste d''outils est vide ou illisible' }
+    else { Line 'À FAIRE' ('Port ' + $ourPort) ('occupé par « ' + $owner + ' » qui n''est pas notre serveur Unreal : fermer ce programme ou choisir un autre port (Install-IntoProject.ps1 -Port)') }
+}
+
+# --- Lot 16 : serveur MCP d'Epic (5.8), s'il est activé dans le projet ou déclaré dans .mcp.json ------------
+function Invoke-EpicMcp([string]$Url, [string]$Method, [object]$Params, [string]$Session) {
+    $body = @{ jsonrpc = '2.0'; method = $Method }; if ($null -ne $Params) { $body.params = $Params }
+    if ($Method -notlike 'notifications/*') { $body.id = [int](Get-Random -Maximum 100000) }
+    $headers = @{ Accept = 'application/json, text/event-stream' }; if ($Session) { $headers['Mcp-Session-Id'] = $Session }
+    $r = Invoke-WebRequest -Uri $Url -Method Post -Body ($body | ConvertTo-Json -Depth 6 -Compress) -ContentType 'application/json' -Headers $headers -UseBasicParsing -TimeoutSec 10
+    $text = [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray())
+    $json = ($text -split "`n" | Where-Object { $_ -like 'data:*' } | ForEach-Object { $_.Substring(5).Trim() } | Select-Object -Last 1)
+    if (-not $json) { $json = $text }
+    $sid = $r.Headers['Mcp-Session-Id']; if ($sid -is [array]) { $sid = $sid[0] }
+    return [pscustomobject]@{ Session = $sid; Body = $(if ($json.Trim()) { $json | ConvertFrom-Json } else { $null }) }
+}
+if ($epicWanted -or $epicUrl) {
+    if (-not $epicUrl) { $epicUrl = 'http://127.0.0.1:8000/mcp' }
+    if ($Engine -and $Engine -ne '5.8') { Line 'À FAIRE' 'Serveur MCP d''Epic' ('n''existe qu''en Unreal 5.8 (projet en ' + $Engine + ') : retirer ModelContextProtocol du .uproject et « unreal-epic » du .mcp.json') }
+    elseif (-not $epicWanted) { Line 'À FAIRE' 'Serveur MCP d''Epic' 'déclaré dans .mcp.json mais le plugin ModelContextProtocol n''est pas activé : Install-IntoProject.ps1 -WithEpicMcp' }
+    else {
+        Line 'OK' 'Plugin MCP d''Epic' 'ModelContextProtocol activé dans le .uproject'
+        $epicPortNum = if ($epicUrl -match ':(\d+)/') { [int]$Matches[1] } else { 8000 }
+        if ($epicPortNum -eq $ourPort) { Line 'À FAIRE' 'Ports' ('les deux serveurs utilisent le port ' + $ourPort + ' : en choisir deux différents') }
+        if (@(Get-NetTCPConnection -LocalPort $epicPortNum -State Listen -ErrorAction SilentlyContinue).Count -eq 0) {
+            Line 'À FAIRE' ('Port ' + $epicPortNum) 'personne n''écoute : ouvrir l''éditeur (démarrage automatique réglé par Install-IntoProject.ps1 -WithEpicMcp) ou lancer la commande console ModelContextProtocol.StartServer'
+        } else {
+            try {
+                $init = Invoke-EpicMcp $epicUrl 'initialize' @{ protocolVersion = '2025-06-18'; capabilities = @{}; clientInfo = @{ name = 'unrealclaude-doctor'; version = '1' } } $null
+                $null = Invoke-EpicMcp $epicUrl 'notifications/initialized' $null $init.Session
+                $list = Invoke-EpicMcp $epicUrl 'tools/list' @{} $init.Session
+                $names = @($list.Body.result.tools | ForEach-Object { $_.name })
+                if ($names.Count -gt 0) { Line 'OK' ('Port ' + $epicPortNum) ('le serveur d''Epic répond (adresse ' + $epicUrl + '), outils : ' + ($names -join ', ')) }
+                else { Line 'À FAIRE' ('Port ' + $epicPortNum) 'le serveur d''Epic répond mais sans liste d''outils' }
+                if ($names | Where-Object { $_ -like 'unreal_*' }) { Line 'À FAIRE' 'Noms d''outils' 'un outil d''Epic porte un nom en unreal_* : conflit possible avec les nôtres' }
+                elseif ($names.Count) { Line 'OK' 'Noms d''outils' 'aucun nom commun entre nos outils (unreal_*) et ceux d''Epic' }
+            } catch { Line 'À FAIRE' ('Port ' + $epicPortNum) ('le serveur d''Epic ne répond pas au protocole MCP : ' + $_.Exception.Message) }
+        }
+    }
 }
 
 # --- Git LFS ------------------------------------------------------------------------------------

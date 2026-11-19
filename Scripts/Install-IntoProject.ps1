@@ -9,10 +9,18 @@
   3. Active le plugin dans le .uproject (une copie .uproject.avant-unrealclaude est gardée).
   4. Lance "npm ci --ignore-scripts" dans Resources\mcp-bridge si node_modules manque.
   5. Écrit le .mcp.json du projet (un fichier existant n'est jamais écrasé sans -Force ;
-     avec -Force, seule l'entrée "unreal" est ajoutée ou remplacée).
+     avec -Force, seules nos entrées "unreal" et "unreal-epic" sont ajoutées ou remplacées).
+  6. Lot 16, -WithEpicMcp (5.8 seulement) : active aussi le serveur MCP d'Epic
+     (plugins ModelContextProtocol + AllToolsets, démarrage automatique sur -EpicPort)
+     et ajoute l'entrée "unreal-epic" au .mcp.json. Les deux serveurs tournent ensemble :
+     le nôtre pour tester, mesurer, capturer ; celui d'Epic pour construire et éditer.
+  7. Lot 16, -Port : port de notre serveur s'il ne doit pas être 3000
+     (écrit dans Config\DefaultEngine.ini, section [UnrealClaude], clé McpPort).
 
 .EXAMPLE
   .\Scripts\Install-IntoProject.ps1 -Project 'D:\Jeux\MonJeu\MonJeu.uproject' -Engine 5.7
+.EXAMPLE
+  .\Scripts\Install-IntoProject.ps1 -Project 'D:\Jeux\MonJeu\MonJeu.uproject' -Engine 5.8 -WithEpicMcp
 #>
 [CmdletBinding()]
 param(
@@ -20,13 +28,34 @@ param(
     [Parameter(Mandatory = $true)][ValidateSet('5.7', '5.8')][string]$Engine,
     # Dossier qui contient les paquets compilés final57 / final58 (BuildPlugin.ps1).
     [string]$PackageRoot = (Join-Path $env:USERPROFILE 'Game\UnrealClaudeBuilds'),
-    [switch]$Force
+    [switch]$Force,
+    # Lot 16 : serveur MCP d'Epic en plus du nôtre (Unreal 5.8 seulement).
+    [switch]$WithEpicMcp,
+    [ValidateRange(1024, 65535)][int]$Port = 3000,
+    [ValidateRange(1024, 65535)][int]$EpicPort = 8000
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'Prerequisites.psm1') -Force
 $utf8 = New-Object Text.UTF8Encoding($false)
 function Say([string]$Status, [string]$Text) { Write-Output ('[{0}] {1}' -f $Status, $Text) }
+# Sets keys in one section of an .ini file (created if missing); other lines are kept.
+function Set-IniValues([string]$File, [string]$Section, [hashtable]$Values) {
+    $lines = New-Object Collections.Generic.List[string]
+    if (Test-Path -LiteralPath $File) {
+        Copy-Item -LiteralPath $File -Destination ($File + '.avant-unrealclaude') -Force
+        foreach ($l in [IO.File]::ReadAllLines($File)) { $lines.Add($l) }
+    } else { New-Item -ItemType Directory -Force -Path (Split-Path -Parent $File) | Out-Null }
+    $start = $lines.IndexOf('[' + $Section + ']')
+    if ($start -lt 0) { if ($lines.Count -and $lines[$lines.Count - 1].Trim()) { $lines.Add('') }; $lines.Add('[' + $Section + ']'); $start = $lines.Count - 1 }
+    $end = $start + 1; while ($end -lt $lines.Count -and -not $lines[$end].StartsWith('[')) { $end++ }
+    foreach ($key in $Values.Keys) {
+        $line = $key + '=' + $Values[$key]; $done = $false
+        for ($i = $start + 1; $i -lt $end; $i++) { if ($lines[$i] -match ('^' + [regex]::Escape($key) + '\s*=')) { $lines[$i] = $line; $done = $true } }
+        if (-not $done) { $lines.Insert($end, $line); $end++ }
+    }
+    [IO.File]::WriteAllLines($File, $lines, $utf8)
+}
 
 try {
     # --- Vérifications avant toute écriture -------------------------------------------
@@ -83,6 +112,39 @@ try {
         Say 'OK' 'Plugin activé dans le .uproject (copie : .uproject.avant-unrealclaude)'
     }
 
+    # --- 2b. Lot 16 : port de notre serveur et serveur MCP d'Epic ---------------------------
+    if ($Port -ne 3000) {
+        Set-IniValues (Join-Path $projectDir 'Config\DefaultEngine.ini') 'UnrealClaude' @{ McpPort = $Port }
+        Say 'OK' ('Port de notre serveur : ' + $Port + ' (Config\DefaultEngine.ini, [UnrealClaude] McpPort)')
+    }
+    if ($Port -eq $EpicPort) { throw ('-Port et -EpicPort valent tous deux ' + $Port + ' : choisir deux ports différents.') }
+    $epic = $false
+    if ($WithEpicMcp -and $Engine -eq '5.7') {
+        Say 'ATTENTION' 'Le serveur MCP d''Epic n''existe qu''à partir d''Unreal 5.8 : -WithEpicMcp est ignoré en 5.7 (rien d''Epic n''est activé ; notre serveur est installé normalement).'
+    } elseif ($WithEpicMcp) {
+        $engineInfo = Find-UnrealEngine -Version '5.8'
+        $epicPlugin = if ($engineInfo) { Join-Path $engineInfo.Root 'Engine\Plugins\Experimental\ModelContextProtocol\ModelContextProtocol.uplugin' } else { $null }
+        if ($epicPlugin -and -not (Test-Path -LiteralPath $epicPlugin)) { throw ('Plugin ModelContextProtocol introuvable dans ' + $engineInfo.Root + ' : Unreal 5.8 complet requis.') }
+        $uproject = Get-Content -LiteralPath $Project -Raw | ConvertFrom-Json
+        $plugins = @(); if ($uproject.PSObject.Properties['Plugins']) { $plugins = @($uproject.Plugins) }
+        $changed = $false
+        foreach ($name in 'ModelContextProtocol', 'AllToolsets') {
+            $p = $plugins | Where-Object { $_.Name -eq $name } | Select-Object -First 1
+            if (-not $p) { $plugins += [pscustomobject]@{ Name = $name; Enabled = $true }; $changed = $true }
+            elseif (-not $p.Enabled) { $p.Enabled = $true; $changed = $true }
+        }
+        if ($changed) {
+            Copy-Item -LiteralPath $Project -Destination ($Project + '.avant-epic-mcp') -Force
+            if ($uproject.PSObject.Properties['Plugins']) { $uproject.Plugins = $plugins } else { $uproject | Add-Member -NotePropertyName Plugins -NotePropertyValue $plugins }
+            [IO.File]::WriteAllText($Project, ($uproject | ConvertTo-Json -Depth 20), $utf8)
+            Say 'OK' 'Plugins Epic ModelContextProtocol et AllToolsets activés (copie : .uproject.avant-epic-mcp)'
+        } else { Say 'OK' 'Plugins Epic ModelContextProtocol et AllToolsets déjà activés' }
+        Set-IniValues (Join-Path $projectDir 'Config\DefaultEditorPerProjectUserSettings.ini') '/Script/ModelContextProtocolEngine.ModelContextProtocolSettings' @{ bAutoStartServer = 'True'; ServerPortNumber = $EpicPort }
+        Say 'OK' ('Serveur d''Epic : démarrage automatique sur le port ' + $EpicPort + ' (Config\DefaultEditorPerProjectUserSettings.ini)')
+        Say 'ATTENTION' 'Outil Python d''Epic (execute_tool_script) : il s''exécute sans seconde confirmation et peut lire des fichiers. Statistiques d''utilisation Epic actives par défaut (ModelContextProtocol.EnableAnalytics). Voir docs\COMPARAISON_EPIC_MCP.md.'
+        $epic = $true
+    }
+
     # --- 3. Dépendances du pont -------------------------------------------------------
     $bridge = Join-Path $dest 'Resources\mcp-bridge'
     if (Test-Path -LiteralPath (Join-Path $bridge 'node_modules')) { Say 'OK' 'node_modules du pont déjà présent' }
@@ -101,20 +163,30 @@ try {
 
     # --- 4. .mcp.json du projet --------------------------------------------------------
     $mcpFile = Join-Path $projectDir '.mcp.json'
-    $server = [pscustomobject]@{ type = 'stdio'; command = 'node'; args = @('Plugins/UnrealClaude/Resources/mcp-bridge/index.js'); env = [pscustomobject]@{ UNREAL_MCP_URL = 'http://localhost:3000' } }
+    $server = [pscustomobject]@{ type = 'stdio'; command = 'node'; args = @('Plugins/UnrealClaude/Resources/mcp-bridge/index.js'); env = [pscustomobject]@{ UNREAL_MCP_URL = ('http://localhost:' + $Port) } }
+    $epicUrl = 'http://127.0.0.1:' + $EpicPort + '/mcp'
+    $epicServer = [pscustomobject]@{ type = 'http'; url = $epicUrl }
+    $entries = [ordered]@{ unreal = $server }
+    if ($epic) { $entries['unreal-epic'] = $epicServer }
     if (-not (Test-Path -LiteralPath $mcpFile)) {
-        $config = [pscustomobject]@{ mcpServers = [pscustomobject]@{ unreal = $server } }
+        $config = [pscustomobject]@{ mcpServers = [pscustomobject]$entries }
         [IO.File]::WriteAllText($mcpFile, ($config | ConvertTo-Json -Depth 10), $utf8)
-        Say 'OK' ('.mcp.json écrit : ' + $mcpFile)
+        Say 'OK' ('.mcp.json écrit : ' + $mcpFile + ' (serveurs : ' + (@($entries.Keys) -join ', ') + ')')
     } elseif (-not $Force) {
-        Say 'À FAIRE' ('.mcp.json existe déjà et n''a pas été modifié : vérifier qu''il contient le serveur "unreal" (modèle : Templates\mcp.json.example) ou relancer avec -Force.')
+        Say 'À FAIRE' ('.mcp.json existe déjà et n''a pas été modifié : vérifier qu''il contient le serveur "unreal"' + $(if ($epic) { ' et "unreal-epic" (' + $epicUrl + ')' } else { '' }) + ' (modèle : Templates\mcp.json.example) ou relancer avec -Force.')
     } else {
         $config = Get-Content -LiteralPath $mcpFile -Raw | ConvertFrom-Json
         Copy-Item -LiteralPath $mcpFile -Destination ($mcpFile + '.avant-unrealclaude') -Force
         if (-not $config.PSObject.Properties['mcpServers']) { $config | Add-Member -NotePropertyName mcpServers -NotePropertyValue ([pscustomobject]@{}) }
-        if ($config.mcpServers.PSObject.Properties['unreal']) { $config.mcpServers.unreal = $server } else { $config.mcpServers | Add-Member -NotePropertyName unreal -NotePropertyValue $server }
+        # Epic's own generator (GenerateClientConfig) names its entry "unreal-mcp": no duplicate.
+        if ($epic -and $config.mcpServers.PSObject.Properties['unreal-mcp'] -and $config.mcpServers.'unreal-mcp'.PSObject.Properties['url'] -and $config.mcpServers.'unreal-mcp'.url -eq $epicUrl) {
+            $entries.Remove('unreal-epic'); Say 'OK' ('.mcp.json : le serveur d''Epic y est déjà sous le nom « unreal-mcp » (' + $epicUrl + ') ; pas de doublon ajouté')
+        }
+        foreach ($name in @($entries.Keys)) {
+            if ($config.mcpServers.PSObject.Properties[$name]) { $config.mcpServers.$name = $entries[$name] } else { $config.mcpServers | Add-Member -NotePropertyName $name -NotePropertyValue $entries[$name] }
+        }
         [IO.File]::WriteAllText($mcpFile, ($config | ConvertTo-Json -Depth 10), $utf8)
-        Say 'OK' '.mcp.json : entrée "unreal" ajoutée/remplacée, autres serveurs conservés (copie : .mcp.json.avant-unrealclaude)'
+        Say 'OK' ('.mcp.json : entrée(s) ' + (@($entries.Keys) -join ', ') + ' ajoutée(s)/remplacée(s), autres serveurs conservés (copie : .mcp.json.avant-unrealclaude)')
     }
 
     Write-Output ''
