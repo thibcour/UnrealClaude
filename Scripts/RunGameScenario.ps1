@@ -138,6 +138,7 @@ if ($spec.PSObject.Properties['bench'] -and -not $SkipBench) {
     if (-not $bReport -or -not (Test-Path -LiteralPath $bReport)) { $problems.Add('mesure : pas de rapport'); Say 'Performance : ÉCHEC — pas de rapport de mesure' }
     else {
         $hArgs = @((Join-Path $PSScriptRoot 'PerfHistory.mjs'), $bReport, $HistoryFile, $spec.name); if ($AcceptPerformance) { $hArgs += '--accept' }
+        if ($spec.PSObject.Properties['tolerance'] -and $spec.tolerance.PSObject.Properties['performance_percent']) { $hArgs += ('--min-noise=' + ([double]$spec.tolerance.performance_percent).ToString([Globalization.CultureInfo]::InvariantCulture)) }
         $out = & $node @hArgs 2>&1 | Select-Object -Last 1
         $perf = $null; try { $perf = $out | ConvertFrom-Json } catch { }
         $report.performance = $perf
@@ -148,6 +149,7 @@ if ($spec.PSObject.Properties['bench'] -and -not $SkipBench) {
             if ($perf.PSObject.Properties['warning']) { $txt += ' ; ' + $perf.warning }
             Say $txt
             if ($perf.verdict -eq 'plus lent') { $problems.Add("performance : plus lent de $($perf.delta_percent) %") }
+            if ($perf.verdict -eq 'mesure instable') { $problems.Add("performance : $($perf.reason)"); Say ('  ' + $perf.reason) }
         }
     }
 }
