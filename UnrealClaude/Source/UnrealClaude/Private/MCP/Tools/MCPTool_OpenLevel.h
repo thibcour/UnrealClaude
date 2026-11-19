@@ -26,7 +26,7 @@ public:
 			"Actions:\n"
 			"- 'open': Load an existing map by asset path (e.g., '/Game/Maps/MyLevel')\n"
 			"- 'new': Create a new blank map, or from a template if 'template' is specified\n"
-			"- 'save_as': Save the current level to a specified path (e.g., '/Game/Maps/MyLevel')\n"
+			"- 'save_as': Save the current level to a specified path (e.g., '/Game/Maps/MyLevel'); the editor then works on the copy\n"
 			"- 'list_templates': List all available map templates\n\n"
 			"The editor will prompt to save unsaved changes before switching levels.\n\n"
 			"Returns: The loaded map name and world info, save result, or template list."

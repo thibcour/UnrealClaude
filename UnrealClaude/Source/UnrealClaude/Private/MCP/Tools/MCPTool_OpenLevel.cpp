@@ -260,14 +260,39 @@ FMCPToolResult FMCPTool_OpenLevel::ExecuteSaveAs(const TSharedRef<FJsonObject>& 
 			TEXT("Failed to save level to: '%s'"), *SavePath));
 	}
 
+	// Fork (lot 17): SaveMap writes a COPY but the editor stays on the original level, so the
+	// next edits and unreal_save_level went into the original map (seen for real: 64 lights
+	// saved into InputTest instead of InputTestLourd). Like "Save As" in the editor, continue
+	// on the copy: open it, and say which map is now open.
+	const FString OriginalPackage = World->GetOutermost()->GetName();
+	FString CurrentPackage = OriginalPackage;
+	if (OriginalPackage != SavePath)
+	{
+		if (!FEditorFileUtils::LoadMap(Filename, false, true))
+		{
+			return FMCPToolResult::Error(FString::Printf(
+				TEXT("Copie enregistrée dans '%s', mais impossible de l'ouvrir : l'éditeur est resté sur '%s' (les modifications suivantes iraient dans l'original)."), *SavePath, *OriginalPackage));
+		}
+		UWorld* Now = GEditor->GetEditorWorldContext().World();
+		CurrentPackage = Now ? Now->GetOutermost()->GetName() : FString();
+		if (CurrentPackage != SavePath)
+		{
+			return FMCPToolResult::Error(FString::Printf(
+				TEXT("Copie enregistrée dans '%s', mais l'éditeur est sur '%s' après ouverture."), *SavePath, *CurrentPackage));
+		}
+		World = Now;
+	}
+
 	TSharedPtr<FJsonObject> ResultData = MakeShared<FJsonObject>();
 	ResultData->SetStringField(TEXT("action"), TEXT("save_as"));
 	ResultData->SetStringField(TEXT("save_path"), SavePath);
 	ResultData->SetStringField(TEXT("filename"), Filename);
 	ResultData->SetStringField(TEXT("mapName"), World->GetMapName());
+	ResultData->SetStringField(TEXT("original_map"), OriginalPackage);
+	ResultData->SetStringField(TEXT("current_map"), CurrentPackage);
 
 	return FMCPToolResult::Success(
-		FString::Printf(TEXT("Saved level to: %s"), *SavePath), ResultData);
+		FString::Printf(TEXT("Saved level to: %s (the editor now works on this copy; the original %s is unchanged)"), *SavePath, *OriginalPackage), ResultData);
 }
 
 FMCPToolResult FMCPTool_OpenLevel::ExecuteListTemplates()
