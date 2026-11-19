@@ -64,15 +64,19 @@ public:
 };
 }
 
+void RegisterCaptureGameTest(); // GameTestCaptureScenario.cpp (lot 16, Q11)
+void UnregisterCaptureGameTest();
 void RegisterBuiltInGameTests()
 {
 #if !UE_BUILD_SHIPPING
 	FGameTestRegistry::Register(TEXT("UC.Input"), [] { return MakeUnique<FInputScenario>(); });
 #endif
+	RegisterCaptureGameTest();
 }
 void UnregisterBuiltInGameTests()
 {
 #if !UE_BUILD_SHIPPING
 	FGameTestRegistry::Unregister(TEXT("UC.Input"));
 #endif
+	UnregisterCaptureGameTest();
 }

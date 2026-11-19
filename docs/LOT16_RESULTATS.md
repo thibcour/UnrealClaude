@@ -676,8 +676,10 @@ fusion : l’outil force maintenant cette fusion avant de relire.
 - Pas de matériau de terrain fourni : sans matériau, les couches sont peintes et
   relues, mais pas visibles à l’écran.
 - Le terrain est une seule pièce, sans World Partition ni régions.
-- La mesure ci-dessus vient de l’éditeur, qui ajoute sa propre charge au thread
-  de jeu.
+- La mesure dans l’éditeur ajoute la charge de l’éditeur au thread de jeu. **Dans
+  le jeu empaqueté** (`58-q5/paquet/`, 3 passages de 10 s, 1920 × 1080), le même
+  terrain avec ses 10 000 arbres donne **4,59 ms** par image en médiane (p95
+  4,82 ms), limité par la carte graphique (4,40 ms).
 
 ## Q8 — Matériaux et shaders (version réduite)
 
@@ -717,9 +719,41 @@ MCP. Comme un éditeur occupait déjà le port 3000, le moteur a compté une err
 utilisateur, cela arrive dès qu’il empaquette avec l’éditeur ouvert. Le serveur
 MCP ne démarre plus pendant un commandlet (cook, resave…).
 
+## Q11 — Captures dans le jeu empaqueté
+
+**Ce qui existe** : scénario GameTest intégré **`UC.Capture`**
+(`-GameTest=UC.Capture -GameTestCapture=<fichier>`, ou `RunGameTest.ps1
+-CaptureFile`). Le fichier JSON contient :
+- des étapes d’entrée facultatives, jouées avant les captures (comme `UC.Input`) ;
+- les vues :
+  - `{"screen": true}` : **l’écran du joueur avec son interface** ;
+  - `{"position", "target", "fov"}` : caméra placée, sans interface ;
+- la taille et le dossier de sortie.
+
+Chaque PNG est contrôlé : une image uniforme (noire, vide) fait **échouer** le
+scénario. Le contrôle mesure l’écart de luminosité entre 144 blocs moyennés, ce
+qui ne se laisse pas tromper par le grain de l’image.
+
+**Preuve réelle** (`q11/`, jeu 5.8.4 empaqueté, carte InputTest) :
+- clic simulé, puis 3 captures :
+  - écran du joueur en 1920 × 1080, **avec l’interface** (titre « Interface de
+    test », bouton « Poser une sphère », champ « Votre nom », pastille) et la
+    sphère posée par le clic ;
+  - deux vues placées en 960 × 540 ;
+  - écarts 30,1, 9,98 et 32,0 : aucune image uniforme, scénario réussi ;
+- vue tournée vers le vide : écart 1,43, image jugée uniforme, **scénario en
+  échec**, comme attendu.
+
+Défauts trouvés pendant la preuve, puis corrigés :
+- l’interface n’apparaissait pas dans le jeu empaqueté. Le Widget Blueprint de
+  test n’est chargé que par son chemin, donc rien ne le référence et le paquet ne
+  le contenait pas. Le projet de vérification a maintenant un `DefaultGame.ini`
+  qui fait toujours emballer `/Game/UI` ;
+- la première détection d’image vide se laissait tromper par le grain : un ciel
+  bleu nuit uni passait. Elle mesure maintenant des blocs moyennés.
+
 ## Reste à faire
 
-- Points gardés : Q11.
 - Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.

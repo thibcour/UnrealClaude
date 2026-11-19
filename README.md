@@ -66,7 +66,22 @@ Points Q1 à Q4 faits ; Q5 à Q11 à venir. Détails, preuves et limites :
 
 Depuis le rangement en domaines, les outils de Q1 à Q3 s’appellent aussi par
 `unreal_ue` : `domain:"input"`, `"ui"` et `"build"`. Les anciens noms
-ci-dessus restent utilisables.
+ci-dessus restent utilisables. Les ajouts suivants passent tous par
+`unreal_ue` ; l’aide complète s’obtient par `unreal_get_ue_context {tool:"ue"}`.
+
+| Domaine de `unreal_ue` | Effet |
+|---|---|
+| `terrain` (landscape, scatter) | Landscape depuis une carte de hauteurs 16 bits (taille, dénivelé, couches peintes depuis des masques) ; instances (HISM) posées sur le terrain depuis des points ou un masque de densité |
+| `board` (contact_sheet) | une seule image PNG en grille de modèles, même éclairage, nom sous chaque case, plusieurs angles |
+| `import` (folder) | import d’un dossier entier, mêmes réglages pour tous, manifeste : seul ce qui a changé est réimporté ; rapport par fichier |
+| `shaders` (status, wait, compile) | attendre la fin de la compilation avant une capture ou une mesure ; erreurs d’un matériau |
+| `datatable` (export, import) | DataTable en CSV ou JSON ; import vérifié cellule par cellule (ligne, colonne, valeur), table intacte en cas d’erreur |
+| `package` (size) | poids du jeu empaqueté par dossier, type et conteneur ; comparaison avec un paquet précédent ; budget avec verdict (exécuté par le pont, éditeur fermé possible) |
+
+Jeu empaqueté : scénario GameTest `UC.Capture` (`RunGameTest.ps1 -CaptureFile`),
+qui produit des captures de l’écran du joueur avec son interface, ou de caméras
+placées. Liste d’outils : mode « recherche d’outils » facultatif
+(`UNREAL_TOOL_LIST_MODE=search` dans l’`env` du serveur), 5 outils au lieu de 25.
 
 ### Avec le serveur MCP d’Epic (Unreal 5.8) : lequel utiliser pour quoi
 

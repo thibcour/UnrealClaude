@@ -17,7 +17,9 @@ param(
     # Optional GPU index for -graphicsadapter (e.g. an integrated GPU); requires -WithRendering.
     [ValidateRange(-1,7)][int]$GraphicsAdapter=-1,
     # Lot 16: JSON steps for the built-in scenario UC.Input (simulated input), passed as -GameTestInput=.
-    [string]$InputFile=''
+    [string]$InputFile='',
+    # Lot 16 (Q11): JSON views for the built-in scenario UC.Capture (screenshots), passed as -GameTestCapture=.
+    [string]$CaptureFile=''
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -39,6 +41,7 @@ try{
     else{$arguments+=$Map}
     $arguments+=@(('-GameTest='+$Scenario),('-Seed='+$Seed),('-SimSpeed='+$SimSpeed.ToString('R',[Globalization.CultureInfo]::InvariantCulture)),('-GameTestTimeout='+$GameTimeoutSeconds),('-GameTestReport='+$runtime),'-unattended','-nosplash','-nop4','-stdout','-FullStdOutLogOutput')
     if($InputFile){$InputFile=(Resolve-Path -LiteralPath $InputFile).Path;$arguments+=('-GameTestInput='+$InputFile);$report.input_file=$InputFile}
+    if($CaptureFile){$CaptureFile=(Resolve-Path -LiteralPath $CaptureFile).Path;$arguments+=('-GameTestCapture='+$CaptureFile);$report.capture_file=$CaptureFile}
     if(-not $WithRendering){$arguments+='-nullrhi'}
     if($GraphicsAdapter -ge 0){if(-not $WithRendering){throw 'GraphicsAdapter requires -WithRendering.'};$arguments+=('-graphicsadapter='+$GraphicsAdapter);$report.graphics_adapter=$GraphicsAdapter}
     $report.status='failed';$report.exit_code=1;$started=[DateTime]::UtcNow
