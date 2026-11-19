@@ -901,6 +901,22 @@ FMCPToolResult FMCPTool_Asset::ExecuteDeleteAsset(const TSharedRef<FJsonObject>&
 		return FMCPToolResult::Error(FString::Printf(TEXT("Failed to delete asset: %s"), *AssetPath));
 	}
 
+	// Fork (lot 17): DeleteAsset can return true while the file stays on disk (seen for real in
+	// 5.8.4 on a map opened just before: "Deleted asset" but Lot17Copie.umap still there). Check
+	// the binary itself and never report a deletion that did not happen.
+	if (bHasProjectFile && IFileManager::Get().FileExists(*BinaryFile))
+	{
+		TSharedPtr<FJsonObject> Left = MakeShared<FJsonObject>();
+		Left->SetStringField(TEXT("asset_path"), AssetPath);
+		Left->SetBoolField(TEXT("deleted"), false);
+		Left->SetStringField(TEXT("file_still_present"), RelativeFile);
+		FMCPToolResult R = FMCPToolResult::Error(FString::Printf(
+			TEXT("Unreal a accepté la suppression de %s, mais le fichier %s est toujours sur le disque (ressource encore utilisée, par exemple une carte ouverte récemment). Rien n'est supprimé : ouvrir une autre carte, relancer l'éditeur, puis réessayer."),
+			*AssetPath, *RelativeFile));
+		R.Data = Left;
+		return R;
+	}
+
 	// Lot 14 follow-up: the text files go with the asset, once the binary is really gone.
 	TArray<TSharedPtr<FJsonValue>> RemovedText;
 	if (bHasProjectFile && !IFileManager::Get().FileExists(*BinaryFile))
