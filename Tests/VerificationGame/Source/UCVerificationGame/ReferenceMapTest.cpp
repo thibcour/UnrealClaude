@@ -170,6 +170,9 @@ bool FCreateBrokenMaterialTest::RunTest(const FString& Parameters)
     if (!FApp::IsUnattended() || FString(FApp::GetProjectName())!=TEXT("UCVerificationGame"))
     {AddError(TEXT("Only the dedicated unattended verification fixture is accepted"));return false;}
     const FString Package=TEXT("/Game/Fixture/M_UCShaderErreur");
+    // Replayable: an existing broken material is kept (recreating it over the loaded one crashed).
+    if (FPackageName::DoesPackageExist(Package))
+        return TestNotNull(TEXT("Existing broken material"),LoadObject<UMaterial>(nullptr,TEXT("/Game/Fixture/M_UCShaderErreur.M_UCShaderErreur")));
     UPackage* Pkg=CreatePackage(*Package);
     UMaterial* Mat=NewObject<UMaterial>(Pkg,TEXT("M_UCShaderErreur"),RF_Public|RF_Standalone|RF_Transactional);
     UMaterialExpressionCustom* Custom=NewObject<UMaterialExpressionCustom>(Mat);
