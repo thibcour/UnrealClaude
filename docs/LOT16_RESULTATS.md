@@ -402,9 +402,47 @@ Défaut corrigé pendant l’essai : la vérification de notre serveur par Docto
 lisible par `ConvertFrom-Json` de PowerShell 5.1. Doctor lit maintenant les deux
 champs utiles directement dans le texte.
 
+## Étape 4 — Mode « recherche d’outils » (facultatif)
+
+**Ce qui existe**
+- Réglage `UNREAL_TOOL_LIST_MODE=search`, dans l’`env` du serveur « unreal » de
+  `.mcp.json`. **Par défaut, rien ne change** : la liste complète reste.
+- En mode recherche, la liste ne contient que 5 outils, comme chez Epic :
+  - `unreal_status` ;
+  - `unreal_find_tools` : recherche par mots ; nom, description courte,
+    paramètres obligatoires et **indications de sécurité de chaque outil** ;
+  - `unreal_describe_tool` : schéma complet et indications ;
+  - `unreal_call_tool` : appelle un outil par son nom ; il est lui-même marqué
+    « peut modifier » ;
+  - `unreal_get_ue_context`.
+- Les indications sont toujours données en entier. Un outil qui n’en déclare pas
+  est montré avec les valeurs par défaut de MCP, donc « peut détruire ».
+- Tous les noms habituels restent appelables directement.
+- Le lanceur de sessions a une option `UC_VIA_CALL_TOOL=1`, qui fait passer chaque
+  appel par `unreal_call_tool` ; c’est elle qui sert à prouver l’équivalence.
+
+**Preuves réelles** (`lot16/mode-recherche/`, 5.8.4)
+
+| Essai | Résultat |
+|---|---|
+| Liste en mode recherche | **1 930 caractères** (contre 15 106 en mode normal) |
+| `verif-defauts-b` (lot 14, nombreux outils) rejoué entièrement par `unreal_call_tool` | 63/63 |
+| `lot16-q4-scene` par `unreal_call_tool` | 18/18 |
+| `lot16-domaines` par `unreal_call_tool`, comparé au même jeu en mode normal | 15/16 dans les deux modes, avec **les mêmes réponses étape par étape** ; l’échec est la compilation Live Coding dans les deux modes (voir plus bas) |
+| `lot16-mode-recherche` : recherche « capture », recherche complète, description, outil inconnu refusé, statut, domaine `ui` et appel direct par `unreal_call_tool` | 8/8 |
+
+Le mode recherche est donc **prouvé équivalent** sur ces sessions. Il reste
+facultatif, comme demandé, et le mode normal reste celui par défaut.
+
+**Point ouvert découvert (Q3)** : la compilation Live Coding par `domain:"build"`
+échoue maintenant dans les deux modes. UBT répond « Succeeded », sans
+diagnostic, mais Live Coding renvoie « failure ». Cela concorde avec les erreurs
+d’édition de liens (LNK2011) vues dans la sortie Live Coding de l’essai Epic. À
+traiter avec la reprise de Q3 : lire la sortie Live Coding et en donner les
+erreurs.
+
 ## Reste à faire
 
-- Étape 4 : mode « recherche d’outils », à activer par un réglage.
 - Points gardés : Q3 (sortie Live Coding), Q5, Q6, Q7, Q8 (après évaluation), Q9
   réduit, Q10, Q11.
 - Revérification 5.7.4 de Q1 à Q4 :

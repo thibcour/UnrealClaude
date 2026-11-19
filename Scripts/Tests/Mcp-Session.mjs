@@ -72,7 +72,8 @@ for (const step of steps) {
       memory[step.name] = { tools: list.tools.map(t => t.name) };
       fs.writeFileSync(path.join(path.dirname(reportFile), 'mcp-tools-list.json'), JSON.stringify(list.tools, null, 1));
     } else {
-      const call = async args => { calls++; const r = await client.callTool({ name: step.tool, arguments: args }, undefined, { timeout: 180000 });
+      // UC_VIA_CALL_TOOL=1 (lot 16): every call goes through the search-mode meta-tool unreal_call_tool.
+      const call = async args => { calls++; const r = await client.callTool(process.env.UC_VIA_CALL_TOOL === '1' ? { name: 'unreal_call_tool', arguments: { name: step.tool, arguments: args } } : { name: step.tool, arguments: args }, undefined, { timeout: 180000 });
         const text = r.content.filter(c => c.type === 'text').map(c => c.text).join('\n'); return { error: !!r.isError, text, data: parse(text) }; };
       let r = await call(fill(step.args || {}));
       let chars = r.text.length;

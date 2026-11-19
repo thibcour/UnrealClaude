@@ -1,0 +1,82 @@
+[
+ {
+  "name": "liste_mode_recherche",
+  "tool": "#list_tools"
+ },
+ {
+  "name": "chercher_capture",
+  "tool": "unreal_find_tools",
+  "args": {
+   "query": "capture"
+  },
+  "expect_contains": [
+   "unreal_capture_board",
+   "\"destructiveHint\":false",
+   "\"openWorldHint\":false"
+  ]
+ },
+ {
+  "name": "chercher_tout",
+  "tool": "unreal_find_tools",
+  "args": {
+   "query": "",
+   "limit": 200
+  },
+  "expect_contains": [
+   "unreal_spawn_actor",
+   "unreal_ue",
+   "unreal_scene",
+   "\"readOnlyHint\""
+  ]
+ },
+ {
+  "name": "decrire_capture",
+  "tool": "unreal_describe_tool",
+  "args": {
+   "name": "capture_board"
+  },
+  "expect_contains": [
+   "\"inputSchema\"",
+   "\"required\":[\"operation\"]",
+   "\"annotations\""
+  ]
+ },
+ {
+  "name": "decrire_inconnu",
+  "tool": "unreal_describe_tool",
+  "args": {
+   "name": "nexiste_pas"
+  },
+  "expect_error": true,
+  "expect_contains": "unknown tool"
+ },
+ {
+  "name": "appel_statut",
+  "tool": "unreal_call_tool",
+  "args": {
+   "name": "unreal_status"
+  },
+  "expect_contains": "\"connected\": true"
+ },
+ {
+  "name": "appel_domaine",
+  "tool": "unreal_call_tool",
+  "args": {
+   "name": "unreal_ue",
+   "arguments": {
+    "domain": "ui",
+    "operation": "read",
+    "params": {
+     "asset_path": "/Game/UI/WBP_UCTest"
+    }
+   }
+  },
+  "expect_contains": "BoutonPoser"
+ },
+ {
+  "name": "appel_direct_toujours_possible",
+  "tool": "unreal_get_level_actors",
+  "args": {},
+  "expect_contains": "FixtureCube"
+ }
+]
