@@ -1,0 +1,114 @@
+[
+ {
+  "name": "planche_formes",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "board",
+   "operation": "contact_sheet",
+   "params": {
+    "assets": [
+     "/Engine/BasicShapes/Cube.Cube",
+     "/Engine/BasicShapes/Sphere.Sphere",
+     "/Engine/BasicShapes/Cylinder.Cylinder",
+     "/Engine/BasicShapes/Cone.Cone",
+     "/Engine/BasicShapes/Plane.Plane",
+     "/Engine/EngineMeshes/SkeletalCube.SkeletalCube"
+    ],
+    "output": "Saved/UnrealClaude/Boards/q6-formes.png"
+   }
+  },
+  "expect_contains": [
+   "\"tiles\"",
+   "Cube",
+   "SkeletalCube",
+   "\"columns\":3"
+  ],
+  "keep": true
+ },
+ {
+  "name": "planche_angles",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "board",
+   "operation": "contact_sheet",
+   "params": {
+    "assets": [
+     "/Engine/BasicShapes/Cone.Cone",
+     "/Engine/BasicShapes/Cylinder.Cylinder"
+    ],
+    "angles": [
+     "trois_quarts",
+     "face",
+     "dessus"
+    ],
+    "tile": 200,
+    "output": "Saved/UnrealClaude/Boards/q6-angles.png"
+   }
+  },
+  "expect_contains": [
+   "\"columns\":3",
+   "\"rows\":2",
+   "dessus"
+  ],
+  "keep": true
+ },
+ {
+  "name": "planche_acteurs",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "board",
+   "operation": "contact_sheet",
+   "params": {
+    "actors": [
+     "FixtureCube",
+     "FixtureSun",
+     "FixtureFloor"
+    ],
+    "output": "Saved/UnrealClaude/Boards/q6-acteurs.png"
+   }
+  },
+  "expect_contains": [
+   "FixtureCube",
+   "FixtureFloor"
+  ],
+  "keep": true
+ },
+ {
+  "name": "element_inconnu",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "board",
+   "operation": "contact_sheet",
+   "params": {
+    "assets": [
+     "/Engine/BasicShapes/Cube.Cube",
+     "/Game/NExistePas.NExistePas"
+    ]
+   }
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "NExistePas",
+   "introuvable",
+   "rien n"
+  ]
+ },
+ {
+  "name": "angle_inconnu",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "board",
+   "operation": "contact_sheet",
+   "params": {
+    "assets": [
+     "/Engine/BasicShapes/Cube.Cube"
+    ],
+    "angles": [
+     "profil"
+    ]
+   }
+  },
+  "expect_error": true,
+  "expect_contains": "trois_quarts, face"
+ }
+]

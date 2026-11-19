@@ -517,9 +517,46 @@ Taille de la liste d’outils : inchangée en mode recherche (1 930) ; en mode n
 la description du routeur gagne deux lignes (environ 100 caractères, autour de
 15 200).
 
+## Q6 — Planche de modèles
+
+**Ce qui existe** : `unreal_ue { domain:"board", operation:"contact_sheet" }` (outil
+`board`) produit **une seule image PNG en grille** :
+- `assets` : maillages statiques ou squelettiques, photographiés dans une **scène
+  isolée**. Tous ont le même éclairage : une lumière principale, deux lumières
+  d’appoint, une lumière d’ambiance, et une exposition fixe ;
+- `actors` : acteurs du niveau, montrés seuls, avec l’éclairage du niveau ;
+- **le nom écrit sous chaque case** ;
+- cadrage automatique d’après la taille de l’objet ;
+- option `angles` (trois_quarts, face, cote, dos, dessus), une colonne par angle ;
+- `tile`, `columns`, `output` ;
+- la réponse donne le fichier, la taille et chaque case (nom, angle, position,
+  dimensions en cm). Une case sans géométrie (une lumière, par exemple) est
+  signalée.
+
+Tout est vérifié avant de rendre quoi que ce soit : un asset introuvable ou un angle
+inconnu est refusé, et rien n’est capturé.
+
+**Preuve réelle** (`58-q6/`, session `lot16-q6-planche.json`, 5 étapes
+réussies ; images `q6-formes.png`, `q6-angles.png`, `q6-acteurs.png` relues à
+l’œil) :
+- 6 maillages (cube, sphère, cylindre, cône, plan, cube squelettique) : grille de
+  3 × 2 en 0,4 s, objets entiers, toutes les faces lisibles ;
+- 2 maillages × 3 angles : une ligne par maillage, une colonne par angle ;
+- 3 acteurs du niveau : le cube et le sol, chacun seul ; le soleil est signalé
+  sans géométrie.
+
+Défauts trouvés en relisant les images, puis corrigés :
+- cadrage trop serré au premier essai (objets coupés) ;
+- faces à l’ombre invisibles sur fond noir : deux lumières d’appoint ajoutées.
+
+**Limites**
+- Fond noir pour les assets.
+- Les textures en streaming n’ont que 4 images pour se charger, car la planche est
+  faite d’un seul appel. Une texture très lourde peut apparaître floue.
+
 ## Reste à faire
 
-- Points gardés : Q5, Q6, Q7, Q8 (après évaluation), Q9 réduit, Q11.
+- Points gardés : Q5, Q7, Q8 (après évaluation), Q9 réduit, Q11.
 - Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.
