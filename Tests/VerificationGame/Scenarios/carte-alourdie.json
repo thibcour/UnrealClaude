@@ -1,0 +1,67 @@
+{
+ "schema": "unrealclaude.game_scenario",
+ "name": "poser-une-sphere",
+ "map": "/Game/Maps/InputTestLourd",
+ "steps": [
+  {
+   "move": {
+    "screen": [
+     400,
+     300
+    ]
+   }
+  },
+  {
+   "click": {
+    "world": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "wait": 0.3
+  }
+ ],
+ "settle_seconds": 1,
+ "expect": {
+  "tag": "UCInputPlaced",
+  "count": 1
+ },
+ "captures": [
+  {
+   "name": "ecran",
+   "screen": true
+  },
+  {
+   "name": "dessus",
+   "position": [
+    0,
+    -900,
+    700
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 60
+  }
+ ],
+ "width": 960,
+ "height": 540,
+ "bench": {
+  "seconds": 8,
+  "runs": 3,
+  "quality": "epique"
+ },
+ "tolerance": {
+  "changed_blocks_percent": 0.2
+ },
+ "window": [
+  1280,
+  720
+ ],
+ "comment": "Variante cassée exprès : le MÊME test (même nom, donc même historique de performance, mêmes gestes, même résultat attendu) sur une copie d'InputTest éclairée par 64 lampes mobiles à ombres ; images comparées aux références de poser-une-sphere. Lancer avec -ReportRoot distinct."
+}

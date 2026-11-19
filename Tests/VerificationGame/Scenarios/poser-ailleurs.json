@@ -1,0 +1,62 @@
+{
+ "schema": "unrealclaude.game_scenario",
+ "name": "poser-ailleurs",
+ "map": "/Game/Maps/InputTest",
+ "steps": [
+  {
+   "move": {
+    "screen": [
+     400,
+     300
+    ]
+   }
+  },
+  {
+   "click": {
+    "world": [
+     300,
+     200,
+     0
+    ]
+   }
+  },
+  {
+   "wait": 0.3
+  }
+ ],
+ "settle_seconds": 1,
+ "expect": {
+  "tag": "UCInputPlaced",
+  "count": 2
+ },
+ "captures": [
+  {
+   "name": "ecran",
+   "screen": true
+  },
+  {
+   "name": "dessus",
+   "position": [
+    0,
+    -900,
+    700
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 60
+  }
+ ],
+ "width": 960,
+ "height": 540,
+ "tolerance": {
+  "changed_blocks_percent": 0.2
+ },
+ "comment": "Variante cassée exprès : sphère posée ailleurs et 2 attendues ; comparée aux références de poser-une-sphere (-BaselineDir).",
+ "window": [
+  1280,
+  720
+ ]
+}

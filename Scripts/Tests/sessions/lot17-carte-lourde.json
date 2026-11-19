@@ -1,0 +1,133 @@
+[
+ {
+  "name": "ouvrir_terrain",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Q5Terrain"
+  }
+ },
+ {
+  "name": "enregistrer_sous",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "save_as",
+   "save_path": "/Game/Maps/Q5Lourd"
+  }
+ },
+ {
+  "name": "arbres_1",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "scatter",
+   "params": {
+    "mesh": "/Engine/BasicShapes/Cone.Cone",
+    "landscape": "Q5Terrain",
+    "mask": "Saved/UnrealClaude/Q5/foret.r8",
+    "count": 200000,
+    "seed": 101,
+    "scale_range": [
+     2,
+     4
+    ],
+    "name": "Q5Lourd1"
+   }
+  },
+  "expect_contains": "\"instances\":200000",
+  "timeout_ms": 600000
+ },
+ {
+  "name": "arbres_2",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "scatter",
+   "params": {
+    "mesh": "/Engine/BasicShapes/Cone.Cone",
+    "landscape": "Q5Terrain",
+    "mask": "Saved/UnrealClaude/Q5/foret.r8",
+    "count": 200000,
+    "seed": 102,
+    "scale_range": [
+     2,
+     4
+    ],
+    "name": "Q5Lourd2"
+   }
+  },
+  "expect_contains": "\"instances\":200000",
+  "timeout_ms": 600000
+ },
+ {
+  "name": "arbres_3",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "scatter",
+   "params": {
+    "mesh": "/Engine/BasicShapes/Cone.Cone",
+    "landscape": "Q5Terrain",
+    "mask": "Saved/UnrealClaude/Q5/foret.r8",
+    "count": 200000,
+    "seed": 103,
+    "scale_range": [
+     2,
+     4
+    ],
+    "name": "Q5Lourd3"
+   }
+  },
+  "expect_contains": "\"instances\":200000",
+  "timeout_ms": 600000
+ },
+ {
+  "name": "arbres_4",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "scatter",
+   "params": {
+    "mesh": "/Engine/BasicShapes/Cone.Cone",
+    "landscape": "Q5Terrain",
+    "mask": "Saved/UnrealClaude/Q5/foret.r8",
+    "count": 200000,
+    "seed": 104,
+    "scale_range": [
+     2,
+     4
+    ],
+    "name": "Q5Lourd4"
+   }
+  },
+  "expect_contains": "\"instances\":200000",
+  "timeout_ms": 600000
+ },
+ {
+  "name": "arbres_5",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "scatter",
+   "params": {
+    "mesh": "/Engine/BasicShapes/Cone.Cone",
+    "landscape": "Q5Terrain",
+    "mask": "Saved/UnrealClaude/Q5/foret.r8",
+    "count": 200000,
+    "seed": 105,
+    "scale_range": [
+     2,
+     4
+    ],
+    "name": "Q5Lourd5"
+   }
+  },
+  "expect_contains": "\"instances\":200000",
+  "timeout_ms": 600000
+ },
+ {
+  "name": "enregistrer",
+  "tool": "unreal_save_level",
+  "args": {}
+ }
+]

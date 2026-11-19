@@ -1,0 +1,2235 @@
+[
+ {
+  "name": "ouvrir_input",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/InputTest"
+  }
+ },
+ {
+  "name": "enregistrer_sous",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "save_as",
+   "save_path": "/Game/Maps/InputTestLourd"
+  }
+ },
+ {
+  "name": "lampes_0",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "lampes 0",
+   "actions": [
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_00",
+     "location": {
+      "x": -875,
+      "y": -875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_00",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_00",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_00",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_00",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_01",
+     "location": {
+      "x": -875,
+      "y": -625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_01",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_01",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_01",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_01",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_02",
+     "location": {
+      "x": -875,
+      "y": -375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_02",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_02",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_02",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_02",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_03",
+     "location": {
+      "x": -875,
+      "y": -125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_03",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_03",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_03",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_03",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_04",
+     "location": {
+      "x": -875,
+      "y": 125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_04",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_04",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_04",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_04",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_05",
+     "location": {
+      "x": -875,
+      "y": 375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_05",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_05",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_05",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_05",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_06",
+     "location": {
+      "x": -875,
+      "y": 625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_06",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_06",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_06",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_06",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_07",
+     "location": {
+      "x": -875,
+      "y": 875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_07",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_07",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_07",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_07",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_08",
+     "location": {
+      "x": -625,
+      "y": -875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_08",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_08",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_08",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_08",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_09",
+     "location": {
+      "x": -625,
+      "y": -625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_09",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_09",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_09",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_09",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_10",
+     "location": {
+      "x": -625,
+      "y": -375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_10",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_10",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_10",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_10",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_11",
+     "location": {
+      "x": -625,
+      "y": -125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_11",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_11",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_11",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_11",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_12",
+     "location": {
+      "x": -625,
+      "y": 125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_12",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_12",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_12",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_12",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_13",
+     "location": {
+      "x": -625,
+      "y": 375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_13",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_13",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_13",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_13",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_14",
+     "location": {
+      "x": -625,
+      "y": 625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_14",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_14",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_14",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_14",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_15",
+     "location": {
+      "x": -625,
+      "y": 875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_15",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_15",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_15",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_15",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_16",
+     "location": {
+      "x": -375,
+      "y": -875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_16",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_16",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_16",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_16",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_17",
+     "location": {
+      "x": -375,
+      "y": -625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_17",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_17",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_17",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_17",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_18",
+     "location": {
+      "x": -375,
+      "y": -375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_18",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_18",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_18",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_18",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_19",
+     "location": {
+      "x": -375,
+      "y": -125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_19",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_19",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_19",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_19",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    }
+   ]
+  }
+ },
+ {
+  "name": "lampes_1",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "lampes 1",
+   "actions": [
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_20",
+     "location": {
+      "x": -375,
+      "y": 125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_20",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_20",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_20",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_20",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_21",
+     "location": {
+      "x": -375,
+      "y": 375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_21",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_21",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_21",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_21",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_22",
+     "location": {
+      "x": -375,
+      "y": 625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_22",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_22",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_22",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_22",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_23",
+     "location": {
+      "x": -375,
+      "y": 875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_23",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_23",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_23",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_23",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_24",
+     "location": {
+      "x": -125,
+      "y": -875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_24",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_24",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_24",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_24",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_25",
+     "location": {
+      "x": -125,
+      "y": -625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_25",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_25",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_25",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_25",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_26",
+     "location": {
+      "x": -125,
+      "y": -375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_26",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_26",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_26",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_26",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_27",
+     "location": {
+      "x": -125,
+      "y": -125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_27",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_27",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_27",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_27",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_28",
+     "location": {
+      "x": -125,
+      "y": 125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_28",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_28",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_28",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_28",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_29",
+     "location": {
+      "x": -125,
+      "y": 375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_29",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_29",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_29",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_29",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_30",
+     "location": {
+      "x": -125,
+      "y": 625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_30",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_30",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_30",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_30",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_31",
+     "location": {
+      "x": -125,
+      "y": 875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_31",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_31",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_31",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_31",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_32",
+     "location": {
+      "x": 125,
+      "y": -875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_32",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_32",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_32",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_32",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_33",
+     "location": {
+      "x": 125,
+      "y": -625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_33",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_33",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_33",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_33",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_34",
+     "location": {
+      "x": 125,
+      "y": -375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_34",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_34",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_34",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_34",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_35",
+     "location": {
+      "x": 125,
+      "y": -125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_35",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_35",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_35",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_35",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_36",
+     "location": {
+      "x": 125,
+      "y": 125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_36",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_36",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_36",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_36",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_37",
+     "location": {
+      "x": 125,
+      "y": 375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_37",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_37",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_37",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_37",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_38",
+     "location": {
+      "x": 125,
+      "y": 625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_38",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_38",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_38",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_38",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_39",
+     "location": {
+      "x": 125,
+      "y": 875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_39",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_39",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_39",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_39",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    }
+   ]
+  }
+ },
+ {
+  "name": "lampes_2",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "lampes 2",
+   "actions": [
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_40",
+     "location": {
+      "x": 375,
+      "y": -875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_40",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_40",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_40",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_40",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_41",
+     "location": {
+      "x": 375,
+      "y": -625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_41",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_41",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_41",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_41",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_42",
+     "location": {
+      "x": 375,
+      "y": -375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_42",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_42",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_42",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_42",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_43",
+     "location": {
+      "x": 375,
+      "y": -125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_43",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_43",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_43",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_43",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_44",
+     "location": {
+      "x": 375,
+      "y": 125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_44",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_44",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_44",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_44",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_45",
+     "location": {
+      "x": 375,
+      "y": 375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_45",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_45",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_45",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_45",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_46",
+     "location": {
+      "x": 375,
+      "y": 625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_46",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_46",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_46",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_46",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_47",
+     "location": {
+      "x": 375,
+      "y": 875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_47",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_47",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_47",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_47",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_48",
+     "location": {
+      "x": 625,
+      "y": -875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_48",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_48",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_48",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_48",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_49",
+     "location": {
+      "x": 625,
+      "y": -625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_49",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_49",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_49",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_49",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_50",
+     "location": {
+      "x": 625,
+      "y": -375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_50",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_50",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_50",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_50",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_51",
+     "location": {
+      "x": 625,
+      "y": -125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_51",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_51",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_51",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_51",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_52",
+     "location": {
+      "x": 625,
+      "y": 125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_52",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_52",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_52",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_52",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_53",
+     "location": {
+      "x": 625,
+      "y": 375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_53",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_53",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_53",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_53",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_54",
+     "location": {
+      "x": 625,
+      "y": 625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_54",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_54",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_54",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_54",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_55",
+     "location": {
+      "x": 625,
+      "y": 875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_55",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_55",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_55",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_55",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_56",
+     "location": {
+      "x": 875,
+      "y": -875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_56",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_56",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_56",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_56",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_57",
+     "location": {
+      "x": 875,
+      "y": -625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_57",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_57",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_57",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_57",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_58",
+     "location": {
+      "x": 875,
+      "y": -375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_58",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_58",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_58",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_58",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_59",
+     "location": {
+      "x": 875,
+      "y": -125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_59",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_59",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_59",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_59",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    }
+   ]
+  }
+ },
+ {
+  "name": "lampes_3",
+  "tool": "unreal_batch",
+  "args": {
+   "description": "lampes 3",
+   "actions": [
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_60",
+     "location": {
+      "x": 875,
+      "y": 125,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_60",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_60",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_60",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_60",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_61",
+     "location": {
+      "x": 875,
+      "y": 375,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_61",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_61",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_61",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_61",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_62",
+     "location": {
+      "x": 875,
+      "y": 625,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_62",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_62",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_62",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_62",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    },
+    {
+     "action": "spawn",
+     "class": "/Script/Engine.PointLight",
+     "name": "Lourd_Lampe_63",
+     "location": {
+      "x": 875,
+      "y": 875,
+      "z": 180
+     }
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_63",
+     "property": "PointLightComponent.Mobility",
+     "value": "Movable"
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_63",
+     "property": "PointLightComponent.AttenuationRadius",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_63",
+     "property": "PointLightComponent.Intensity",
+     "value": 2000
+    },
+    {
+     "action": "set_property",
+     "actor_name": "Lourd_Lampe_63",
+     "property": "PointLightComponent.SourceRadius",
+     "value": 30
+    }
+   ]
+  }
+ },
+ {
+  "name": "enregistrer",
+  "tool": "unreal_save_level",
+  "args": {}
+ }
+]
