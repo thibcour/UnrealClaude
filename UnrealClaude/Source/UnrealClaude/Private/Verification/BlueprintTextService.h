@@ -3,6 +3,8 @@
 #include "CoreMinimal.h"
 #include "Containers/Ticker.h"
 #include "Dom/JsonObject.h"
+#include "UObject/WeakObjectPtr.h"
+#include "Engine/Blueprint.h"
 class UBlueprint;
 class UPackage;
 class FObjectPostSaveContext;
