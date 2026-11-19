@@ -1,0 +1,233 @@
+[
+ {
+  "name": "source_fbx",
+  "tool": "#copy_file",
+  "args": {
+   "from": "C:/Users/thiba/.codex/visualizations/2026/11/15/01a1e0d0-8534-73a2-b67c-c299587c5869/lot0-validation/model-fixtures/box.fbx",
+   "to": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Q7/src/meubles/box_fbx.fbx"
+  }
+ },
+ {
+  "name": "source_glb",
+  "tool": "#copy_file",
+  "args": {
+   "from": "C:/Users/thiba/.codex/visualizations/2026/11/15/01a1e0d0-8534-73a2-b67c-c299587c5869/lot0-validation/model-fixtures/box.glb",
+   "to": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Q7/src/box_glb.glb"
+  }
+ },
+ {
+  "name": "source_png",
+  "tool": "#copy_file",
+  "args": {
+   "from": "C:/Users/thiba/.codex/visualizations/2026/11/15/01a1e0d0-8534-73a2-b67c-c299587c5869/lot0-validation/lot16/58-q6/q6-angles.png",
+   "to": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Q7/src/T_Planche.png"
+  }
+ },
+ {
+  "name": "simulation",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "import",
+   "operation": "folder",
+   "params": {
+    "source": "Saved/UnrealClaude/Q7/src",
+    "destination": "/Game/Imports/Q7",
+    "dry_run": true,
+    "settings": {
+     "scale": 2,
+     "collision_box": true
+    }
+   }
+  },
+  "expect_contains": [
+   "would_be_created",
+   "box_fbx.fbx",
+   "T_Planche.png"
+  ]
+ },
+ {
+  "name": "premier_import",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "import",
+   "operation": "folder",
+   "params": {
+    "source": "Saved/UnrealClaude/Q7/src",
+    "destination": "/Game/Imports/Q7",
+    "settings": {
+     "scale": 2,
+     "collision_box": true,
+     "srgb": true
+    }
+   }
+  },
+  "expect_contains": [
+   "\"created\":3",
+   "settings_applied",
+   "scale=2",
+   "collision_box",
+   "/Game/Imports/Q7/meubles/"
+  ],
+  "keep": true
+ },
+ {
+  "name": "taille_echelle_2",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "board",
+   "operation": "contact_sheet",
+   "params": {
+    "assets": [
+     "/Game/Imports/Q7/meubles/box_fbx.box_fbx",
+     "/Game/Imports/Q7/box_glb/StaticMeshes/box_glb.box_glb"
+    ],
+    "output": "Saved/UnrealClaude/Boards/q7-taille_echelle_2.png"
+   }
+  },
+  "expect_contains": [
+   "200 x 400 x 100"
+  ],
+  "keep": true
+ },
+ {
+  "name": "deuxieme_import_inchange",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "import",
+   "operation": "folder",
+   "params": {
+    "source": "Saved/UnrealClaude/Q7/src",
+    "destination": "/Game/Imports/Q7",
+    "settings": {
+     "scale": 2,
+     "collision_box": true,
+     "srgb": true
+    }
+   }
+  },
+  "expect_contains": [
+   "\"unchanged\":3"
+  ]
+ },
+ {
+  "name": "texture_modifiee",
+  "tool": "#copy_file",
+  "args": {
+   "from": "C:/Users/thiba/.codex/visualizations/2026/11/15/01a1e0d0-8534-73a2-b67c-c299587c5869/lot0-validation/lot16/58-q6/q6-formes.png",
+   "to": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Q7/src/T_Planche.png"
+  }
+ },
+ {
+  "name": "reimport_texture",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "import",
+   "operation": "folder",
+   "params": {
+    "source": "Saved/UnrealClaude/Q7/src",
+    "destination": "/Game/Imports/Q7",
+    "settings": {
+     "scale": 2,
+     "collision_box": true,
+     "srgb": true
+    }
+   }
+  },
+  "expect_contains": [
+   "\"reimported\":1",
+   "\"unchanged\":2",
+   "source modifiée"
+  ],
+  "keep": true
+ },
+ {
+  "name": "reglages_changes",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "import",
+   "operation": "folder",
+   "params": {
+    "source": "Saved/UnrealClaude/Q7/src",
+    "destination": "/Game/Imports/Q7",
+    "settings": {
+     "scale": 1,
+     "collision_box": true,
+     "srgb": true
+    }
+   }
+  },
+  "expect_contains": [
+   "\"reimported\":3",
+   "réglages modifiés",
+   "scale=1"
+  ]
+ },
+ {
+  "name": "taille_echelle_1",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "board",
+   "operation": "contact_sheet",
+   "params": {
+    "assets": [
+     "/Game/Imports/Q7/meubles/box_fbx.box_fbx",
+     "/Game/Imports/Q7/box_glb/StaticMeshes/box_glb.box_glb"
+    ],
+    "output": "Saved/UnrealClaude/Boards/q7-taille_echelle_1.png"
+   }
+  },
+  "expect_contains": [
+   "100 x 200 x 50"
+  ],
+  "keep": true
+ },
+ {
+  "name": "fichier_casse",
+  "tool": "#write_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Q7/src/casse.fbx",
+   "text": "ceci n est pas un fbx"
+  }
+ },
+ {
+  "name": "import_avec_erreur",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "import",
+   "operation": "folder",
+   "params": {
+    "source": "Saved/UnrealClaude/Q7/src",
+    "destination": "/Game/Imports/Q7",
+    "settings": {
+     "scale": 1,
+     "collision_box": true,
+     "srgb": true
+    }
+   }
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "casse.fbx",
+   "\"error\":1",
+   "\"unchanged\":3"
+  ],
+  "keep": true
+ },
+ {
+  "name": "reglage_inconnu",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "import",
+   "operation": "folder",
+   "params": {
+    "source": "Saved/UnrealClaude/Q7/src",
+    "destination": "/Game/Imports/Q7",
+    "settings": {
+     "echelle": 2
+    }
+   }
+  },
+  "expect_error": true,
+  "expect_contains": "inconnu"
+ }
+]

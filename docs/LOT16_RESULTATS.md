@@ -585,9 +585,51 @@ réussies) :
 - JSON refusé : « beaucoup » pour `BaseHealth` et colonne « Inconnue », ligne 3 ;
 - table absente sans `row_struct` : refus clair.
 
+## Q7 — Import en série avec manifeste
+
+**Ce qui existe** : `unreal_ue { domain:"import", operation:"folder" }` (outil
+`import_batch`) importe un dossier entier :
+- fichiers glb, gltf, fbx, obj, png, jpg, tga, exr ; sous-dossiers reproduits ;
+- **les mêmes réglages pour tous**, appliqués après l’import à ce que chaque
+  fichier a produit :
+  - maillages : `scale`, `collision_box`, `lightmap_uv`, `nanite` ;
+  - textures : `srgb`, `texture_compression` ;
+- tâches d’import natives du moteur : ni script, ni dialogue ;
+- un **manifeste** (`Saved/UnrealClaude/ImportManifests/`) garde, par fichier,
+  l’empreinte SHA-1 de la source, l’empreinte des réglages et les assets produits.
+  L’essai suivant ne réimporte que ce qui a changé, et dit pourquoi (« source
+  modifiée » ou « réglages modifiés ») ;
+- **rapport par fichier** : created, reimported, unchanged ou error. Un fichier en
+  erreur n’empêche pas les autres ;
+- `dry_run` liste ce qui se passerait, sans rien importer.
+
+**Preuve réelle** (`58-q7/`, session `lot16-q7-import.json`, **14 étapes
+réussies**) :
+- dossier avec box.fbx (sous-dossier), box.glb et une texture PNG :
+  - simulation : 3 « would_be_created » ;
+  - premier import (échelle 2, collision) : 3 créés, matériaux du glb compris ;
+    **taille mesurée 200 × 400 × 100 cm** pour une boîte source de
+    100 × 200 × 50 ;
+  - nouvel import : 3 inchangés ;
+- texture remplacée : 1 réimporté (« source modifiée »), 2 inchangés ;
+- réglages changés (échelle 1) : 3 réimportés (« réglages modifiés »), taille
+  remesurée 100 × 200 × 50 cm, donc l’échelle ne s’additionne pas ;
+- faux fichier `casse.fbx` : erreur pour lui seul, les 3 autres inchangés ;
+- réglage inconnu : refusé avant tout import.
+
+Défaut trouvé par la mesure, puis corrigé : le réglage d’échelle de compilation
+(`BuildScale3D`) était annoncé comme appliqué mais **ignoré** pour les maillages
+importés par Interchange (la taille restait 100 × 200 × 50). L’échelle est
+maintenant appliquée à la géométrie elle-même, et la réponse donne la taille
+obtenue (`size_cm`).
+
+**Limite** : les réglages d’import propres à chaque format (options FBX ou
+Interchange) ne sont pas exposés ; ce sont les réglages communs ci-dessus qui
+sont appliqués après l’import.
+
 ## Reste à faire
 
-- Points gardés : Q5, Q7, Q8 (après évaluation), Q11.
+- Points gardés : Q5, Q8 (après évaluation), Q11.
 - Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.

@@ -53,6 +53,10 @@ for (const step of steps) {
       fs.writeFileSync(a.path, text.replace(a.find, a.replace));
       const line = text.slice(0, text.indexOf(a.find)).split(String.fromCharCode(10)).length;
       entry.ok = true; entry.response_chars = 0; entry.data = { path: a.path, line }; memory[step.name] = entry.data;
+    } else if (step.tool === '#copy_file') {
+      // Test harness only (lot 16): copy a fixture file (binary safe).
+      const a = fill(step.args); fs.mkdirSync(path.dirname(a.to), { recursive: true }); fs.copyFileSync(a.from, a.to); calls = 0;
+      entry.ok = true; entry.response_chars = 0; entry.data = { from: a.from, to: a.to }; memory[step.name] = entry.data;
     } else if (step.tool === '#write_file') {
       // Test harness only (lot 16): write a test input file (e.g. a CSV with a deliberate bad value).
       const a = fill(step.args); fs.mkdirSync(path.dirname(a.path), { recursive: true }); fs.writeFileSync(a.path, a.text); calls = 0;

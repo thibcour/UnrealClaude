@@ -91,5 +91,7 @@ public class UnrealClaude : ModuleRules
 				PrivateDependencyModuleNames.Add("LiveCoding");
 			}
 		}
+		// Lot 16 (Q7): import_batch scales imported geometry.
+		PrivateDependencyModuleNames.AddRange(new string[] { "MeshDescription", "StaticMeshDescription" });
 	}
 }
