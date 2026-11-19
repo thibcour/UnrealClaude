@@ -4,9 +4,12 @@
   "tool": "unreal_compile_cpp",
   "args": {},
   "keep": true,
-  "expect_json": {
-   "method": "live_coding"
-  }
+  "expect_contains": [
+   "\"result\":\"success\"",
+   "\"reloaded\":true",
+   "\"failed_modules\":[]",
+   "UCVerificationGame"
+  ]
  },
  {
   "name": "inserer_erreur",
@@ -52,10 +55,12 @@
   "tool": "unreal_compile_cpp",
   "args": {},
   "keep": true,
-  "expect_json": {
-   "result": "success",
-   "reloaded": true
-  }
+  "expect_contains": [
+   "\"result\":\"success\"",
+   "\"reloaded\":true",
+   "\"failed_modules\":[]",
+   "UCVerificationGame"
+  ]
  },
  {
   "name": "ouvrir_carte",
@@ -157,8 +162,11 @@
   "tool": "unreal_compile_cpp",
   "args": {},
   "keep": true,
-  "expect_json": {
-   "reloaded": true
-  }
+  "expect_contains": [
+   "\"result\":\"success\"",
+   "\"reloaded\":true",
+   "\"failed_modules\":[]",
+   "UCVerificationGame"
+  ]
  }
 ]

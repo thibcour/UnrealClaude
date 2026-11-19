@@ -8,7 +8,7 @@ Chaque point n'est poussé sur `origin` qu'une fois vérifié. Les preuves sont 
 |---|---|
 | Q1 — entrées simulées (partie dans l'éditeur et jeu empaqueté) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
 | Q2 — interface (UMG) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
-| Q3 — compilation C++ depuis le pont | **Vérifié en partie** (5.8.4) : erreurs et compilation vérifiées par Live Coding et par UBT ; exécution du code rechargé **non vérifiée** |
+| Q3 — compilation C++ depuis le pont | **Vérifié** (5.8.4), exécution du code rechargé comprise (19 novembre, voir « Mise à jour ») |
 | Q4 — scène décrite en texte et appliquée | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
 | Q5 à Q11 | **Non commencés** : l’utilisateur a demandé Q4 seul, à reprendre plus tard |
 | Revérification 5.7.4, suites complètes, paquets final57/final58 | **À faire** à la fin du lot (voir « Reste à faire ») |
@@ -192,7 +192,41 @@ annonce le correctif appliqué (son propre résultat ; l’exécution du nouveau
 n’est pas vérifiée par l’outil) ». Pour être sûr que le nouveau code tourne, fermer
 l’éditeur, compiler par UBT (même outil), puis relancer l’éditeur.
 
+**Mise à jour du 19 novembre : rechargement prouvé.** L’essai du serveur d’Epic, qui
+joint la sortie Live Coding, a montré la cause. Le correctif était bien compilé, mais
+son **édition de liens échouait** pour nos deux plugins (`LNK2011 objet précompilé
+absent`, `LNK1120`), alors que Live Coding annonçait parfois « Success ».
+
+Corrections :
+- `compile_cpp` capte la sortie Live Coding pendant la compilation et ajoute :
+  - `link_errors` (objet, code LNK, message) ;
+  - `reloaded_modules` et `failed_modules` ;
+  - `live_coding_output` (fin de la sortie).
+
+  Il ne dit plus jamais « rechargé » s’il y a une erreur d’édition de liens.
+- Le projet de vérification désactive aussi les PCH partagés
+  (`bUseSharedPCHs = false` dans sa cible éditeur), car le correctif ne pouvait
+  pas se lier avec eux.
+- Cela a révélé **sept `#include` manquants** dans nos sources : les PCH partagés
+  les masquaient, et ils auraient cassé la compilation chez un utilisateur
+  configuré autrement. Ils sont ajoutés (`Misc/Paths.h`, `Engine/SkeletalMesh.h`,
+  `Policies/CondensedJsonPrintPolicy.h` deux fois, `Math/RandomStream.h`,
+  `GameFramework/Actor.h`, `Animation/AnimBlueprint.h`).
+
+Preuve (`58-q3-livecoding/session-20261119-014613/`, **15 étapes sur 15**) :
+- code propre : `success`, aucun module en échec ;
+- erreur volontaire : ligne 93, C2059 ;
+- correction et message modifié : `success`, `reloaded:true`, `failed_modules:[]` ;
+- en partie, Delete écrit **« Delete (code rechargé) -> UCInputPlaced_0 supprimé »** :
+  le nouveau code tourne sans redémarrer l’éditeur ;
+- retour au message d’origine : `success`.
+
+Le lanceur de sessions a une option `allow_error` (réponse d’erreur acceptée, les
+autres attentes restent), utilisée pendant l’enquête.
+
 **Limites**
+- Les messages du compilateur dans `live_coding_output` gardent l’encodage de la
+  console de l’éditeur (accents mal affichés, ex. « prÚcompilÚ »).
 - Une compilation Live Coding dure environ une minute sur cette machine. Une
   compilation UBT sans changement dure quelques secondes.
 - Live Coding ne prend pas en compte les changements de structure (nouvelles

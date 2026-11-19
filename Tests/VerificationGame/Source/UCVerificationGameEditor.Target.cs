@@ -13,5 +13,8 @@ public class UCVerificationGameEditorTarget : TargetRules
         // Lot 16: no adaptive unity, so a Live Coding build (compile_cpp) sees the same
         // unity files as the normal build and recompiles only what changed.
         bUseAdaptiveUnityBuild = false;
+        // Lot 16: no shared PCH either. With shared PCHs, Live Coding patches of the plugin
+        // modules failed to link (LNK2011 precompiled object not linked in).
+        bUseSharedPCHs = false;
     }
 }

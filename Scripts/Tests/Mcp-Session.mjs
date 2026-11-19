@@ -81,7 +81,8 @@ for (const step of steps) {
         const id = r.data.request_id; const until = Date.now() + (step.timeout_ms || 120000);
         while (!r.data?.completed && Date.now() < until) { await new Promise(s => setTimeout(s, 100)); r = await call({ operation: 'status', request_id: id }); chars += r.text.length; if (r.error) break; }
       }
-      entry.ok = step.expect_error ? r.error : (!r.error && (r.data?.passed !== false));
+      // allow_error (lot 16): an error reply is accepted; the expectations below still apply.
+      entry.ok = step.allow_error ? true : step.expect_error ? r.error : (!r.error && (r.data?.passed !== false));
       const wanted = [].concat(step.expect_contains || []).map(fill);
       entry.missing = wanted.filter(w => !r.text.includes(w));
       const mismatched = Object.entries(step.expect_json || {}).filter(([k, v]) => {
