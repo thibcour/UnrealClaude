@@ -19,7 +19,10 @@ param(
     # Lot 16: JSON steps for the built-in scenario UC.Input (simulated input), passed as -GameTestInput=.
     [string]$InputFile='',
     # Lot 16 (Q11): JSON views for the built-in scenario UC.Capture (screenshots), passed as -GameTestCapture=.
-    [string]$CaptureFile=''
+    [string]$CaptureFile='',
+    # Lot 17: fixed window size (with -WithRendering), so captures and UI scaling repeat exactly.
+    [ValidateRange(0,7680)][int]$WindowWidth=0,
+    [ValidateRange(0,4320)][int]$WindowHeight=0
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -43,6 +46,7 @@ try{
     if($InputFile){$InputFile=(Resolve-Path -LiteralPath $InputFile).Path;$arguments+=('-GameTestInput='+$InputFile);$report.input_file=$InputFile}
     if($CaptureFile){$CaptureFile=(Resolve-Path -LiteralPath $CaptureFile).Path;$arguments+=('-GameTestCapture='+$CaptureFile);$report.capture_file=$CaptureFile}
     if(-not $WithRendering){$arguments+='-nullrhi'}
+    if($WindowWidth -gt 0 -and $WindowHeight -gt 0){$arguments+=@('-windowed',('-ResX='+$WindowWidth),('-ResY='+$WindowHeight));$report.window="$($WindowWidth)x$($WindowHeight)"}
     if($GraphicsAdapter -ge 0){if(-not $WithRendering){throw 'GraphicsAdapter requires -WithRendering.'};$arguments+=('-graphicsadapter='+$GraphicsAdapter);$report.graphics_adapter=$GraphicsAdapter}
     $report.status='failed';$report.exit_code=1;$started=[DateTime]::UtcNow
     $process=Invoke-UnrealProcess -Executable $Executable -Arguments $arguments -WorkingDirectory (Split-Path -Parent $Executable) -TimeoutSeconds $TimeoutSeconds
