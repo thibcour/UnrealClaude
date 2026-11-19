@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 19 novembre 2026, lot 16 : Q1 à Q11 faits et vérifiés en 5.8.4 ; essai du serveur MCP d’Epic, cohabitation, mode recherche d’outils ; revérification finale en cours (voir docs/LOT16_RESULTATS.md, dernière section).**
+**Point de reprise : 19 novembre 2026, lot 17 terminé : test du jeu empaqueté en une commande (`Scripts\RunGameScenario.ps1`), prouvé en 5.8.4 ; lot 16 terminé et revérifié en 5.7.4, 5.8.4 et 5.8.4 avec Epic (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,6 +9,19 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 17** (docs/LOT17_RESULTATS.md) : `Scripts\RunGameScenario.ps1 -Scenario
+  <json> -Executable <jeu.exe>` joue, vérifie (`expect`), capture, compare aux
+  références (`CompareImages.mjs`, image des différences), mesure et tient
+  l’historique (`PerfHistory.mjs` : plancher de bruit 10 %, mesure à plus de 10 %
+  d’écart entre passages = « instable », jamais référence). Scénarios dans
+  `Tests\VerificationGame\Scenarios\`. Le pont ne lance pas ce script.
+  - Corrigés : `open_level save_as` laisse maintenant l’éditeur **sur la copie**
+    (avant, les modifications suivantes allaient dans l’original : cartes
+    InputTest et Q5Terrain réparées) ; `asset delete` vérifie le fichier sur
+    disque (5.8.4 répondait « supprimé » alors que le `.umap` restait).
+  - Cartes du projet 5.8 : `InputTestLourd` (64 lampes mobiles) et `Q5Lourd`
+    (Q5Terrain + 1 M de cônes) ; le paquet `jeu58` les contient.
+  - Suite C++ toujours **299 tests**.
 - **Lot 16** (docs/LOT16_RESULTATS.md, docs/COMPARAISON_EPIC_MCP.md) :
   - **Réorientation** : le fork ne refait pas ce qu’Epic fournit (serveur MCP
     expérimental d’Unreal 5.8, plugins `ModelContextProtocol` + `AllToolsets`, port

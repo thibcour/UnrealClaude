@@ -49,9 +49,10 @@ s'ajoute. Détails et mesures : [résultats du lot 14](docs/LOT14_RESULTATS.md).
 | `memory` | mémoire vidéo utilisée et budget (DXGI), mémoire du processus (moyenne, pic), textures en streaming |
 | `stat_unit: true` | contrôle croisé avec `stat unit` dans le même rapport |
 
-### Tester un jeu comme un joueur, interface, compilation C++ (lot 16, en cours)
+### Tester un jeu comme un joueur, interface, compilation C++ (lot 16)
 
-Points Q1 à Q4 faits ; Q5 à Q11 à venir. Détails, preuves et limites :
+Points Q1 à Q11 faits et vérifiés en 5.7.4, en 5.8.4 et en 5.8.4 avec le serveur
+d’Epic. Détails, preuves et limites :
 [résultats du lot 16](docs/LOT16_RESULTATS.md).
 
 | Ajout | Effet |
@@ -82,6 +83,28 @@ Jeu empaqueté : scénario GameTest `UC.Capture` (`RunGameTest.ps1 -CaptureFile`
 qui produit des captures de l’écran du joueur avec son interface, ou de caméras
 placées. Liste d’outils : mode « recherche d’outils » facultatif
 (`UNREAL_TOOL_LIST_MODE=search` dans l’`env` du serveur), 5 outils au lieu de 25.
+
+### Tester le jeu empaqueté en une commande (lot 17)
+
+Un fichier de scénario (`Tests\VerificationGame\Scenarios\*.json`) décrit une
+partie : carte, gestes du joueur, résultat attendu, captures, mesure. Une seule
+commande joue, vérifie, capture, compare et mesure, puis donne un verdict :
+
+```powershell
+.\Scripts\RunGameScenario.ps1 -Scenario Tests\VerificationGame\Scenarios\poser-une-sphere.json -Executable <jeu>\Windows\UCVerificationGame.exe
+```
+
+| Étape | Ce qui est vérifié |
+|---|---|
+| partie | gestes envoyés au jeu empaqueté (`UC.Input`), puis résultat attendu : étiquette et nombre d’objets (`expect`) |
+| images | chaque capture est comparée à sa **référence** (`<scénario>.references\<nom>.png`) par blocs de 16 × 16 pixels, ce qui ignore le grain ; une **image des différences** montre en rouge ce qui a changé. Sans référence, elle est créée. `-UpdateBaseline` accepte les nouvelles images. |
+| performance | mesure dans le jeu (`RunGameBench`), ajoutée à l’**historique** `<scénario>.performances.jsonl` ; verdict « plus lent », « plus rapide » ou « stable » par rapport à la dernière mesure acceptée, au-delà du bruit : deux fois l’écart entre passages, et au moins 10 % (deux lancements du même jeu varient jusqu’à 8 % sur ce PC ; réglable par `tolerance.performance_percent`). Une mesure dont les passages s’écartent de plus de 10 % est « instable » : notée, jamais prise comme référence. `-AcceptPerformance` fait de la mesure la nouvelle référence. |
+
+Sortie : `rapport.json`, `resume.txt` en français, code 0 seulement si tout va
+bien ; sinon chaque problème est nommé. La fenêtre du jeu est fixe (1280 × 720 par
+défaut, `window` dans le scénario) pour que deux passages donnent la même image.
+Le pont MCP ne lance pas ce script (il faudrait contourner la politique
+d’exécution de PowerShell). Détails et preuves : [résultats du lot 17](docs/LOT17_RESULTATS.md).
 
 ### Avec le serveur MCP d’Epic (Unreal 5.8) : lequel utiliser pour quoi
 
