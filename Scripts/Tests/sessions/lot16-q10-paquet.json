@@ -1,0 +1,92 @@
+[
+ {
+  "name": "rapport_ancien",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "package",
+   "operation": "size",
+   "params": {
+    "package": "C:/Users/thiba/Game/UnrealClaudeBuilds/jeu58-avant-lot16-201548",
+    "output": "C:/Users/thiba/.codex/visualizations/2026/11/15/01a1e0d0-8534-73a2-b67c-c299587c5869/lot0-validation/lot16/q10/avant.json"
+   }
+  },
+  "expect_contains": "Jeu empaqueté"
+ },
+ {
+  "name": "rapport_compare_budget_ok",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "package",
+   "operation": "size",
+   "params": {
+    "package": "C:/Users/thiba/Game/UnrealClaudeBuilds/jeu58",
+    "output": "C:/Users/thiba/.codex/visualizations/2026/11/15/01a1e0d0-8534-73a2-b67c-c299587c5869/lot0-validation/lot16/q10/apres.json",
+    "compare_with": "C:/Users/thiba/.codex/visualizations/2026/11/15/01a1e0d0-8534-73a2-b67c-c299587c5869/lot0-validation/lot16/q10/avant.json",
+    "budget": {
+     "total_mb": 2000,
+     "folders": {
+      "/Game/Maps": 5
+     },
+     "files": {
+      "UCVerificationGame.pdb": 400
+     }
+    }
+   }
+  },
+  "expect_contains": [
+   "budget respecté",
+   "\"comparison\"",
+   "\"delta_mb\"",
+   "UnrealPak"
+  ],
+  "keep": true
+ },
+ {
+  "name": "budget_depasse",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "package",
+   "operation": "size",
+   "params": {
+    "package": "C:/Users/thiba/Game/UnrealClaudeBuilds/jeu58",
+    "budget": {
+     "total_mb": 800,
+     "files": {
+      "UCVerificationGame.pdb": 0
+     }
+    }
+   }
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "BUDGET DÉPASSÉ",
+   "total 900",
+   "UCVerificationGame.pdb"
+  ],
+  "keep": true
+ },
+ {
+  "name": "dossier_absent",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "package",
+   "operation": "size",
+   "params": {
+    "package": "C:/Users/thiba/Game/UnrealClaudeBuilds/nexiste-pas"
+   }
+  },
+  "expect_error": true,
+  "expect_contains": "introuvable"
+ },
+ {
+  "name": "operation_inconnue",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "package",
+   "operation": "peser",
+   "params": {}
+  },
+  "expect_error": true,
+  "expect_contains": "Operations: size"
+ }
+]

@@ -475,13 +475,53 @@ d’édition de liens (LNK2011) vues dans la sortie Live Coding de l’essai Epi
 traiter avec la reprise de Q3 : lire la sortie Live Coding et en donner les
 erreurs.
 
+## Q10 — Taille du jeu empaqueté
+
+**Ce qui existe** : `unreal_ue { domain:"package", operation:"size" }`, exécuté par le
+**pont lui-même**, donc éditeur ouvert ou fermé. Paramètres :
+`package` (dossier du jeu), `output` (rapport JSON), `compare_with` (rapport
+précédent), `budget` (`total_mb`, `folders`, `kinds`, `files`).
+
+Le rapport donne :
+- le total ;
+- les fichiers par dossier et par type ; les symboles `.pdb` sont signalés
+  « inutiles aux joueurs » ;
+- les conteneurs `.pak`, `.utoc` et `.ucas` ;
+- le **contenu des conteneurs**, listé par l’outil `UnrealPak -List` du moteur,
+  regroupé par dossier (`/Game/Maps`, `/Engine/…`, plugins) et par type
+  (cartes, assets, données lourdes, code des shaders) ;
+- les 15 plus gros fichiers et les 15 plus grosses entrées ;
+- la comparaison avec un rapport précédent ;
+- le verdict de budget, règle par règle : un dépassement est une erreur, avec les
+  chiffres.
+
+**Preuve réelle** (`lot16/q10/`, session `lot16-q10-paquet.json`, 5 étapes
+réussies, éditeur fermé) :
+- paquet d’avant le lot 16 : 899,69 Mo, 1 082 entrées listées ;
+- paquet actuel : 900,84 Mo, 1 083 entrées. La comparaison donne +1,15 Mo, dont
+  la nouvelle carte InputTest (`/Game/Maps` 0,03 → 0,04 Mo). Budget respecté
+  (total 2 000 Mo, `/Game/Maps` 5 Mo, `.pdb` 400 Mo) ;
+- budget dépassé, signalé en erreur : « total 900.84 Mo > 800 Mo ; fichier
+  UCVerificationGame.pdb 350.93 Mo > 0 Mo » ;
+- dossier absent et opération inconnue : refus clairs.
+
+Constats utiles sur notre jeu de test :
+- **351 Mo de `.pdb`**, soit 39 % du paquet, et inutiles aux joueurs ;
+- 98 Mo pour le seul plugin NNEDenoiser.
+
+**Limite** : le « type » est la nature du fichier dans le conteneur (carte, asset,
+données lourdes, shaders), pas la classe Unreal (texture, maillage…). La classe
+demanderait le registre d’assets de l’éditeur.
+
+Taille de la liste d’outils : inchangée en mode recherche (1 930) ; en mode normal,
+la description du routeur gagne deux lignes (environ 100 caractères, autour de
+15 200).
+
 ## Reste à faire
 
-- Points gardés : Q3 (sortie Live Coding), Q5, Q6, Q7, Q8 (après évaluation), Q9
-  réduit, Q10, Q11.
+- Points gardés : Q5, Q6, Q7, Q8 (après évaluation), Q9 réduit, Q11.
 - Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.
 - Suites complètes (299 tests C++ attendus, suites MCP) sur les deux moteurs.
 - Paquets final57 et final58 refaits.
-- Liste d’outils : décider comment repasser sous 16 000 caractères (voir plus haut).
