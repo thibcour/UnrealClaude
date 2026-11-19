@@ -36,15 +36,15 @@ taille, journaux de l’éditeur, captures).
 |---|---|---|---|
 | **Q1** Entrées pendant une partie | **Partiel** : touche Delete reçue en jeu ; bouton d’interface **cliqué en jeu** (le jeu pose la sphère et écrit « bouton BoutonPoser cliqué ») ; clic seulement **au centre d’un widget** (aucune position d’écran ni point du monde au choix) ; ni molette ni action Enhanced Input ; rien dans le jeu empaqueté | Vérifié (lot 16) : touches, clic à un pixel ou sur un point du monde, molette, souris, Enhanced Input, jeu empaqueté | **Garder le nôtre** |
 | **Q2** Interface UMG | **Réussi** : Widget Blueprint créé, texte et bouton ajoutés, texte modifié et relu, compilé (7 à 74 ms par appel) ; arbre **affiché en jeu** lu par SlateInspector (texte, bouton, champ avec positions), clic en jeu réussi | Vérifié (lot 16), et seul disponible en 5.7 | **Ne plus développer** ; en 5.8, utiliser `UMGToolSet` + `SlateInspectorToolset` ; garder le nôtre pour 5.7 |
-| **Q3** Compilation C++ | **Mauvais** : refuse si Live Coding n’est pas déjà activé (et ne l’active pas) ; erreur volontaire → « CompileNotStarted, Live coding failed » **sans fichier ni ligne** ; tous les échecs sont renvoyés **comme des succès** (`isError` faux) ; en revanche la sortie Live Coding est jointe | Vérifié : fichier, ligne 93, colonne 25, code C2059 ; UBT quand l’éditeur est fermé | **Garder le nôtre**, et y ajouter la sortie Live Coding (voir plus bas) |
+| **Q3** Compilation C++ | **Mauvais** : refuse si Live Coding n’est pas déjà activé (et ne l’active pas) ; erreur volontaire → « CompileNotStarted, Live coding failed » **sans fichier ni ligne** ; tous les échecs sont renvoyés **comme des succès** (`isError` faux) ; en revanche la sortie Live Coding est jointe | Vérifié : fichier, ligne 93, colonne 25, code C2059 ; UBT éditeur fermé ; **code rechargé exécuté en jeu** ; erreurs d’édition de liens de Live Coding captées | Gardé |
 | **Q4** Scène en texte | Absent (outils acteur par acteur) | Vérifié (lot 16) | **Garder** |
-| **Q5** Terrain et végétation | **Landscape absent** (aucun outil carte de hauteurs ni couches). **PCG réussi avec effort** : graphe créé, nœuds ajoutés et reliés, volume généré, 100 cônes répandus (capture `q5-pcg-dessus.png`), mais une quinzaine d’appels, des noms de nœuds traduits dans la langue de l’éditeur (« Générateur de maillage statique »), et des paramètres annoncés « facultatifs » obligatoires | Pas encore fait | **Garder le Landscape** (carte de hauteurs, couches) et la dispersion simple depuis une liste de points ou un masque ; pour des règles avancées, utiliser `PCGToolset` |
-| **Q6** Planche de modèles | Absent (`CaptureAssetImage` : une image par asset, pas de planche) | À faire | **Garder** |
-| **Q7** Import en série avec manifeste | Absent (`AssetTools` importe, sans manifeste ni rapport « inchangé ») | À faire | **Garder** |
-| **Q8** Matériaux et shaders | Non évalué cette fois (`MaterialTools` existe) | À faire | À évaluer au moment de le reprendre |
-| **Q9** DataTables | **Partiel** : créer, ajouter, écrire, lire et importer un CSV fonctionnent ; ligne inconnue refusée clairement ; mais **valeur invalide acceptée sans erreur** (« beaucoup » pour un nombre : la valeur passe de 150 à 100), « abc » dans le CSV devient 0 sans avertissement, **pas d’export** CSV ni JSON | À faire | **Garder une version réduite** : export CSV/JSON, et import qui refuse avec la ligne et la colonne en cause |
-| **Q10** Taille du paquet | Absent | À faire | **Garder** |
-| **Q11** Captures dans le jeu empaqueté | Absent (outils de l’éditeur seulement) | À faire | **Garder** |
+| **Q5** Terrain et végétation | **Landscape absent** (aucun outil carte de hauteurs ni couches). **PCG réussi avec effort** : graphe créé, nœuds ajoutés et reliés, volume généré, 100 cônes répandus (capture `q5-pcg-dessus.png`), mais une quinzaine d’appels, des noms de nœuds traduits dans la langue de l’éditeur (« Générateur de maillage statique »), et des paramètres annoncés « facultatifs » obligatoires | Vérifié (domaine `terrain`) : Landscape 2 km, couches relues, 10 000 arbres, 4,59 ms par image dans le jeu empaqueté | Gardé : Landscape et dispersion simple ; règles avancées par `PCGToolset` |
+| **Q6** Planche de modèles | Absent (`CaptureAssetImage` : une image par asset, pas de planche) | Vérifié (domaine `board`) | Gardé |
+| **Q7** Import en série avec manifeste | Absent (`AssetTools` importe, sans manifeste ni rapport « inchangé ») | Vérifié (domaine `import`) | Gardé |
+| **Q8** Matériaux et shaders | **Partiel** : `MaterialTools.recompile` rend l’erreur HLSL d’un matériau (« expected expression ») en 1,2 s ; **rien pour attendre la fin de la compilation** des shaders | Vérifié (domaine `shaders`) : attente de la compilation, nombre restant, erreurs d’un matériau, aussi en 5.7 | Gardé en version réduite (attente) ; en 5.8, `MaterialTools` pour éditer |
+| **Q9** DataTables | **Partiel** : créer, ajouter, écrire, lire et importer un CSV fonctionnent ; ligne inconnue refusée clairement ; mais **valeur invalide acceptée sans erreur** (« beaucoup » pour un nombre : la valeur passe de 150 à 100), « abc » dans le CSV devient 0 sans avertissement, **pas d’export** CSV ni JSON | Vérifié (domaine `datatable`) : export, import vérifié cellule par cellule | Gardé en version réduite |
+| **Q10** Taille du paquet | Absent | Vérifié (domaine `package`) | Gardé |
+| **Q11** Captures dans le jeu empaqueté | Absent (outils de l’éditeur seulement) | Vérifié (scénario `UC.Capture`) | Gardé |
 
 ## Mesures
 
@@ -88,6 +88,12 @@ après un « succès ». Notre outil ne lisait que le journal d’UBT et ne pouv
 le voir. À corriger chez nous :
 - lire aussi la sortie Live Coding ;
 - mettre `reloaded:false` dès qu’une erreur d’édition de liens apparaît.
+
+**Corrigé le même jour.** Notre outil capte maintenant la sortie Live Coding et
+donne les modules rechargés et ceux en échec. Dans le projet de vérification, les
+PCH partagés sont désactivés : avec eux, le correctif ne pouvait pas se lier. Le
+code rechargé s’exécute maintenant en jeu, prouvé en 5.7.4 et en 5.8.4 (voir
+LOT16_RESULTATS, Q3).
 
 ## Incident pendant les essais (corrigé)
 

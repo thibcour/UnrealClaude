@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 19 novembre 2026, lot 16 en cours : Q1 à Q4 faits, arrêt demandé par l'utilisateur avant Q5.**
+**Point de reprise : 19 novembre 2026, lot 16 : Q1 à Q11 faits et vérifiés en 5.8.4 ; essai du serveur MCP d’Epic, cohabitation, mode recherche d’outils ; revérification finale en cours (voir docs/LOT16_RESULTATS.md, dernière section).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,32 +9,47 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
-- **Lot 16, en cours** (docs/LOT16_RESULTATS.md, section « Reste à faire ») :
-  - **Q1 vérifié (5.8.4)** : `simulate_input` (PIE), scénario `UC.Input` du jeu
-    empaqueté (`RunGameTest.ps1 -InputFile`), `get_level_actors world:"pie"`.
-    Noyau commun `UCInputCore.h` dans les deux plugins (contrôlé par
-    `Check-PerfCoreSync.ps1`). Carte de test `/Game/Maps/InputTest`
-    (`UCFixture.CreateInputTestMap`, créée en 5.8 seulement pour l'instant).
-  - **Q2 vérifié (5.8.4)** : `widget_blueprint` et `ui` (arbre, clic, saisie,
-    capture avec interface). `/Game/UI/WBP_UCTest` existe dans le projet 5.8.
-  - **Q3 vérifié en partie (5.8.4)** : `compile_cpp` (Live Coding éditeur ouvert ;
-    UBT lancé par le pont éditeur fermé, `UNREAL_PROJECT`/`UNREAL_ENGINE_ROOT`).
-    Erreurs à la bonne ligne prouvées par les deux voies. **L'exécution du code
-    rechargé par Live Coding n'est pas prouvée** (la partie garde l'ancien code).
-    Le projet de test désactive `bUseAdaptiveUnityBuild` dans sa cible éditeur
-    (limite de 100 actions de Live Coding) ; ce `Target.cs` n'est copié que dans
-    le projet 5.8. Outils de test : étape `#edit_file` de `Mcp-Session.mjs`,
-    `Run-McpSession.ps1 -LiveCoding`. Passer à `Mcp-Session.mjs` un chemin
-    **absolu** du pont.
-  - **Q4 vérifié (5.8.4)** : `scene` (export / apply avec dry_run / undo), fichier
-    `unrealclaude.scene` (acteurs par label), une transaction, relecture après
-    application (sinon tout est annulé). Session `lot16-q4-scene.json` : les textes
-    à remplacer par `#edit_file` viennent de l'export réel de la carte Reference
-    (fins de ligne CRLF) ; si l'export change, régénérer ces textes.
-  - **Liste d'outils : 16 652 caractères (> 16 000)**. Le texte est déjà raccourci ;
-    il faut l'accord de l'utilisateur pour aller plus loin (voir LOT16_RESULTATS).
-  - **À faire** : Q5 à Q11 ; revérification 5.7.4 ; suites complètes (**299 tests
-    C++ attendus**) ; paquets final57/final58.
+- **Lot 16** (docs/LOT16_RESULTATS.md, docs/COMPARAISON_EPIC_MCP.md) :
+  - **Réorientation** : le fork ne refait pas ce qu’Epic fournit (serveur MCP
+    expérimental d’Unreal 5.8, plugins `ModelContextProtocol` + `AllToolsets`, port
+    8000, 3 méta-outils). Il fait « vérifier, mesurer, capturer, versionner,
+    sécuriser ». Essais réels des deux serveurs dans le même éditeur : voir la
+    comparaison.
+  - **Nouveaux outils, tous par `unreal_ue` en domaines** (`FORK_DOMAINS` dans
+    `tool-router.js` ; les anciens noms des outils de Q1 à Q3 restent
+    utilisables) :
+    - `input` (simulate_input) ; `ui` (ui + widget_blueprint) ;
+    - `build` (compile_cpp : Live Coding avec erreurs d’édition de liens captées,
+      UBT par le pont éditeur fermé) ;
+    - `terrain` (Landscape + HISM) ; `board` (planche PNG) ;
+    - `import` (dossier + manifeste) ; `shaders` (attente, erreurs) ;
+    - `datatable` (CSV/JSON vérifié) ;
+    - `package` (taille du paquet, **exécuté par le pont**, `package-size.js`).
+
+    Outil de premier niveau : `scene` (Q4). Jeu empaqueté : `UC.Input` et
+    `UC.Capture` (`RunGameTest.ps1 -InputFile / -CaptureFile`).
+  - **Contrôle de parité** du pont : chaque opération annoncée doit exister en
+    C++ (`Op == TEXT("…")`) ; ajouter le fichier dans `op-parity.test.js`.
+  - **Liste d’outils** : limite 18 000 (décision de l’utilisateur) ; 15 106
+    caractères en mode normal ; mode recherche facultatif
+    (`UNREAL_TOOL_LIST_MODE=search`), 1 930 caractères. La description compacte du
+    routeur doit rester sous 3 200 (test du lot 14) : une ligne courte par domaine,
+    le détail dans `ROUTER_TOOL_DETAILS`.
+  - **Cohabitation** : `Install-IntoProject.ps1 -WithEpicMcp -Port -EpicPort`,
+    `Doctor.ps1` vérifie les deux serveurs ; port du plugin réglable
+    (`-UnrealClaudeMcpPort`, `UNREALCLAUDE_MCP_PORT`, `DefaultEngine.ini
+    [UnrealClaude] McpPort`) ; **pas de serveur MCP pendant un commandlet** (sinon
+    le cook échouait si le port était pris).
+  - **Projet de vérification** : cible éditeur sans unity adaptatif et **sans PCH
+    partagés** (sinon les correctifs Live Coding ne se liaient pas) ;
+    `Config/DefaultGame.ini` emballe `/Game/UI` ; tests de préparation
+    `UCFixture.CreateInputTestMap` et `UCFixture.CreateBrokenMaterial`. Ce
+    `Target.cs` et ce `DefaultGame.ini` sont à copier dans chaque projet de test
+    (fait par `run-lot16.ps1`).
+  - **Lanceur de sessions** (`Mcp-Session.mjs`) : étapes `#edit_file`,
+    `#write_file`, `#copy_file`, option `allow_error`, mode
+    `UC_VIA_CALL_TOOL=1`. Toujours passer un chemin **absolu** du pont.
+  - **Suite C++ : 299 tests attendus.**
 - **Lot 15** (docs/LOT15_RESULTATS.md) : `benchmark_scene` mesure aussi le jeu
   empaqueté (`target:"package"` ou `Scripts\RunGameBench.ps1`, compagnon
   `-GameBench`), avec `width`/`height`/`quality` relus, `runs`, `operation:"compare"`

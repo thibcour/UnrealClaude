@@ -60,7 +60,7 @@
   "expect_error": true,
   "expect_contains": [
    "BUDGET DÉPASSÉ",
-   "total 900",
+   "Mo > 800 Mo",
    "UCVerificationGame.pdb"
   ],
   "keep": true

@@ -1,7 +1,7 @@
 # UnrealClaude
 
 > **Fork de vérification pour UE 5.7.4 et 5.8.4**, validé par de vrais essais
-> sur les deux moteurs : 294 tests C++ réussis, 7 suites MCP réelles réussies,
+> sur les deux moteurs : 299 tests C++ réussis, 7 suites MCP réelles réussies,
 > jeu empaqueté, scénarios GameTest, imports GLB/FBX.
 > [État détaillé](docs/PROGRESSION.md) · [Portage 5.8.4](PORTAGE_5.8.md)
 > · [Passation](PASSATION_CLAUDE.md)

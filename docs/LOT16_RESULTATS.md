@@ -1,17 +1,26 @@
 # Lot 16 : ce qui manquait par rapport au travail quotidien sur un jeu Godot
 
-État au 18 novembre 2026. Les points sont traités un par un, dans l'ordre demandé.
-Chaque point n'est poussé sur `origin` qu'une fois vérifié. Les preuves sont relatives à
+État au 19 novembre 2026. **Lot terminé.** Tous les points sont vérifiés par de vrais
+essais, en 5.7.4 et en 5.8.4, avec et sans le serveur MCP d’Epic (voir
+« Revérification finale »). Après l’essai du serveur d’Epic, le lot a été réorienté :
+le fork ne refait pas ce qu’Epic fournit
+([comparaison](COMPARAISON_EPIC_MCP.md)). Les preuves sont relatives à
 `lot0-validation/lot16/` (dossier `…\01a1e0d0-…\lot0-validation`).
 
-| Point | État |
-|---|---|
-| Q1 — entrées simulées (partie dans l'éditeur et jeu empaqueté) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
-| Q2 — interface (UMG) | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
-| Q3 — compilation C++ depuis le pont | **Vérifié** (5.8.4), exécution du code rechargé comprise (19 novembre, voir « Mise à jour ») |
-| Q4 — scène décrite en texte et appliquée | **Vérifié** (5.8.4 ; 5.7.4 à la revérification finale) |
-| Q5 à Q11 | **Non commencés** : l’utilisateur a demandé Q4 seul, à reprendre plus tard |
-| Revérification 5.7.4, suites complètes, paquets final57/final58 | **À faire** à la fin du lot (voir « Reste à faire ») |
+| Point | État | Accès |
+|---|---|---|
+| Q1 — entrées simulées (partie et jeu empaqueté) | **Vérifié** 5.7.4 et 5.8.4 | `domain:"input"` (ancien nom conservé), `UC.Input` |
+| Q2 — interface (UMG) | **Vérifié** ; en 5.8, Epic le fait aussi : plus de développement | `domain:"ui"` |
+| Q3 — compilation C++ | **Vérifié**, code rechargé exécuté en jeu compris | `domain:"build"` |
+| Q4 — scène en texte | **Vérifié** | `unreal_scene` |
+| Q5 — terrain et végétation | **Vérifié** | `domain:"terrain"` |
+| Q6 — planche de modèles | **Vérifié** | `domain:"board"` |
+| Q7 — import en série avec manifeste | **Vérifié** | `domain:"import"` |
+| Q8 — shaders (version réduite : attente et erreurs) | **Vérifié** | `domain:"shaders"` |
+| Q9 — DataTables (version réduite : export, import vérifié) | **Vérifié** | `domain:"datatable"` |
+| Q10 — taille du paquet et budget | **Vérifié** | `domain:"package"` (pont) |
+| Q11 — captures dans le jeu empaqueté | **Vérifié** | `UC.Capture` |
+| Étapes 1 à 4 : essai d’Epic, réorientation, cohabitation, mode recherche | **Faits et vérifiés** | voir leurs sections |
 
 ## Q1 — Entrées simulées pendant une partie
 
@@ -752,10 +761,56 @@ Défauts trouvés pendant la preuve, puis corrigés :
 - la première détection d’image vide se laissait tromper par le grain : un ciel
   bleu nuit uni passait. Elle mesure maintenant des blocs moyennés.
 
-## Reste à faire
+## Revérification finale (19 novembre, 02:41 – 03:32)
 
-- Revérification 5.7.4 de Q1 à Q4 :
-  - créer la carte InputTest dans le projet 5.7 ;
-  - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.
-- Suites complètes (299 tests C++ attendus, suites MCP) sur les deux moteurs.
-- Paquets final57 et final58 refaits.
+Les trois configurations ont été rejouées depuis le même code : compilation, suite
+C++ complète, 7 suites MCP réelles et 14 sessions de rejeu (lots 14 et 16). Script
+local `run-lot16.ps1`. Preuves : `lot16/final-57/`, `final-58/` et
+`final-epic/`, chacun avec son `resume.txt`.
+
+| Vérification | 5.7.4 | 5.8.4 sans Epic | 5.8.4 avec Epic (serveur d’Epic actif sur 8000) |
+|---|---|---|---|
+| Compilation (sans PCH partagés) | réussie | réussie | réussie |
+| Suite C++ | **299/299** | **299/299** | **299/299** |
+| Suites MCP Play, Blueprint, Capture, Benchmark, Asset, Refusal, Diagnostics | 7/7 | 7/7 | 7/7 (*) |
+| Sessions lot 14 (verif-defauts-b 63, rejeu-claude-lot14 32, restes-contre-essai 18) | toutes réussies | toutes réussies | toutes réussies |
+| Sessions lot 16 (Q1 21, Q2 25, Q3 Live Coding 15, Q4 18, Q5 14, Q6 5, Q7 14, Q8 8, Q9 11, domaines 16, mode recherche 8) | toutes réussies | toutes réussies (**) | toutes réussies |
+| Éditeur fermé : Q3 par UBT (5), Q10 taille du paquet (5) | — | réussies | — |
+
+(*) Diagnostics a d’abord échoué avec Epic : la copie du projet n’avait pas de
+rapport de plantage de test (dossier `Saved` non copié). Après copie de ce
+rapport, 6/6.
+
+(**) Q2 a d’abord échoué sur ses 6 étapes de création : le Widget Blueprint
+existait déjà depuis l’essai précédent et l’outil refuse, à juste titre, de
+l’écraser. Le script efface maintenant cet asset de test avant les sessions ;
+rejouée, Q2 est entièrement réussie.
+
+Défauts trouvés pendant cette revérification, puis corrigés :
+- en 5.7, sans PCH partagés, trois `#include` manquaient encore
+  (`WeakObjectPtr`, `Blueprint`, `EdGraphSchema`) ;
+- le test de préparation du matériau cassé **plantait** quand le matériau
+  existait déjà. Il est maintenant réutilisé.
+
+**Taille de la liste d’outils, finale** : 15 485 caractères en mode normal (29
+entrées), 1 930 en mode recherche, sous la limite de 18 000, identique sur les
+trois configurations.
+
+| Après | Mode normal | Mode recherche |
+|---|---|---|
+| Q3 | ≈ 16 800 | — |
+| Q4 (puis raccourcissement) | 17 299, puis 16 652 | — |
+| Rangement en domaines | 15 106 | — |
+| Mode recherche (étape 4) | 15 106 | 1 930 |
+| Q10, Q6, Q9, Q7, Q5, Q8 (une ligne de routeur par domaine, raccourcies) | 15 485 | 1 930 |
+
+## Paquets finaux
+
+`final57` (5.7) et `final58` (5.8) ont été reconstruits par `BuildPlugin.ps1` (03:39 et 03:40) :
+statut « passed », **0 erreur et 0 avertissement**. Une première construction avait montré
+un avertissement de dépréciation (`UStaticMesh::NaniteSettings` dans `import_batch`) : il est
+corrigé par l’accesseur `GetNaniteSettings()`. Les paquets précédents sont gardés sous
+`final5x-avant-lot16` (et `-b` pour celui de la construction avec l’avertissement). Rapports :
+`lot16/build-final57/` et `lot16/build-final58/`.
+
+Rien ne reste à faire pour ce lot.
