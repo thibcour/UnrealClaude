@@ -341,11 +341,32 @@ réussies)** :
 | Q4 | 17 299, puis 16 652 après raccourcissement du texte |
 | Rangement en domaines | 15 106 |
 
+## Réorientation après l’essai du serveur MCP d’Epic (19 novembre)
+
+Décision de l’utilisateur : le fork ne refait pas ce qu’Epic fournit. Il devient
+le complément « vérifier, mesurer, capturer, versionner, sécuriser », utilisable en
+même temps que le serveur d’Epic.
+
+Essais réels et mesures : [COMPARAISON_EPIC_MCP.md](COMPARAISON_EPIC_MCP.md).
+
+| Point | Résultat de l’essai Epic | Décision |
+|---|---|---|
+| Q1 entrées | partiel (pas de position d’écran au choix, pas de molette, pas d’action Enhanced Input, rien dans le jeu empaqueté) | gardé (fait) |
+| Q2 UMG | réussi en 5.8 | plus de développement ; en 5.8, utiliser `UMGToolSet` et `SlateInspectorToolset` ; le nôtre reste (seul en 5.7) |
+| Q3 C++ | mauvais (ni fichier ni ligne, échecs renvoyés comme succès) | gardé ; à compléter avec la sortie Live Coding |
+| Q4 scène | absent | gardé (fait) |
+| Q5 terrain | Landscape absent ; PCG possible mais laborieux | gardé : Landscape et dispersion simple ; règles avancées par `PCGToolset` |
+| Q6, Q7, Q10, Q11 | absents | gardés |
+| Q8 matériaux | non évalué | à évaluer en le reprenant |
+| Q9 DataTables | partiel (valeurs invalides acceptées sans erreur, pas d’export) | gardé en version réduite (export, import avec erreurs par ligne) |
+
 ## Reste à faire
 
-- Q5 (paysage et végétation), Q6 (tableau de maquettes), Q7 (import en lot), Q8
-  (compilation des matériaux), Q9 (DataTables), Q10 (taille du paquet), Q11
-  (captures dans le jeu empaqueté) : non commencés.
+- Étape 3 : cohabitation des deux serveurs (`Install-IntoProject.ps1 -WithEpicMcp`,
+  `Doctor.ps1`, README « Lequel utiliser pour quoi »).
+- Étape 4 : mode « recherche d’outils », à activer par un réglage.
+- Points gardés : Q3 (sortie Live Coding), Q5, Q6, Q7, Q8 (après évaluation), Q9
+  réduit, Q10, Q11.
 - Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.
