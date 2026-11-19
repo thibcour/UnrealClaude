@@ -2,6 +2,7 @@
 
 #include "JsonUtils.h"
 #include "UnrealClaudeUtils.h"
+#include "Policies/CondensedJsonPrintPolicy.h"
 
 FString FJsonUtils::Stringify(const TSharedPtr<FJsonObject>& JsonObject, bool bPrettyPrint)
 {

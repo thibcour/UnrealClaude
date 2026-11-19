@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "MCP/MCPToolBase.h"
+#include "Animation/AnimBlueprint.h"
 
 /**
  * MCP Tool: Animation Blueprint Modification

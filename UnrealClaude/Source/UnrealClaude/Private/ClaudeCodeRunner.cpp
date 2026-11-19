@@ -1,6 +1,7 @@
 // Copyright Natali Caggiano. All Rights Reserved.
 
 #include "ClaudeCodeRunner.h"
+#include "Policies/CondensedJsonPrintPolicy.h"
 #include "ClaudePermissionPolicy.h"
 #include "UnrealClaudeModule.h"
 #include "UnrealClaudeConstants.h"

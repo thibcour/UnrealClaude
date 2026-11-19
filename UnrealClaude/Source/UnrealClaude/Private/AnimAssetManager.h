@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Animation/AnimBlueprint.h"
 #include "Dom/JsonObject.h"
+#include "Misc/Paths.h"
 
 class UAnimSequence;
 class UBlendSpace;

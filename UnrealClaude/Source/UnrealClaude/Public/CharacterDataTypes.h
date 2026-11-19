@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
 #include "Engine/DataTable.h"
+#include "Engine/SkeletalMesh.h"
 #include "CharacterDataTypes.generated.h"
 
 /**

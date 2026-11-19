@@ -1,6 +1,7 @@
 // Copyright Natali Caggiano. MIT license; fork additions.
 #pragma once
 #include "CoreMinimal.h"
+#include "Math/RandomStream.h"
 class UWorld;
 
 enum class EGameTestState : uint8 { Running, Passed, Failed };

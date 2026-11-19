@@ -6,6 +6,7 @@
 #include "MCPToolRegistry.h"
 #include "MCPParamValidator.h"
 #include "UnrealClaudeUtils.h"
+#include "GameFramework/Actor.h"
 
 class UWorld;
 
