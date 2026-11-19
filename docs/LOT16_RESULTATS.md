@@ -360,10 +360,50 @@ Essais réels et mesures : [COMPARAISON_EPIC_MCP.md](COMPARAISON_EPIC_MCP.md).
 | Q8 matériaux | non évalué | à évaluer en le reprenant |
 | Q9 DataTables | partiel (valeurs invalides acceptées sans erreur, pas d’export) | gardé en version réduite (export, import avec erreurs par ligne) |
 
+## Étape 3 — Cohabitation des deux serveurs
+
+**Ce qui existe**
+- `Install-IntoProject.ps1` :
+  - **`-WithEpicMcp`** (5.8) active `ModelContextProtocol` et `AllToolsets` dans le
+    `.uproject` (copie `.uproject.avant-epic-mcp`) ;
+  - il règle le démarrage automatique du serveur d’Epic et son port, dans
+    `Config\DefaultEditorPerProjectUserSettings.ini` ;
+  - il écrit `.mcp.json` avec « unreal » et « unreal-epic » ; si l’entrée
+    « unreal-mcp » qu’écrit le générateur d’Epic existe déjà avec la même
+    adresse, aucun doublon n’est ajouté ;
+  - en 5.7, message clair et rien d’Epic n’est activé ;
+  - un avertissement rappelle l’outil Python d’Epic et ses statistiques.
+- **Ports réglables** :
+  - `-Port` (le nôtre), écrit dans `Config\DefaultEngine.ini` (`[UnrealClaude]
+    McpPort`) ;
+  - le plugin lit aussi `-UnrealClaudeMcpPort=NNNN` et la variable
+    `UNREALCLAUDE_MCP_PORT` ;
+  - `-EpicPort` (Epic) ;
+  - deux ports identiques sont refusés.
+- `Doctor.ps1` vérifie les deux serveurs : plugin activé, port qui répond, liste
+  d’outils obtenue (notre statut ; pour Epic, le protocole MCP complet :
+  initialize puis tools/list), et l’absence de nom d’outil commun. Il prend notre
+  port dans `.mcp.json`.
+- Modèle `Templates\mcp.json.avec-epic.example` ; README « Lequel utiliser pour
+  quoi », avec la mise en garde sur l’outil Python d’Epic.
+
+**Preuves réelles** (`lot16/cohabitation/`)
+
+| Essai | Résultat |
+|---|---|
+| Mini-projet 5.7, `-WithEpicMcp` | message « n’existe qu’à partir d’Unreal 5.8 : -WithEpicMcp est ignoré » ; `.mcp.json` avec « unreal » seul ; Doctor : tout est prêt |
+| Mini-projet 5.8, `-WithEpicMcp` | plugins activés, ini écrit, `.mcp.json` avec les deux serveurs |
+| Éditeur 5.8 ouvert **sans** commande de démarrage | les deux serveurs écoutent en 26 s (le démarrage automatique d’Epic fonctionne) ; Doctor : notre serveur 40 outils sur 3000, Epic `list_toolsets, describe_toolset, call_tool` sur 8000, aucun nom commun, « Tout est prêt » |
+| Projet de test lancé avec `-UnrealClaudeMcpPort=3100` | notre serveur sur 3100 (45 outils), 3000 libre |
+| Générateur d’Epic (`GenerateClientConfig ClaudeCode`) sur un `.mcp.json` existant | notre entrée « unreal » conservée, « unreal-mcp » ajoutée |
+
+Défaut corrigé pendant l’essai : la vérification de notre serveur par Doctor
+échouait, car la réponse de statut (avec la liste complète des outils) n’était pas
+lisible par `ConvertFrom-Json` de PowerShell 5.1. Doctor lit maintenant les deux
+champs utiles directement dans le texte.
+
 ## Reste à faire
 
-- Étape 3 : cohabitation des deux serveurs (`Install-IntoProject.ps1 -WithEpicMcp`,
-  `Doctor.ps1`, README « Lequel utiliser pour quoi »).
 - Étape 4 : mode « recherche d’outils », à activer par un réglage.
 - Points gardés : Q3 (sortie Live Coding), Q5, Q6, Q7, Q8 (après évaluation), Q9
   réduit, Q10, Q11.

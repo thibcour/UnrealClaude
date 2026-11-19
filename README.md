@@ -64,6 +64,55 @@ Points Q1 à Q4 faits ; Q5 à Q11 à venir. Détails, preuves et limites :
 | `unreal_compile_cpp` | compile le C++ : Live Coding si l'éditeur est ouvert, UBT par le pont s'il est fermé ; erreurs `{file, line, column, code, message}` ; dit si Live Coding annonce le code rechargé (exécution du nouveau code non vérifiée, voir le doc) |
 | `unreal_scene` | le niveau en fichier JSON lisible (`export`) ; `apply` fait correspondre le niveau au fichier (créer, modifier, supprimer) en une transaction annulable, `dry_run` liste les changements sans les faire, `undo` annule |
 
+Depuis le rangement en domaines, les outils de Q1 à Q3 s’appellent aussi par
+`unreal_ue` : `domain:"input"`, `"ui"` et `"build"`. Les anciens noms
+ci-dessus restent utilisables.
+
+### Avec le serveur MCP d’Epic (Unreal 5.8) : lequel utiliser pour quoi
+
+Unreal 5.8 fournit son propre serveur MCP (plugins expérimentaux
+`ModelContextProtocol` et `AllToolsets`, port 8000). Il est absent de la 5.7. Les
+deux serveurs **fonctionnent ensemble** dans le même éditeur. Essais réels et
+mesures : [comparaison](docs/COMPARAISON_EPIC_MCP.md).
+
+| Pour… | Utiliser |
+|---|---|
+| **Construire et éditer** : Widget Blueprints, PCG, matériaux, Blueprints, Niagara, Sequencer, DataTables (création et lignes), réglages, plug-ins | **Epic** : par exemple `UMGToolSet`, `PCGToolset`, `editor_toolset…DataTableTools`, `SlateInspectorToolset` pour l’interface de l’éditeur et de la partie |
+| **Tester** : entrées de joueur (pixel, point du monde, molette, Enhanced Input), jeu empaqueté (GameTest), tests d’automatisation avec rapport | **notre fork** |
+| **Mesurer** : performances (éditeur et jeu empaqueté, comparaison avec verdict) | **notre fork** |
+| **Capturer** : planches de captures avant/après, capture du jeu avec son interface | **notre fork** |
+| **Versionner** : niveau et Blueprints en texte lisible (`unreal_scene`, `asset_text`, `blueprint_text`) | **notre fork** |
+| **Compiler le C++** avec l’erreur à la bonne ligne, éditeur ouvert ou fermé | **notre fork** (`domain:"build"`) |
+| Unreal **5.7** | **notre fork** seulement |
+
+Installation des deux :
+
+```powershell
+.\Scripts\Install-IntoProject.ps1 -Project C:\...\MonJeu.uproject -Engine 5.8 -WithEpicMcp
+.\Scripts\Doctor.ps1 -Project C:\...\MonJeu.uproject
+```
+
+`-WithEpicMcp` :
+- active les deux plugins d’Epic ;
+- règle le démarrage automatique de leur serveur ;
+- écrit dans `.mcp.json` les serveurs « unreal » (le nôtre, port 3000) et
+  « unreal-epic » (Epic, port 8000).
+
+Les ports se règlent avec `-Port` et `-EpicPort`. En 5.7, l’option est ignorée
+avec un message. `Doctor.ps1` vérifie les deux serveurs : plugin activé, port qui
+répond, liste d’outils obtenue, aucun nom d’outil en commun.
+
+> **Mise en garde sur le serveur d’Epic.**
+> - Son outil Python (`execute_tool_script`) s’exécute **sans seconde
+>   confirmation** : un script peut appeler n’importe quel outil, y compris ceux
+>   qui modifient ou suppriment, et peut lire des fichiers du disque.
+> - Ses trois méta-outils n’ont aucune indication de sécurité. Autoriser
+>   `call_tool` une fois revient à tout autoriser.
+> - Il envoie des statistiques d’utilisation, actives par défaut
+>   (`ModelContextProtocol.EnableAnalytics`).
+>
+> Chez nous, les scripts gardent une confirmation dans l’éditeur.
+
 ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.7-313131?style=flat&logo=unrealengine&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat&logo=c%2B%2B&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Win64%20%7C%20Linux%20%7C%20Mac-0078D6?style=flat&logo=windows&logoColor=white)
