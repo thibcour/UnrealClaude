@@ -13,6 +13,7 @@
 #include "UCInputCore.h"
 #include "GameTestRegistry.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -60,11 +61,14 @@ class FCaptureScenario : public IGameTestScenario
 		for (FColor& C : Px) C.A = 255;
 		IImageWrapperModule& Images = FModuleManager::LoadModuleChecked<IImageWrapperModule>(TEXT("ImageWrapper"));
 		TSharedPtr<IImageWrapper> Png = Images.CreateImageWrapper(EImageFormat::PNG);
-		const FString File = OutDir / FString::Printf(TEXT("view_%02d.png"), Current);
+		// Lot 17: a view may carry a "name" (file <name>.png), used to match reference images.
+		FString Name; const TSharedPtr<FJsonObject> View = Views[Current]->AsObject();
+		if (!View || !View->TryGetStringField(TEXT("name"), Name) || Name.IsEmpty() || Name.Contains(TEXT("/")) || Name.Contains(TEXT("\\")) || Name.Contains(TEXT(".."))) Name = FString::Printf(TEXT("view_%02d"), Current);
+		const FString File = OutDir / (Name + TEXT(".png"));
 		IFileManager::Get().MakeDirectory(*OutDir, true);
 		if (!Png || !Png->SetRaw(Px.GetData(), Px.Num() * sizeof(FColor), W, H, ERGBFormat::BGRA, 8) || !FFileHelper::SaveArrayToFile(Png->GetCompressed(100), *File))
 		{ Detail = TEXT("UC.Capture : écriture du PNG impossible : ") + File; return false; }
-		auto O = MakeShared<FJsonObject>(); O->SetStringField(TEXT("file"), File); O->SetStringField(TEXT("kind"), Kind);
+		auto O = MakeShared<FJsonObject>(); O->SetStringField(TEXT("file"), File); O->SetStringField(TEXT("kind"), Kind); O->SetStringField(TEXT("name"), Name);
 		O->SetNumberField(TEXT("width"), W); O->SetNumberField(TEXT("height"), H);
 		const double S = Spread(Px, W, H); O->SetNumberField(TEXT("luminance_spread"), FMath::RoundToDouble(S * 100) / 100); O->SetBoolField(TEXT("uniform"), S < 3.0);
 		Files.Add(MakeShared<FJsonValueObject>(O)); return true;
@@ -137,8 +141,24 @@ public:
 		if (bHasSteps) Out->SetArrayField(TEXT("log"), Script.Log);
 		int32 Uniform = 0; for (const auto& F : Files) if (F->AsObject()->GetBoolField(TEXT("uniform"))) ++Uniform;
 		Out->SetNumberField(TEXT("uniform_images"), Uniform);
+		// Lot 17: optional expected result, as in UC.Input ({"expect":{"tag":"X","count":N}}).
+		bool bExpectOk = true; const TSharedPtr<FJsonObject>* Expect = nullptr;
+		if (Spec->TryGetObjectField(TEXT("expect"), Expect))
+		{
+			FString Tag; double Expected = -1; (*Expect)->TryGetStringField(TEXT("tag"), Tag); (*Expect)->TryGetNumberField(TEXT("count"), Expected);
+			int32 Found = 0; TArray<TSharedPtr<FJsonValue>> Actors;
+			for (TActorIterator<AActor> It(C.World); It; ++It)
+				if (!Tag.IsEmpty() && It->Tags.Contains(FName(*Tag)))
+				{
+					++Found; const FVector L = It->GetActorLocation();
+					Actors.Add(MakeShared<FJsonValueString>(FString::Printf(TEXT("%s (%.0f, %.0f, %.0f)"), *It->GetName(), L.X, L.Y, L.Z)));
+				}
+			auto E = MakeShared<FJsonObject>(); E->SetStringField(TEXT("tag"), Tag); E->SetNumberField(TEXT("expected"), Expected); E->SetNumberField(TEXT("found"), Found);
+			E->SetArrayField(TEXT("actors"), Actors); bExpectOk = Expected < 0 || Found == static_cast<int32>(Expected); E->SetBoolField(TEXT("passed"), bExpectOk);
+			Out->SetObjectField(TEXT("expect"), E);
+		}
 		Detail = Json(Out);
-		return Uniform == 0 ? EGameTestState::Passed : EGameTestState::Failed;
+		return Uniform == 0 && bExpectOk ? EGameTestState::Passed : EGameTestState::Failed;
 	}
 };
 }
