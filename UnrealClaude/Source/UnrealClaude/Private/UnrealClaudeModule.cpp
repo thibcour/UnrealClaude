@@ -223,6 +223,25 @@ void FUnrealClaudeModule::UnregisterMenus()
 	UToolMenus::UnregisterOwner(this);
 }
 
+uint32 FUnrealClaudeModule::GetConfiguredMCPServerPort()
+{
+	int32 Port = 0;
+	if (!FParse::Value(FCommandLine::Get(), TEXT("UnrealClaudeMcpPort="), Port))
+	{
+		const FString Env = FPlatformMisc::GetEnvironmentVariable(TEXT("UNREALCLAUDE_MCP_PORT"));
+		if (!Env.IsEmpty()) Port = FCString::Atoi(*Env);
+	}
+	// Project setting written by Install-IntoProject.ps1 -Port: Config/DefaultEngine.ini [UnrealClaude] McpPort=NNNN
+	if (Port == 0 && GConfig) GConfig->GetInt(TEXT("UnrealClaude"), TEXT("McpPort"), Port, GEngineIni);
+	if (Port == 0) return GetMCPServerPort();
+	if (Port < 1024 || Port > 65535)
+	{
+		UE_LOG(LogUnrealClaude, Warning, TEXT("MCP port %d refused (1024..65535): using %d"), Port, GetMCPServerPort());
+		return GetMCPServerPort();
+	}
+	return static_cast<uint32>(Port);
+}
+
 void FUnrealClaudeModule::StartMCPServer()
 {
 	if (MCPServer.IsValid())
@@ -233,9 +252,9 @@ void FUnrealClaudeModule::StartMCPServer()
 
 	MCPServer = MakeShared<FUnrealClaudeMCPServer>();
 
-	if (!MCPServer->Start(GetMCPServerPort()))
+	if (!MCPServer->Start(GetConfiguredMCPServerPort()))
 	{
-		UE_LOG(LogUnrealClaude, Error, TEXT("Failed to start MCP Server on port %d"), GetMCPServerPort());
+		UE_LOG(LogUnrealClaude, Error, TEXT("Failed to start MCP Server on port %d"), GetConfiguredMCPServerPort());
 		MCPServer.Reset();
 	}
 }

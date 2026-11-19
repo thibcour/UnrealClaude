@@ -356,7 +356,7 @@ FString FClaudeCodeRunner::BuildCommandLine(const FClaudeRequestConfig& Config)
 			FString MCPConfigContent = FString::Printf(
 				TEXT("{\n  \"mcpServers\": {\n    \"unrealclaude\": {\n      \"command\": \"node\",\n      \"args\": [\"%s\"],\n      \"env\": {\n        \"UNREAL_MCP_URL\": \"http://localhost:%d\"\n      }\n    }\n  }\n}"),
 				*MCPBridgePath.Replace(TEXT("\\"), TEXT("/")),
-				UnrealClaudeConstants::MCPServer::DefaultPort
+				FUnrealClaudeModule::GetConfiguredMCPServerPort()
 			);
 
 			if (FFileHelper::SaveStringToFile(MCPConfigContent, *MCPConfigPath))

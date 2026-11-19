@@ -29,6 +29,12 @@ public:
 	/** Get MCP server port - uses centralized constant */
 	static constexpr uint32 GetMCPServerPort() { return UnrealClaudeConstants::MCPServer::DefaultPort; }
 
+	/** Lot 16: port actually used. Command line -UnrealClaudeMcpPort=NNNN, else the
+	 *  UNREALCLAUDE_MCP_PORT environment variable, else DefaultEngine.ini [UnrealClaude] McpPort,
+	 *  else 3000 (1024..65535). Lets this
+	 *  server run next to another MCP server (Epic's uses 8000) without a conflict. */
+	static uint32 GetConfiguredMCPServerPort();
+
 private:
 	void RegisterMenus();
 	void UnregisterMenus();
