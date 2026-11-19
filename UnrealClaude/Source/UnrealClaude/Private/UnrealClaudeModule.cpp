@@ -145,7 +145,16 @@ void FUnrealClaudeModule::StartupModule()
 		UE_LOG(LogUnrealClaude, Warning, TEXT("Claude CLI not found. Please install with: npm install -g @anthropic-ai/claude-code"));
 	}
 
-	StartMCPServer();
+	// Lot 16: no MCP server in commandlets (cook, resave...). A cook run while an editor already
+	// holds the port logged "HttpListener unable to bind" as an error, and the cook failed (exit 25).
+	if (!IsRunningCommandlet())
+	{
+		StartMCPServer();
+	}
+	else
+	{
+		UE_LOG(LogUnrealClaude, Log, TEXT("Commandlet run: MCP server not started"));
+	}
 
 	// Kick off project-context gather; first GetContext call after this will use the cached result
 	FProjectContextManager::Get().RefreshContext();
