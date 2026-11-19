@@ -28,6 +28,7 @@
 #include "Tools/MCPTool_CompileCpp.h"
 #include "Tools/MCPTool_Scene.h"
 #include "Tools/MCPTool_Board.h"
+#include "Tools/MCPTool_DataTable.h"
 #include "Tools/MCPTool_Diagnostics.h"
 #include "Tools/MCPTool_CaptureBoard.h"
 #include "Tools/MCPTool_Benchmark.h"
@@ -110,6 +111,7 @@ void FMCPToolRegistry::RegisterBuiltinTools()
 	RegisterTool(MakeShared<FMCPTool_CompileCpp>());
 	RegisterTool(MakeShared<FMCPTool_Scene>());
 	RegisterTool(MakeShared<FMCPTool_Board>());
+	RegisterTool(MakeShared<FMCPTool_DataTable>());
 	RegisterTool(MakeShared<FMCPTool_Diagnostics>());
 	RegisterTool(MakeShared<FMCPTool_CaptureBoard>(MakeShared<FCaptureBoardService>(VerificationActivity)));
 	RegisterTool(MakeShared<FMCPTool_Benchmark>(MakeShared<FBenchmarkService>(VerificationActivity), MakeShared<FPackagedBenchRunner>(VerificationActivity)));

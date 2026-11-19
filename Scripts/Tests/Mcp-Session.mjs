@@ -53,6 +53,10 @@ for (const step of steps) {
       fs.writeFileSync(a.path, text.replace(a.find, a.replace));
       const line = text.slice(0, text.indexOf(a.find)).split(String.fromCharCode(10)).length;
       entry.ok = true; entry.response_chars = 0; entry.data = { path: a.path, line }; memory[step.name] = entry.data;
+    } else if (step.tool === '#write_file') {
+      // Test harness only (lot 16): write a test input file (e.g. a CSV with a deliberate bad value).
+      const a = fill(step.args); fs.mkdirSync(path.dirname(a.path), { recursive: true }); fs.writeFileSync(a.path, a.text); calls = 0;
+      entry.ok = true; entry.response_chars = 0; entry.data = { path: a.path, bytes: Buffer.byteLength(a.text) }; memory[step.name] = entry.data;
     } else if (step.tool === '#pixels') {
       // Object visible where expected: same framing with and without it (Check-CapturePixels.mjs).
       const { compare } = await import(new URL('./Check-CapturePixels.mjs', import.meta.url));

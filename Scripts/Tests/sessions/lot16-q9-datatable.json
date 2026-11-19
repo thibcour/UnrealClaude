@@ -1,0 +1,160 @@
+[
+ {
+  "name": "csv_valide",
+  "tool": "#write_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Q9/stats.csv",
+   "text": "Name,statsId,displayName,baseHealth,maxHealth\nGuerrier,guerrier,Guerrier,150,200\nMage,mage,Mage,80,120\n"
+  }
+ },
+ {
+  "name": "import_cree_table",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "datatable",
+   "operation": "import",
+   "params": {
+    "table": "/Game/Data/Q9/DT_Q9Stats.DT_Q9Stats",
+    "file": "Saved/UnrealClaude/Q9/stats.csv",
+    "row_struct": "/Script/UnrealClaude.CharacterStatsRow"
+   }
+  },
+  "expect_json": {
+   "created": true,
+   "rows_after": 2,
+   "saved": true
+  }
+ },
+ {
+  "name": "export_json",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "datatable",
+   "operation": "export",
+   "params": {
+    "table": "/Game/Data/Q9/DT_Q9Stats.DT_Q9Stats",
+    "file": "Saved/UnrealClaude/Q9/stats.json"
+   }
+  },
+  "expect_json": {
+   "rows": 2
+  }
+ },
+ {
+  "name": "export_csv",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "datatable",
+   "operation": "export",
+   "params": {
+    "table": "/Game/Data/Q9/DT_Q9Stats.DT_Q9Stats",
+    "file": "Saved/UnrealClaude/Q9/export.csv"
+   }
+  },
+  "expect_json": {
+   "rows": 2
+  }
+ },
+ {
+  "name": "csv_avec_erreur",
+  "tool": "#write_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Q9/stats-erreur.csv",
+   "text": "Name,statsId,displayName,baseHealth,maxHealth\nArcher,archer,Archer,100,100\nVoleur,voleur,Voleur,abc,90\n"
+  }
+ },
+ {
+  "name": "import_refuse",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "datatable",
+   "operation": "import",
+   "params": {
+    "table": "/Game/Data/Q9/DT_Q9Stats.DT_Q9Stats",
+    "file": "Saved/UnrealClaude/Q9/stats-erreur.csv"
+   }
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "Voleur",
+   "\"line\":3",
+   "BaseHealth",
+   "\"value\":\"abc\"",
+   "n'a pas été modifiée"
+  ],
+  "keep": true
+ },
+ {
+  "name": "table_inchangee",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "datatable",
+   "operation": "export",
+   "params": {
+    "table": "/Game/Data/Q9/DT_Q9Stats.DT_Q9Stats",
+    "file": "Saved/UnrealClaude/Q9/apres-refus.csv"
+   }
+  },
+  "expect_json": {
+   "rows": 2
+  }
+ },
+ {
+  "name": "import_json",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "datatable",
+   "operation": "import",
+   "params": {
+    "table": "/Game/Data/Q9/DT_Q9Stats.DT_Q9Stats",
+    "file": "Saved/UnrealClaude/Q9/stats.json"
+   }
+  },
+  "expect_json": {
+   "rows_before": 2,
+   "rows_after": 2,
+   "saved": true
+  }
+ },
+ {
+  "name": "json_avec_erreur",
+  "tool": "#write_file",
+  "args": {
+   "path": "C:/Users/thiba/Game/UCValidation/UE58-00046735/Saved/UnrealClaude/Q9/erreur.json",
+   "text": "[\n {\"Name\": \"Guerrier\", \"BaseHealth\": 150},\n {\"Name\": \"Mage\", \"BaseHealth\": \"beaucoup\", \"Inconnue\": 3}\n]\n"
+  }
+ },
+ {
+  "name": "import_json_refuse",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "datatable",
+   "operation": "import",
+   "params": {
+    "table": "/Game/Data/Q9/DT_Q9Stats.DT_Q9Stats",
+    "file": "Saved/UnrealClaude/Q9/erreur.json"
+   }
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "beaucoup",
+   "Inconnue",
+   "\"line\":3"
+  ],
+  "keep": true
+ },
+ {
+  "name": "table_absente_sans_struct",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "datatable",
+   "operation": "import",
+   "params": {
+    "table": "/Game/Data/Q9/DT_Absente.DT_Absente",
+    "file": "Saved/UnrealClaude/Q9/stats.csv"
+   }
+  },
+  "expect_error": true,
+  "expect_contains": "row_struct"
+ }
+]

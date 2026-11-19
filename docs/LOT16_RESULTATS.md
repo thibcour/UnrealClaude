@@ -554,9 +554,40 @@ Défauts trouvés en relisant les images, puis corrigés :
 - Les textures en streaming n’ont que 4 images pour se charger, car la planche est
   faite d’un seul appel. Une texture très lourde peut apparaître floue.
 
+## Q9 — DataTables (version réduite)
+
+Epic sait créer une table et écrire des lignes. Il lui manque l’export et des erreurs
+fiables. Cette version réduite fait seulement cela.
+
+**Ce qui existe** : `unreal_ue { domain:"datatable" }` (outil `datatable`) :
+- `export` : table vers un fichier `.csv` ou `.json` (le format suit l’extension) ;
+- `import` : fichier vers la table, **vérifié cellule par cellule** avant tout
+  changement. Chaque valeur est convertie dans le type de sa colonne ; une valeur
+  invalide ou une colonne inconnue est refusée avec la ligne du fichier, la
+  ligne de table, la colonne et la valeur, et **la table n’est pas touchée**.
+  Puis l’import est appliqué en une étape annulable et la table est enregistrée.
+  Une colonne absente du fichier n’est qu’un avertissement (valeur par défaut) ;
+- `row_struct` crée une table manquante, **seulement après** une vérification
+  réussie.
+
+**Pourquoi c’est nécessaire** : l’importeur CSV du moteur lui-même accepte « abc »
+pour un nombre et enregistre la valeur par défaut, sans rien signaler. C’est vu dans
+notre premier essai, et c’est la cause du défaut relevé chez Epic.
+
+**Preuve réelle** (`58-q9/`, session `lot16-q9-datatable.json`, 11 étapes
+réussies) :
+- table créée depuis un CSV (structure `CharacterStatsRow`), 2 lignes,
+  enregistrée ;
+- exports JSON et CSV ;
+- CSV avec « abc » refusé : ligne 3, ligne de table `Voleur`, colonne
+  `BaseHealth`, valeur « abc ». La table relue a toujours 2 lignes ;
+- réimport du JSON exporté : réussi ;
+- JSON refusé : « beaucoup » pour `BaseHealth` et colonne « Inconnue », ligne 3 ;
+- table absente sans `row_struct` : refus clair.
+
 ## Reste à faire
 
-- Points gardés : Q5, Q7, Q8 (après évaluation), Q9 réduit, Q11.
+- Points gardés : Q5, Q7, Q8 (après évaluation), Q11.
 - Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.
