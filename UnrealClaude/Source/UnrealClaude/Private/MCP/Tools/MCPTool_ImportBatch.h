@@ -60,7 +60,7 @@ class FMCPTool_ImportBatch : public FMCPToolBase
 				else if (S->TryGetNumberField(TEXT("scale"), N) && N > 0) Done.Add(TEXT("scale=1"));
 				if (S->TryGetBoolField(TEXT("lightmap_uv"), B)) { Src.BuildSettings.bGenerateLightmapUVs = B; bBuild = true; Done.Add(FString::Printf(TEXT("lightmap_uv=%d"), B)); }
 			}
-			if (S->TryGetBoolField(TEXT("nanite"), B)) { M->NaniteSettings.bEnabled = B; bBuild = true; Done.Add(FString::Printf(TEXT("nanite=%d"), B)); }
+			if (S->TryGetBoolField(TEXT("nanite"), B)) { M->GetNaniteSettings().bEnabled = B; bBuild = true; Done.Add(FString::Printf(TEXT("nanite=%d"), B)); }
 			// Meshes build asynchronously in UE 5: wait, so the reply (and the next tool) sees the new size.
 			if (bBuild) { M->Build(false); FStaticMeshCompilingManager::Get().FinishCompilation({ M }); }
 			if (S->TryGetBoolField(TEXT("collision_box"), B) && B)
