@@ -155,3 +155,31 @@ bool FCreateInputTestMapTest::RunTest(const FString& Parameters)
     return TestTrue(TEXT("Input test map saved"),UEditorLoadingAndSavingUtils::SaveMap(World,Package));
 }
 #endif
+#if WITH_EDITOR && WITH_DEV_AUTOMATION_TESTS
+#include "Materials/Material.h"
+#include "Materials/MaterialExpressionCustom.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "UObject/SavePackage.h"
+// Lot 16 (Q8): /Game/Fixture/M_UCShaderErreur, a material whose Custom node holds invalid
+// HLSL, so the shaders tool can be checked on a real compile error. Saved WITHOUT being
+// compiled here (the error is meant to be found by the tool).
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCreateBrokenMaterialTest,"UCFixture.CreateBrokenMaterial",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FCreateBrokenMaterialTest::RunTest(const FString& Parameters)
+{
+    if (!FApp::IsUnattended() || FString(FApp::GetProjectName())!=TEXT("UCVerificationGame"))
+    {AddError(TEXT("Only the dedicated unattended verification fixture is accepted"));return false;}
+    const FString Package=TEXT("/Game/Fixture/M_UCShaderErreur");
+    UPackage* Pkg=CreatePackage(*Package);
+    UMaterial* Mat=NewObject<UMaterial>(Pkg,TEXT("M_UCShaderErreur"),RF_Public|RF_Standalone|RF_Transactional);
+    UMaterialExpressionCustom* Custom=NewObject<UMaterialExpressionCustom>(Mat);
+    Custom->Code=TEXT("return 1 +;");
+    Custom->OutputType=CMOT_Float3;
+    Mat->GetExpressionCollection().AddExpression(Custom);
+    Mat->GetEditorOnlyData()->BaseColor.Expression=Custom;
+    FAssetRegistryModule::AssetCreated(Mat); Mat->MarkPackageDirty();
+    FSavePackageArgs Args; Args.TopLevelFlags=RF_Public|RF_Standalone;
+    const FString File=FPackageName::LongPackageNameToFilename(Package,FPackageName::GetAssetPackageExtension());
+    return TestTrue(TEXT("Broken material saved"),UPackage::SavePackage(Pkg,Mat,*File,Args));
+}
+#endif

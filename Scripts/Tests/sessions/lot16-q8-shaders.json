@@ -1,0 +1,129 @@
+[
+ {
+  "name": "etat",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "shaders",
+   "operation": "status",
+   "params": {}
+  },
+  "expect_contains": [
+   "shader_jobs",
+   "asset_jobs"
+  ],
+  "keep": true
+ },
+ {
+  "name": "compiler_materiau_casse",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "shaders",
+   "operation": "compile",
+   "params": {
+    "material": "/Game/Fixture/M_UCShaderErreur.M_UCShaderErreur",
+    "timeout_seconds": 300
+   }
+  },
+  "expect_error": true,
+  "expect_contains": [
+   "ne compile pas",
+   "\"errors\""
+  ],
+  "keep": true
+ },
+ {
+  "name": "compiler_materiau_sain",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "shaders",
+   "operation": "compile",
+   "params": {
+    "material": "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial",
+    "timeout_seconds": 300
+   }
+  },
+  "expect_contains": [
+   "sans erreur",
+   "\"after_shader_jobs\":0"
+  ],
+  "keep": true
+ },
+ {
+  "name": "ouvrir_carte_q5",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Q5Terrain"
+  }
+ },
+ {
+  "name": "attendre_compilation",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "shaders",
+   "operation": "wait",
+   "params": {
+    "timeout_seconds": 600
+   }
+  },
+  "expect_contains": [
+   "\"completed\":true",
+   "\"after_shader_jobs\":0",
+   "\"after_asset_jobs\":0"
+  ],
+  "keep": true
+ },
+ {
+  "name": "capture_apres_attente",
+  "tool": "unreal_capture_board",
+  "args": {
+   "operation": "start",
+   "wait": true,
+   "width": 960,
+   "height": 540,
+   "views": [
+    {
+     "position": [
+      -30000,
+      -30000,
+      8000
+     ],
+     "target": [
+      0,
+      0,
+      3000
+     ],
+     "fov": 60
+    }
+   ]
+  },
+  "expect_json": {
+   "completed": true,
+   "passed": true
+  }
+ },
+ {
+  "name": "materiau_absent",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "shaders",
+   "operation": "compile",
+   "params": {
+    "material": "/Game/NExistePas.NExistePas"
+   }
+  },
+  "expect_error": true,
+  "expect_contains": "introuvable"
+ },
+ {
+  "name": "operation_inconnue",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "shaders",
+   "operation": "vider",
+   "params": {}
+  },
+  "expect_error": true,
+  "expect_contains": "status, wait, compile"
+ }
+]

@@ -679,9 +679,47 @@ fusion : l’outil force maintenant cette fusion avant de relire.
 - La mesure ci-dessus vient de l’éditeur, qui ajoute sa propre charge au thread
   de jeu.
 
+## Q8 — Matériaux et shaders (version réduite)
+
+**Essai d’Epic** : `MaterialTools.recompile` renvoie bien l’erreur d’un matériau,
+avec le texte HLSL (« expected expression »), en 1,2 s. Ce qui lui manque, c’est
+d’**attendre la fin de la compilation** avant une capture ou une mesure. C’est
+aussi indispensable en 5.7, où Epic n’existe pas.
+
+**Ce qui existe** : `unreal_ue { domain:"shaders" }` (outil `shaders`) :
+- `status` : nombre de compilations de shaders et d’assets en cours ;
+- `wait` : attend qu’il n’en reste plus (avec `timeout_seconds`) et dit combien
+  de temps cela a pris ;
+- `compile` : recompile **réellement** un matériau (comme le bouton Appliquer de
+  l’éditeur de matériau), attend la fin, et rend ses erreurs.
+
+**Preuve réelle** (`58-q8/`, session `lot16-q8-shaders.json`, **8 étapes
+réussies**) :
+- matériau volontairement cassé `M_UCShaderErreur` (nœud Custom avec
+  `return 1 +;`, créé par le test de préparation
+  `UCFixture.CreateBrokenMaterial`) : **6 erreurs** rendues en 0,73 s, dont
+  « error: expected expression / return 1 +; » ;
+- matériau sain : compilé sans erreur, file vide ;
+- ouverture de la carte du terrain (Q5), puis `wait` : 1 compilation d’asset en
+  attente au départ, aucune après 0,06 s ; capture prise ensuite ;
+- matériau absent et opération inconnue : refus clairs.
+
+Défaut trouvé pendant la preuve, puis corrigé : le premier `compile` répondait
+« sans erreur » en 0,01 s sur le matériau cassé. La simple notification de
+modification ne recompilait rien ; l’outil force maintenant la recompilation du
+rendu et attend sa fin.
+
+## Défaut corrigé : empaquetage impossible quand le port 3000 est pris
+
+Pendant la cuisson (cook), le moteur charge notre plugin, qui démarrait son serveur
+MCP. Comme un éditeur occupait déjà le port 3000, le moteur a compté une erreur,
+« HttpListener unable to bind », et l’empaquetage a échoué (code 25). Chez un
+utilisateur, cela arrive dès qu’il empaquette avec l’éditeur ouvert. Le serveur
+MCP ne démarre plus pendant un commandlet (cook, resave…).
+
 ## Reste à faire
 
-- Points gardés : Q8 (après évaluation), Q11.
+- Points gardés : Q11.
 - Revérification 5.7.4 de Q1 à Q4 :
   - créer la carte InputTest dans le projet 5.7 ;
   - copier la cible éditeur (`UCVerificationGameEditor.Target.cs`) dans ce projet.
