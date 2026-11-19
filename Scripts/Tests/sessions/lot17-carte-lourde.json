@@ -13,7 +13,8 @@
   "args": {
    "action": "save_as",
    "save_path": "/Game/Maps/Q5Lourd"
-  }
+  },
+  "expect_contains": "\"current_map\":\"/Game/Maps/Q5Lourd\""
  },
  {
   "name": "arbres_1",

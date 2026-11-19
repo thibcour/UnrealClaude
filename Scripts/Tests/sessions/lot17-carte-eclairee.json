@@ -13,7 +13,8 @@
   "args": {
    "action": "save_as",
    "save_path": "/Game/Maps/InputTestLourd"
-  }
+  },
+  "expect_contains": "\"current_map\":\"/Game/Maps/InputTestLourd\""
  },
  {
   "name": "lampes_0",

@@ -1,0 +1,11 @@
+[
+ { "name": "ouvrir_reference", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Reference" } },
+ { "name": "enregistrer_sous", "tool": "unreal_open_level", "args": { "action": "save_as", "save_path": "/Game/Maps/Lot17Copie" }, "expect_contains": "\"current_map\":\"/Game/Maps/Lot17Copie\"", "keep": true },
+ { "name": "marqueur", "tool": "unreal_spawn_actor", "args": { "class": "/Script/Engine.PointLight", "name": "Lot17_Marqueur", "location": { "x": 0, "y": 0, "z": 300 } } },
+ { "name": "enregistrer_copie", "tool": "unreal_save_level", "args": {}, "expect_contains": "Lot17Copie" },
+ { "name": "rouvrir_reference", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Reference" } },
+ { "name": "reference_intacte", "tool": "unreal_get_level_actors", "args": { "name_filter": "Lot17_Marqueur" }, "expect_json": { "actors.length": 0 }, "keep": true },
+ { "name": "ouvrir_copie", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Lot17Copie" } },
+ { "name": "copie_modifiee", "tool": "unreal_get_level_actors", "args": { "name_filter": "Lot17_Marqueur" }, "expect_json": { "actors.length": 1 }, "keep": true },
+ { "name": "revenir_reference", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Reference" } }
+]
