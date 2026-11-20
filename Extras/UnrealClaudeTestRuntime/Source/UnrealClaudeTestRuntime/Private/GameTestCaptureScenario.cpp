@@ -14,6 +14,10 @@
 #include "GameTestRegistry.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "DynamicRHI.h"
+#include "RHIGlobals.h"
+#include "Scalability.h"
+#include "UnrealClient.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -156,6 +160,22 @@ public:
 			auto E = MakeShared<FJsonObject>(); E->SetStringField(TEXT("tag"), Tag); E->SetNumberField(TEXT("expected"), Expected); E->SetNumberField(TEXT("found"), Found);
 			E->SetArrayField(TEXT("actors"), Actors); bExpectOk = Expected < 0 || Found == static_cast<int32>(Expected); E->SetBoolField(TEXT("passed"), bExpectOk);
 			Out->SetObjectField(TEXT("expect"), E);
+		}
+		// Lot 18: what the images depend on, so a reference made on another machine (GPU,
+		// driver, quality, window) is recognised instead of being reported as "different".
+		{
+			auto M = MakeShared<FJsonObject>();
+			M->SetStringField(TEXT("adapter"), GRHIAdapterName);
+			M->SetStringField(TEXT("driver"), GRHIAdapterUserDriverVersion);
+			M->SetStringField(TEXT("rhi"), GDynamicRHI ? FString(GDynamicRHI->GetName()) : FString());
+			const Scalability::FQualityLevels Q = Scalability::GetQualityLevels();
+			M->SetStringField(TEXT("scalability"), FString::Printf(TEXT("res%.0f view%d aa%d shadow%d gi%d refl%d post%d tex%d fx%d foliage%d shading%d"),
+				Q.ResolutionQuality, Q.ViewDistanceQuality, Q.AntiAliasingQuality, Q.ShadowQuality, Q.GlobalIlluminationQuality,
+				Q.ReflectionQuality, Q.PostProcessQuality, Q.TextureQuality, Q.EffectsQuality, Q.FoliageQuality, Q.ShadingQuality));
+			FIntPoint ViewSize(0, 0);
+			if (UGameViewportClient* VC = C.World->GetGameViewport()) if (VC->Viewport) ViewSize = VC->Viewport->GetSizeXY();
+			M->SetStringField(TEXT("window"), FString::Printf(TEXT("%dx%d"), ViewSize.X, ViewSize.Y));
+			Out->SetObjectField(TEXT("machine"), M);
 		}
 		Detail = Json(Out);
 		return Uniform == 0 && bExpectOk ? EGameTestState::Passed : EGameTestState::Failed;
