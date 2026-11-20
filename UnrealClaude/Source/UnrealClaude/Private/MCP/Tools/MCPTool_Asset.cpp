@@ -9,6 +9,7 @@
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "AssetRegistry/IAssetRegistry.h"
 #include "EditorAssetLibrary.h"
+#include "ObjectTools.h"
 #include "UObject/SavePackage.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
@@ -904,15 +905,61 @@ FMCPToolResult FMCPTool_Asset::ExecuteDeleteAsset(const TSharedRef<FJsonObject>&
 	// Fork (lot 17): DeleteAsset can return true while the file stays on disk (seen for real in
 	// 5.8.4 on a map opened just before: "Deleted asset" but Lot17Copie.umap still there). Check
 	// the binary itself and never report a deletion that did not happen.
+	// Lot 18: the leftover file belongs to a package Unreal could not unload in time (seen in 5.8.4
+	// for a map closed just before: the objects are deleted, the .umap stays). Collect garbage,
+	// then a second attempt. Calling DeleteAsset again does not help: it reloads the map from the
+	// file and fails the same way (seen in the editor log). So:
+	//  - package no longer in memory: Unreal already deleted the asset, only the orphan file is
+	//    left, remove it;
+	//  - package still in memory: Content Browser deletion (ObjectTools::DeleteAssets), garbage
+	//    collection, then the same orphan-file rule.
+	const FString PackageName = FPackageName::ObjectPathToPackageName(AssetPath);
+	bool bRetried = false; FString RetryWay;
+	auto RemoveOrphanFile = [&]()
+	{
+		if (IFileManager::Get().FileExists(*BinaryFile) && !FindPackage(nullptr, *PackageName))
+		{
+			IFileManager::Get().Delete(*BinaryFile, false, true, true);
+			RetryWay = TEXT("fichier orphelin supprimé (paquet déjà déchargé)");
+		}
+	};
 	if (bHasProjectFile && IFileManager::Get().FileExists(*BinaryFile))
+	{
+		bRetried = true;
+		CollectGarbage(GARBAGE_COLLECTION_KEEPFLAGS);
+		if (FindPackage(nullptr, *PackageName))
+		{
+			TArray<FAssetData> ToDelete;
+			FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get().GetAssetsByPackageName(FName(*PackageName), ToDelete, true);
+			if (ToDelete.Num() > 0) { ObjectTools::DeleteAssets(ToDelete, false); RetryWay = TEXT("suppression du Content Browser"); }
+			CollectGarbage(GARBAGE_COLLECTION_KEEPFLAGS);
+		}
+		RemoveOrphanFile();
+	}
+	// What the asset registry says now, in both outcomes (rescan the file so it is not stale).
+	IAssetRegistry& Registry = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
+	if (bHasProjectFile) Registry.ScanFilesSynchronous({ BinaryFile }, true);
+	TArray<FAssetData> StillKnown;
+	Registry.GetAssetsByPackageName(FName(*PackageName), StillKnown, true);
+	const bool bFileLeft = bHasProjectFile && IFileManager::Get().FileExists(*BinaryFile);
+	auto RegistryState = MakeShared<FJsonObject>();
+	RegistryState->SetBoolField(TEXT("asset_known"), StillKnown.Num() > 0);
+	RegistryState->SetNumberField(TEXT("assets_in_package"), StillKnown.Num());
+	RegistryState->SetBoolField(TEXT("package_loaded"), FindPackage(nullptr, *PackageName) != nullptr);
+	RegistryState->SetBoolField(TEXT("file_present"), bFileLeft);
+	RegistryState->SetBoolField(TEXT("retried_after_garbage_collection"), bRetried);
+	if (!RetryWay.IsEmpty()) RegistryState->SetStringField(TEXT("second_attempt"), RetryWay);
+
+	if (bFileLeft || StillKnown.Num() > 0)
 	{
 		TSharedPtr<FJsonObject> Left = MakeShared<FJsonObject>();
 		Left->SetStringField(TEXT("asset_path"), AssetPath);
 		Left->SetBoolField(TEXT("deleted"), false);
-		Left->SetStringField(TEXT("file_still_present"), RelativeFile);
+		if (bFileLeft) Left->SetStringField(TEXT("file_still_present"), RelativeFile);
+		Left->SetObjectField(TEXT("asset_registry"), RegistryState);
 		FMCPToolResult R = FMCPToolResult::Error(FString::Printf(
-			TEXT("Unreal a accepté la suppression de %s, mais le fichier %s est toujours sur le disque (ressource encore utilisée, par exemple une carte ouverte récemment). Rien n'est supprimé : ouvrir une autre carte, relancer l'éditeur, puis réessayer."),
-			*AssetPath, *RelativeFile));
+			TEXT("Suppression de %s incomplète après un ramasse-miettes et une seconde tentative : %s. La ressource est encore utilisée (par exemple une carte ouverte récemment) : ouvrir une autre carte, relancer l'éditeur, puis réessayer."),
+			*AssetPath, bFileLeft ? *FString::Printf(TEXT("le fichier %s est toujours sur le disque"), *RelativeFile) : TEXT("le registre des ressources la connaît encore")));
 		R.Data = Left;
 		return R;
 	}
@@ -931,6 +978,7 @@ FMCPToolResult FMCPTool_Asset::ExecuteDeleteAsset(const TSharedRef<FJsonObject>&
 	Data->SetStringField(TEXT("asset_path"), AssetPath);
 	Data->SetBoolField(TEXT("deleted"), true);
 	Data->SetArrayField(TEXT("removed_text_files"), RemovedText);
+	Data->SetObjectField(TEXT("asset_registry"), RegistryState);
 	return FMCPToolResult::Success(FString::Printf(TEXT("Deleted asset: %s"), *AssetPath), Data);
 }
 
