@@ -1,0 +1,67 @@
+{
+    "schema":  "unrealclaude.game_scenario",
+    "name":  "carte-inexistante",
+    "map":  "/Game/Maps/CarteInexistante",
+    "steps":  [
+                  {
+                      "move":  {
+                                   "screen":  [
+                                                  400,
+                                                  300
+                                              ]
+                               }
+                  },
+                  {
+                      "click":  {
+                                    "world":  [
+                                                  0,
+                                                  0,
+                                                  0
+                                              ]
+                                }
+                  },
+                  {
+                      "wait":  0.3
+                  }
+              ],
+    "settle_seconds":  1,
+    "expect":  {
+                   "tag":  "UCInputPlaced",
+                   "count":  1
+               },
+    "captures":  [
+                     {
+                         "name":  "ecran",
+                         "screen":  true
+                     },
+                     {
+                         "name":  "dessus",
+                         "position":  [
+                                          0,
+                                          -900,
+                                          700
+                                      ],
+                         "target":  [
+                                        0,
+                                        0,
+                                        0
+                                    ],
+                         "fov":  60
+                     }
+                 ],
+    "width":  960,
+    "height":  540,
+    "tolerance":  {
+                      "changed_blocks_percent":  0.2
+                  },
+    "window":  [
+                   1280,
+                   720
+               ],
+    "comment":  "Carte absente du paquet : le jeu ne doit pas écrire de rapport valide.",
+    "bench":  {
+                  "seconds":  8,
+                  "runs":  3,
+                  "quality":  "epique"
+              }
+}

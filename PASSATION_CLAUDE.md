@@ -17,7 +17,10 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
   0/1/2, rapport toujours écrit. Le compagnon runtime écrit `machine` dans le détail de
   `UC.Capture` (paquet `jeu58` reconstruit). Attention : attendre `close` (pas `exit`) d’un
   processus lancé depuis Node, sinon Node peut rester bloqué à la sortie sous Windows.
-  Suite C++ : **300 tests attendus**.
+  Suite C++ : **300 tests attendus** (300/300 en 5.8.4 et en 5.7.4). Paquet 5.7.4 du lot :
+  `jeu57-lot18`. Scénarios cassés pour essai : `capture-uniforme.json` et
+  `carte-inexistante.json` (`Tests\VerificationGame\Scenarios`). La signature ne contient
+  pas la version du moteur.
 - **Lot 17** (docs/LOT17_RESULTATS.md) : `Scripts\RunGameScenario.ps1 -Scenario
   <json> -Executable <jeu.exe>` joue, vérifie (`expect`), capture, compare aux
   références (`CompareImages.mjs`, image des différences), mesure et tient

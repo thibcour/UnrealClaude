@@ -1,0 +1,76 @@
+{
+ "schema": "unrealclaude.game_scenario",
+ "name": "capture-uniforme",
+ "map": "/Game/Maps/InputTest",
+ "steps": [
+  {
+   "move": {
+    "screen": [
+     400,
+     300
+    ]
+   }
+  },
+  {
+   "click": {
+    "world": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "wait": 0.3
+  }
+ ],
+ "settle_seconds": 1,
+ "expect": {
+  "tag": "UCInputPlaced",
+  "count": 1
+ },
+ "captures": [
+  {
+   "name": "ecran",
+   "screen": true
+  },
+  {
+   "name": "sous-le-sol",
+   "position": [
+    0,
+    0,
+    -50000
+   ],
+   "target": [
+    0,
+    0,
+    -100000
+   ],
+   "fov": 1
+  },
+  {
+   "name": "ciel",
+   "position": [
+    0,
+    0,
+    50000
+   ],
+   "target": [
+    1,
+    0,
+    100000
+   ],
+   "fov": 1
+  }
+ ],
+ "width": 960,
+ "height": 540,
+ "tolerance": {
+  "changed_blocks_percent": 0.2
+ },
+ "window": [
+  1280,
+  720
+ ],
+ "comment": "Vues sans rien à voir (sous le sol vers le bas, ciel à la verticale, champ de 1 degré) : images uniformes attendues."
+}
