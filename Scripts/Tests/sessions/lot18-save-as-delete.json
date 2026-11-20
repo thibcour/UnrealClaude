@@ -1,0 +1,14 @@
+[
+ { "name": "ouvrir_reference", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Reference" } },
+ { "name": "enregistrer_sous_forme_objet", "tool": "unreal_open_level", "args": { "action": "save_as", "save_path": "/Game/Maps/Lot18Copie.Lot18Copie" }, "expect_contains": "\"current_map\":\"/Game/Maps/Lot18Copie\"", "keep": true },
+ { "name": "enregistrer_sous_meme_carte_casse", "tool": "unreal_open_level", "args": { "action": "save_as", "save_path": "/game/maps/lot18copie" }, "expect_contains": "same map as the one open", "keep": true },
+ { "name": "marqueur", "tool": "unreal_spawn_actor", "args": { "class": "/Script/Engine.PointLight", "name": "Lot18_Marqueur", "location": { "x": 0, "y": 0, "z": 300 } } },
+ { "name": "enregistrer_copie", "tool": "unreal_save_level", "args": {}, "expect_contains": "Lot18Copie" },
+ { "name": "rouvrir_reference", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Reference" } },
+ { "name": "reference_intacte", "tool": "unreal_get_level_actors", "args": { "name_filter": "Lot18_Marqueur" }, "expect_json": { "actors.length": 0 } },
+ { "name": "ouvrir_copie", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Lot18Copie" } },
+ { "name": "copie_modifiee", "tool": "unreal_get_level_actors", "args": { "name_filter": "Lot18_Marqueur" }, "expect_json": { "actors.length": 1 } },
+ { "name": "revenir_reference", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Reference" } },
+ { "name": "supprimer_copie", "tool": "unreal_ue", "args": { "domain": "asset", "operation": "delete", "params": { "asset_path": "/Game/Maps/Lot18Copie" } }, "expect_contains": "\"deleted\":true", "keep": true },
+ { "name": "copie_inconnue", "tool": "unreal_ue", "args": { "domain": "asset", "operation": "get_asset_info", "params": { "asset_path": "/Game/Maps/Lot18Copie" } }, "expect_error": true }
+]

@@ -1,0 +1,49 @@
+[
+    {
+        "name":  "scenario_invalide",
+        "tool":  "unreal_ue",
+        "args":  {
+                     "domain":  "gametest",
+                     "operation":  "scenario",
+                     "params":  {
+                                    "scenario":  "{{PREUVE}}\\casse.json",
+                                    "executable":  "{{JEU}}"
+                                }
+                 },
+        "expect_error":  true,
+        "expect_contains":  "\"exit_code\":2",
+        "keep":  true
+    },
+    {
+        "name":  "partie_en_echec",
+        "tool":  "unreal_ue",
+        "args":  {
+                     "domain":  "gametest",
+                     "operation":  "scenario",
+                     "params":  {
+                                    "scenario":  "{{PREUVE}}\\poser-ailleurs.json",
+                                    "executable":  "{{JEU}}",
+                                    "baseline_dir":  "{{PREUVE}}\\mcp-refs-vides",
+                                    "history_file":  "{{PREUVE}}\\mcp-refs-vides.jsonl",
+                                    "update_baseline":  true
+                                }
+                 },
+        "expect_error":  true,
+        "expect_contains":  "\"exit_code\":1",
+        "keep":  true
+    },
+    {
+        "name":  "passage_normal",
+        "tool":  "unreal_ue",
+        "args":  {
+                     "domain":  "gametest",
+                     "operation":  "scenario",
+                     "params":  {
+                                    "scenario":  "{{PREUVE}}\\poser-une-sphere.json",
+                                    "executable":  "{{JEU}}"
+                                }
+                 },
+        "expect_contains":  "\"exit_code\":0",
+        "keep":  true
+    }
+]
