@@ -298,3 +298,4 @@ UnrealClaude.Text.UnsavedBlueprint
 UnrealClaude.Verification.LogConcurrency
 UnrealClaude.Verification.LogCursorContract
 UnrealClaude.Verification.PlayWaitContract
+UnrealClaude.LevelPath.Normalize

@@ -1,6 +1,7 @@
 // Copyright Natali Caggiano. All Rights Reserved.
 
 #include "MCPTool_OpenLevel.h"
+#include "MCP/MCPLevelPaths.h"
 #include "UnrealClaudeModule.h"
 #include "FileHelpers.h"
 #include "Editor/UnrealEdEngine.h"
@@ -251,6 +252,11 @@ FMCPToolResult FMCPTool_OpenLevel::ExecuteSaveAs(const TSharedRef<FJsonObject>& 
 		return FMCPToolResult::Error(TEXT("No world currently loaded"));
 	}
 
+	// Lot 18: /Game/Maps/X.X, a trailing slash or spaces name the same package as /Game/Maps/X.
+	const FString RequestedPath = SavePath;
+	SavePath = UnrealClaudeLevelPath::PackageName(SavePath);
+	// Same package as the open map: keep its real spelling for the file name.
+	if (UnrealClaudeLevelPath::SamePackage(SavePath, World->GetOutermost()->GetName())) SavePath = World->GetOutermost()->GetName();
 	FString Filename = FPackageName::LongPackageNameToFilename(SavePath, FPackageName::GetMapPackageExtension());
 
 	bool bSaved = FEditorFileUtils::SaveMap(World, Filename);
@@ -266,7 +272,7 @@ FMCPToolResult FMCPTool_OpenLevel::ExecuteSaveAs(const TSharedRef<FJsonObject>& 
 	// on the copy: open it, and say which map is now open.
 	const FString OriginalPackage = World->GetOutermost()->GetName();
 	FString CurrentPackage = OriginalPackage;
-	if (OriginalPackage != SavePath)
+	if (!UnrealClaudeLevelPath::SamePackage(OriginalPackage, SavePath))
 	{
 		if (!FEditorFileUtils::LoadMap(Filename, false, true))
 		{
@@ -275,7 +281,7 @@ FMCPToolResult FMCPTool_OpenLevel::ExecuteSaveAs(const TSharedRef<FJsonObject>& 
 		}
 		UWorld* Now = GEditor->GetEditorWorldContext().World();
 		CurrentPackage = Now ? Now->GetOutermost()->GetName() : FString();
-		if (CurrentPackage != SavePath)
+		if (!UnrealClaudeLevelPath::SamePackage(CurrentPackage, SavePath))
 		{
 			return FMCPToolResult::Error(FString::Printf(
 				TEXT("Copie enregistrée dans '%s', mais l'éditeur est sur '%s' après ouverture."), *SavePath, *CurrentPackage));
@@ -286,13 +292,16 @@ FMCPToolResult FMCPTool_OpenLevel::ExecuteSaveAs(const TSharedRef<FJsonObject>& 
 	TSharedPtr<FJsonObject> ResultData = MakeShared<FJsonObject>();
 	ResultData->SetStringField(TEXT("action"), TEXT("save_as"));
 	ResultData->SetStringField(TEXT("save_path"), SavePath);
+	if (RequestedPath != SavePath) ResultData->SetStringField(TEXT("requested_path"), RequestedPath);
 	ResultData->SetStringField(TEXT("filename"), Filename);
 	ResultData->SetStringField(TEXT("mapName"), World->GetMapName());
 	ResultData->SetStringField(TEXT("original_map"), OriginalPackage);
 	ResultData->SetStringField(TEXT("current_map"), CurrentPackage);
 
 	return FMCPToolResult::Success(
-		FString::Printf(TEXT("Saved level to: %s (the editor now works on this copy; the original %s is unchanged)"), *SavePath, *OriginalPackage), ResultData);
+		UnrealClaudeLevelPath::SamePackage(OriginalPackage, SavePath)
+			? FString::Printf(TEXT("Saved level to: %s (same map as the one open)"), *OriginalPackage)
+			: FString::Printf(TEXT("Saved level to: %s (the editor now works on this copy; the original %s is unchanged)"), *SavePath, *OriginalPackage), ResultData);
 }
 
 FMCPToolResult FMCPTool_OpenLevel::ExecuteListTemplates()
