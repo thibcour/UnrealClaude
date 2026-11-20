@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 19 novembre 2026, lot 17 terminé : test du jeu empaqueté en une commande (`Scripts\RunGameScenario.ps1`), prouvé en 5.8.4 ; lot 16 terminé et revérifié en 5.7.4, 5.8.4 et 5.8.4 avec Epic (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
+**Point de reprise : 20 novembre 2026, lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,6 +9,15 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 18** (docs/LOT18_RESULTATS.md) : le lanceur est en Node dans le pont
+  (`game-scenario.js`) ; `RunGameScenario.ps1` et `Scripts\RunGameScenario.mjs` l’appellent,
+  le pont aussi (`unreal_ue {domain:"gametest", operation:"scenario"}`, `game-scenario-tool.js`).
+  Rien n’est créé ni accepté sur une partie ratée ; signature de machine par référence
+  (`<nom>.png.signature.json`, `signature` dans l’historique), `-AddMachineBaseline` ; codes
+  0/1/2, rapport toujours écrit. Le compagnon runtime écrit `machine` dans le détail de
+  `UC.Capture` (paquet `jeu58` reconstruit). Attention : attendre `close` (pas `exit`) d’un
+  processus lancé depuis Node, sinon Node peut rester bloqué à la sortie sous Windows.
+  Suite C++ : **300 tests attendus**.
 - **Lot 17** (docs/LOT17_RESULTATS.md) : `Scripts\RunGameScenario.ps1 -Scenario
   <json> -Executable <jeu.exe>` joue, vérifie (`expect`), capture, compare aux
   références (`CompareImages.mjs`, image des différences), mesure et tient

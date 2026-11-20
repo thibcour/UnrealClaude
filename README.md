@@ -103,8 +103,28 @@ commande joue, vérifie, capture, compare et mesure, puis donne un verdict :
 Sortie : `rapport.json`, `resume.txt` en français, code 0 seulement si tout va
 bien ; sinon chaque problème est nommé. La fenêtre du jeu est fixe (1280 × 720 par
 défaut, `window` dans le scénario) pour que deux passages donnent la même image.
-Le pont MCP ne lance pas ce script (il faudrait contourner la politique
-d’exécution de PowerShell). Détails et preuves : [résultats du lot 17](docs/LOT17_RESULTATS.md).
+Le pont MCP ne lance pas de script PowerShell (il faudrait contourner la politique
+d’exécution) ; depuis le lot 18 il lance le même test en Node (ci-dessous). Détails et
+preuves : [résultats du lot 17](docs/LOT17_RESULTATS.md).
+
+#### Lot 18 : plus sûr, et lançable par le pont MCP
+
+- **Rien n’est appris d’un passage raté** : si la partie échoue (résultat attendu manqué,
+  capture uniforme, pas de rapport), aucune image de référence n’est créée ni modifiée,
+  le jeu n’est pas mesuré, et `-UpdateBaseline` / `-AcceptPerformance` sont refusés avec un
+  message clair. La première mesure ne devient la référence que si tout le passage réussit.
+- **Références par machine** : chaque référence porte la signature de la machine (carte
+  graphique, pilote, RHI, qualité, taille). Celle d’une autre machine donne « référence
+  d’une autre machine » au lieu de « différente » ou « plus lent » ; `-AddMachineBaseline`
+  crée celles de cette machine (`<références>\machines\<clé>\`).
+- **Toujours un rapport** : `rapport.json`, `resume.txt` et `GAME_SCENARIO_REPORT=` sont
+  écrits dans tous les cas ; code **0** réussi, **1** test en échec, **2** scénario,
+  exécutable ou outil invalide. Un champ inconnu du scénario donne un avertissement.
+- **Sans PowerShell** : `node Scripts\RunGameScenario.mjs --scenario … --executable …`
+  (mêmes options), ou depuis Claude par le pont MCP :
+  `unreal_ue {domain:"gametest", operation:"scenario", params:{scenario, executable}}`
+  (éditeur ouvert ou non ; seul un jeu Unreal empaqueté est lancé). `RunGameScenario.ps1`
+  appelle ce même code. Détails : [résultats du lot 18](docs/LOT18_RESULTATS.md).
 
 ### Avec le serveur MCP d’Epic (Unreal 5.8) : lequel utiliser pour quoi
 
