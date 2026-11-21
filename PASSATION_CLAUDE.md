@@ -358,6 +358,47 @@ Les chemins Private ci-dessous sont sous UnrealClaude/Source/UnrealClaude.
 
 ## 8. Prochaine étape exacte recommandée
 
+**État au 21 novembre 2026 : lots 0 à 19 faits, vérifiés et publiés** (plugin
+`thibcour/UnrealClaude` 1c6b690, pont `thibcour/ue5-mcp-bridge` 1e620b7). Il n'y a pas
+de lot 20 demandé. La suite est le **premier vrai usage** : le prototype « grande cité »
+de Hellas (tâche U0.1 du plan Unreal), mené par Claude dans l'application de bureau.
+
+1. **Brancher Claude Code dans l'application de bureau** (onglet Code) sur le projet
+   Unreal choisi pour U0.1. Suivre la section en tête de docs/BRANCHER_CLAUDE_CODE.md :
+   - `.mcp.json` à la racine du projet, écrit par
+     `Scripts\Install-IntoProject.ps1 -Project <.uproject> -Engine 5.8 [-WithEpicMcp]` ;
+   - le dossier de la session est celui du `.uproject` ;
+   - approuver `unreal` (et `unreal-epic`) ;
+   - `Scripts\Doctor.ps1 -Project <.uproject>` doit dire « Tout est prêt ».
+   Avec Epic : statistiques coupées par défaut ; ajouter `-BlockEpicPython` si l'outil
+   Python d'Epic (sans confirmation) ne doit pas servir.
+2. **Premier essai réel depuis l'application** (jamais fait par moi) : demander
+   `unreal_status`, puis jouer le scénario prêt
+   `lot0-validation\lot19\pret-pour-claude\poser-une-sphere.json` sur
+   `C:\Users\thiba\Game\UnrealClaudeBuilds\jeu58\Windows\UCVerificationGame.exe`
+   (phrase exacte dans le guide). Attendu : `VERDICT : RÉUSSI`, `exit_code 0`, 40 à 60 s.
+   À noter dans le compte rendu de U0.1 :
+   - si les outils apparaissent quand l'éditeur s'ouvre après l'application (`list_changed`) ;
+   - si les signes de progression arrivent ;
+   - à quoi ressemble l'écran d'approbation.
+3. **Ensuite, U0.1 lui-même** : construire et éditer avec les outils (les nôtres, et ceux
+   d'Epic en 5.8), puis vérifier à chaque étape :
+   - `gametest` : partie, captures comparées, mesure ;
+   - `package size` : taille et budget du paquet ;
+   - `build compile` : C++, même éditeur fermé.
+   Un défaut trouvé devient un lot du fork, avec les mêmes règles (section 2) : essai
+   réel 5.8.4, compilation 5.7.4, suites C++ et pont vertes, compte rendu
+   `docs/LOTnn_RESULTATS.md`, passation à jour.
+
+Restes connus, non bloquants : vraie seconde machine pour les références par machine
+(seulement simulée) ; gel d'un jeu Shipping impossible (`debug softlock` absent) ;
+signature de machine sans version du moteur (voir section 11).
+
+---
+
+**Ancienne feuille de route (lots 6 à 11) : tout ce qui suit est FAIT.** Conservé
+pour l'historique ; ne pas le suivre.
+
 > **Mise à jour du 17 novembre 2026 (session Claude Code) — étapes 1 à 4 du lot 6 faites.**
 > Suite MCP `-Suite Asset` : **10/10 réussis** (preuve
 > `PREUVES/mcp-asset-57/mcp-editor-063c393946d44c98b536e847e4e8a4a0`). Périmètre
@@ -596,6 +637,58 @@ blocage. Le présent checkpoint et PROGRESSION décrivent l'état courant.
   Les cellulesWorldPartition non chargées et données natives/bulk ne sont pas
   magiquement sérialisées en source textuelle complète.
 
-**Point de reprise net : aucun code supplémentaire de lot6 n'a été écrit pendant
-cette passation. Le prochain travail est la suite MCP d'assets/niveaux, puis la
-construction/scénarios/imports/diagnostics et le portage final.**
+### Pièges trouvés aux lots 17 à 19
+
+- **Node sous Windows** : continuer sur l'événement `close` d'un processus enfant, pas
+  sur `exit`, et ne pas appeler `process.exit` (utiliser `process.exitCode`). Sinon Node
+  reste parfois bloqué à la sortie après avoir tout écrit (1 fois sur 3, lot 18).
+- **PowerShell ne distingue pas les majuscules dans les noms de variables** : `$s` et `$S`
+  sont la même variable (une preuve du lot 18 s'est écrasée ainsi).
+- **PowerShell 5.1** : un script contenant du français doit être en UTF-8 **avec BOM**.
+  Une apostrophe typographique (’) dans une chaîne entre `'…'` casse l'analyse : éditer
+  ces fichiers avec un outil d'édition, pas par remplacement en PowerShell.
+- **`save_as` (lot 17)** restait sur la carte d'origine : la copie doit être rechargée
+  (`LoadMap`). Les noms de paquet sont comparés après normalisation (`/Game/X`,
+  `/Game/X.X`, majuscules), voir `MCPLevelPaths.h`.
+- **`asset delete` en 5.8.4** : juste après l'ouverture d'une carte, le fichier peut
+  rester. D'où le ramasse-miettes, puis la seconde tentative (`ObjectTools::DeleteAssets`,
+  ou suppression du fichier orphelin si le paquet est déchargé). Toujours lire
+  `asset_registry` dans la réponse.
+- **Un jeu qui quitte avec le code 0 n'a pas forcément réussi** : une carte inexistante
+  fait quitter le jeu en 0 sans rapport. Le lanceur exige le rapport du jeu.
+- **Capture uniforme** : seuil d'écart de luminance 3. Une vue collée au sol donnait
+  3,05 (non uniforme) ; une vue sous le sol, 2,02.
+- **Signature de machine** : carte, pilote, RHI, qualité, fenêtre, mais **pas la version
+  du moteur**. Les jeux 5.7.4 et 5.8.4 ont la même signature : garder un dossier de
+  références par scénario et par moteur.
+- **Gel volontaire du jeu** : `-ExecCmds=debug softlock` (fil principal bloqué, journal
+  « Hanging the current thread »). Absent des versions Shipping. Après `taskkill /T /F`,
+  le processus arrêté peut rester visible quelques secondes.
+- **Liste d'outils** : un client démarré avant l'éditeur ne voyait que 2 outils jusqu'au
+  lot 19. Désormais `tools.listChanged` est déclaré, et la notification part de la
+  veille de connexion (`tool-list-watch.js`). L'état « vu » ne se note que lors d'un
+  `tools/list`, jamais pendant un appel. Sinon le client garderait une liste périmée.
+- **Délais de Claude Code** (code.claude.com/docs/en/mcp) : le délai total par défaut est
+  d'environ 28 h (`MCP_TOOL_TIMEOUT`). Mais un appel stdio sans réponse **ni
+  progression** est coupé au bout de 30 min (`CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`).
+  Au-delà de 2 min, l'appel passe en tâche de fond.
+- **Serveur d'Epic** :
+  - `ModelContextProtocol.EnableAnalytics` est une variable de console déclarée tard.
+    Le journal dit « deferred - dummy variable created », mais la valeur du `.ini`
+    s'applique bien (lu `false` par `SearchCVars`) ;
+  - l'outil Python se masque par `+BlockedNames=ProgrammaticToolset` dans
+    `[/Script/ToolsetRegistry.ToolsetRegistrySettings]` de
+    `DefaultEditorPerProjectUserSettings.ini`. Ajouter une ligne, sans remplacer les
+    autres `+BlockedNames`.
+- **Sous-module du pont** : dans le worktree, `UnrealClaude/Resources/mcp-bridge` n'est
+  pas un dépôt Git. Publier en copiant les fichiers dans le clone
+  `scratchpad\bridge-publish` (branche `unrealclaude-fork`, `git push fork
+  unrealclaude-fork:main`), puis mettre à jour le lien
+  (`git update-index --cacheinfo 160000,<sha>,UnrealClaude/Resources/mcp-bridge`). Ce
+  clone est temporaire : il peut disparaître (dossier scratchpad).
+- **Ne jamais afficher un `.ini` de projet en entier** : `DefaultEngine.ini` peut contenir
+  un `SecurityToken` (serveur de fichiers Android, vu au lot 19). Chercher seulement les
+  clés utiles.
+
+**Point de reprise net (21 novembre 2026) : lots 0 à 19 faits et publiés. Le prochain
+travail est le premier vrai usage (U0.1 de Hellas, section 8).**
