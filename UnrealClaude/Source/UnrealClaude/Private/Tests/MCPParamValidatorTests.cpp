@@ -321,6 +321,45 @@ void FMCPParamValidatorSpec::Define()
 		});
 	});
 
+	// Lot 21: read-only asset paths (material parents, assigned materials).
+	Describe(TEXT("ValidateReadableAssetPath"), [this]()
+	{
+		It("accepts engine content", [this]()
+		{
+			FString Error;
+			TestTrue(TEXT("/Engine/BasicShapes/BasicShapeMaterial"),
+				FMCPParamValidator::ValidateReadableAssetPath(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"), Error));
+		});
+
+		It("accepts /Game/ paths", [this]()
+		{
+			FString Error;
+			TestTrue(TEXT("/Game/Materials/M_Base"),
+				FMCPParamValidator::ValidateReadableAssetPath(TEXT("/Game/Materials/M_Base"), Error));
+		});
+
+		It("blocks /Script/ paths", [this]()
+		{
+			FString Error;
+			TestFalse(TEXT("/Script/Engine.Material"),
+				FMCPParamValidator::ValidateReadableAssetPath(TEXT("/Script/Engine.Material"), Error));
+		});
+
+		It("blocks path traversal via '..'", [this]()
+		{
+			FString Error;
+			TestFalse(TEXT("/Game/../../Secret"),
+				FMCPParamValidator::ValidateReadableAssetPath(TEXT("/Game/../../Secret"), Error));
+		});
+
+		It("keeps the write check unchanged for engine content", [this]()
+		{
+			FString Error;
+			TestFalse(TEXT("write check still blocks /Engine/"),
+				FMCPParamValidator::ValidateBlueprintPath(TEXT("/Engine/BasicShapes/BasicShapeMaterial"), Error));
+		});
+	});
+
 	Describe(TEXT("ValidatePropertyPath"), [this]()
 	{
 		Describe(TEXT("accepts"), [this]()

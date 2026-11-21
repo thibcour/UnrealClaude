@@ -84,6 +84,15 @@ public:
 	static bool ValidateBlueprintPath(const FString& BlueprintPath, FString& OutError);
 
 	/**
+	 * Lot 21: validate an asset path that is only READ (e.g. the parent of a new material
+	 * instance, or a material assigned to a project actor). Unlike ValidateBlueprintPath,
+	 * engine content (/Engine/...) is accepted, since nothing is written there.
+	 * /Script/ (classes, not assets), path traversal and dangerous characters stay rejected.
+	 * Never use it for a path that is created, modified or saved.
+	 */
+	static bool ValidateReadableAssetPath(const FString& AssetPath, FString& OutError);
+
+	/**
 	 * Validate a Blueprint variable name
 	 * Must start with letter/underscore, contain only alphanumeric/underscore
 	 * @param VariableName The variable name to validate

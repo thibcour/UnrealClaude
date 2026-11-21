@@ -1,0 +1,93 @@
+[
+ { "name": "outils", "tool": "#list_tools" },
+ {
+  "name": "sphere",
+  "tool": "unreal_spawn_actor",
+  "args": { "class": "/Script/Engine.StaticMeshActor", "name": "Lot21_Sphere", "mesh": "/Engine/BasicShapes/Sphere.Sphere", "location": { "x": 0, "y": 600, "z": 100 } },
+  "expect_contains": "Lot21_Sphere"
+ },
+ {
+  "name": "info_materiau_moteur",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "get_material_info", "params": { "material_path": "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial" } },
+  "expect_contains": "BasicShapeMaterial",
+  "keep": true
+ },
+ {
+  "name": "instance_parent_moteur",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "create_material_instance", "params": {
+   "asset_name": "MI_Lot21Rouge",
+   "parent_material": "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial",
+   "package_path": "/Game/McpVerification/",
+   "parameters": { "vectors": { "Color": { "r": 0.8, "g": 0.02, "b": 0.02 } } } } },
+  "expect_contains": "/Game/McpVerification/MI_Lot21Rouge",
+  "keep": true
+ },
+ {
+  "name": "info_instance",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "get_material_info", "params": { "material_path": "/Game/McpVerification/MI_Lot21Rouge.MI_Lot21Rouge" } },
+  "expect_contains": "BasicShapeMaterial",
+  "keep": true
+ },
+ {
+  "name": "poser_instance",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "set_actor_material", "params": { "actor_name": "Lot21_Sphere", "material_path": "/Game/McpVerification/MI_Lot21Rouge.MI_Lot21Rouge" } },
+  "expect_contains": "MI_Lot21Rouge"
+ },
+ {
+  "name": "poser_materiau_moteur",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "set_actor_material", "params": { "actor_name": "Lot21_Sphere", "material_path": "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial" } },
+  "expect_contains": "WorldGridMaterial"
+ },
+ {
+  "name": "refus_ecrire_dans_moteur",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "create_material_instance", "params": {
+   "asset_name": "MI_Lot21Interdit",
+   "parent_material": "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial",
+   "package_path": "/Engine/Lot21/" } },
+  "expect_error": true,
+  "expect_contains": "Cannot access engine"
+ },
+ {
+  "name": "refus_modifier_materiau_moteur",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "set_material_parameters", "params": {
+   "material_path": "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial",
+   "parameters": { "vectors": { "Color": { "r": 1, "g": 0, "b": 0 } } } } },
+  "expect_error": true,
+  "expect_contains": "Cannot access engine"
+ },
+ {
+  "name": "refus_parent_script",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "create_material_instance", "params": {
+   "asset_name": "MI_Lot21Script",
+   "parent_material": "/Script/Engine.Material",
+   "package_path": "/Game/McpVerification/" } },
+  "expect_error": true,
+  "expect_contains": "class, not an asset"
+ },
+ {
+  "name": "refus_remontee",
+  "tool": "unreal_ue",
+  "args": { "domain": "material", "operation": "get_material_info", "params": { "material_path": "/Game/../../Secret" } },
+  "expect_error": true,
+  "expect_contains": "traversal"
+ },
+ {
+  "name": "nettoyage_acteur",
+  "tool": "unreal_delete_actors",
+  "args": { "actor_names": ["Lot21_Sphere"] }
+ },
+ {
+  "name": "nettoyage_instance",
+  "tool": "unreal_ue",
+  "args": { "domain": "asset", "operation": "delete", "params": { "asset_path": "/Game/McpVerification/MI_Lot21Rouge" } },
+  "keep": true
+ }
+]

@@ -118,7 +118,9 @@ FMCPToolResult FMCPTool_Material::ExecuteCreateMaterialInstance(const TSharedRef
 		return Error.GetValue();
 	}
 
-	if (!ValidateBlueprintPathParam(ParentMaterialPath, Error))
+	// Lot 21: the parent is only read; engine materials (/Engine/...) are valid parents.
+	// The new instance's package_path below keeps the write check.
+	if (!ValidateReadableAssetPathParam(ParentMaterialPath, Error))
 	{
 		return Error.GetValue();
 	}
@@ -290,7 +292,8 @@ FMCPToolResult FMCPTool_Material::ExecuteSetSkeletalMeshMaterial(const TSharedRe
 	{
 		return Error.GetValue();
 	}
-	if (!ValidateBlueprintPathParam(MaterialPath, Error))
+	// Lot 21: the material is only read (assigned to the project's mesh, which keeps the write check).
+	if (!ValidateReadableAssetPathParam(MaterialPath, Error))
 	{
 		return Error.GetValue();
 	}
@@ -360,7 +363,8 @@ FMCPToolResult FMCPTool_Material::ExecuteSetActorMaterial(const TSharedRef<FJson
 	{
 		return Error.GetValue();
 	}
-	if (!ValidateBlueprintPathParam(MaterialPath, Error))
+	// Lot 21: the material is only read; SetMaterial overrides the actor, never the asset.
+	if (!ValidateReadableAssetPathParam(MaterialPath, Error))
 	{
 		return Error.GetValue();
 	}
@@ -459,7 +463,8 @@ FMCPToolResult FMCPTool_Material::ExecuteGetMaterialInfo(const TSharedRef<FJsonO
 	}
 
 	TOptional<FMCPToolResult> Error;
-	if (!ValidateBlueprintPathParam(AssetPath, Error))
+	// Lot 21: read-only operation; engine materials can be inspected.
+	if (!ValidateReadableAssetPathParam(AssetPath, Error))
 	{
 		return WithWarnings(Error.GetValue());
 	}

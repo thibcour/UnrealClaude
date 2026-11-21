@@ -1,4 +1,4 @@
-# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 299 names; lot 16 adds Input.StepValidation and Scene.FormatValidation; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter). One per line; lines starting with # are ignored.
+# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 299 names; lot 16 adds Input.StepValidation and Scene.FormatValidation; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter; lot 21 adds the 5 ValidateReadableAssetPath cases, 305 in all). One per line; lines starting with # are ignored.
 UnrealClaude.Blueprint.BatchPrevalidation
 UnrealClaude.Blueprint.EmptyAndReadonlyDefaults
 UnrealClaude.Blueprint.FailedBatchRestoresSource
@@ -70,6 +70,11 @@ UnrealClaude.MCP.ParamValidator.ValidateBlueprintPath.accepts /Game/ paths
 UnrealClaude.MCP.ParamValidator.ValidateBlueprintPath.blocks /Engine/ paths
 UnrealClaude.MCP.ParamValidator.ValidateBlueprintPath.blocks /Script/ paths
 UnrealClaude.MCP.ParamValidator.ValidateBlueprintPath.blocks path traversal via '..'
+UnrealClaude.MCP.ParamValidator.ValidateReadableAssetPath.accepts engine content
+UnrealClaude.MCP.ParamValidator.ValidateReadableAssetPath.accepts /Game/ paths
+UnrealClaude.MCP.ParamValidator.ValidateReadableAssetPath.blocks /Script/ paths
+UnrealClaude.MCP.ParamValidator.ValidateReadableAssetPath.blocks path traversal via '..'
+UnrealClaude.MCP.ParamValidator.ValidateReadableAssetPath.keeps the write check unchanged for engine content
 UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.accepts a leading underscore
 UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.accepts a simple identifier
 UnrealClaude.MCP.ParamValidator.ValidateBlueprintVariableName.accepts trailing digits

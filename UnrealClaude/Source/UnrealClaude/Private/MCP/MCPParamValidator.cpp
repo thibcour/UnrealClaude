@@ -295,6 +295,45 @@ bool FMCPParamValidator::ValidateBlueprintPath(const FString& BlueprintPath, FSt
 	return true;
 }
 
+bool FMCPParamValidator::ValidateReadableAssetPath(const FString& AssetPath, FString& OutError)
+{
+	if (AssetPath.IsEmpty())
+	{
+		OutError = TEXT("Asset path cannot be empty");
+		return false;
+	}
+
+	if (AssetPath.Len() > 512)
+	{
+		OutError = TEXT("Asset path exceeds maximum length of 512 characters");
+		return false;
+	}
+
+	if (AssetPath.StartsWith(TEXT("/Script/")))
+	{
+		OutError = TEXT("A /Script/ path is a class, not an asset; give an asset path such as /Engine/BasicShapes/BasicShapeMaterial or /Game/...");
+		return false;
+	}
+
+	if (AssetPath.Contains(TEXT("..")))
+	{
+		OutError = TEXT("Asset path cannot contain path traversal sequences");
+		return false;
+	}
+
+	int32 FoundIndex;
+	for (const TCHAR* c = DangerousChars; *c; ++c)
+	{
+		if (AssetPath.FindChar(*c, FoundIndex))
+		{
+			OutError = FString::Printf(TEXT("Asset path contains invalid character: '%c'"), *c);
+			return false;
+		}
+	}
+
+	return true;
+}
+
 bool FMCPParamValidator::ValidateBlueprintVariableName(const FString& VariableName, FString& OutError)
 {
 	if (VariableName.IsEmpty())

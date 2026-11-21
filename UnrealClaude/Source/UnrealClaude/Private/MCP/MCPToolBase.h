@@ -462,6 +462,12 @@ protected:
 		return ValidateParam(BlueprintPath, FMCPParamValidator::ValidateBlueprintPath, OutError);
 	}
 
+	/** Lot 21: path that is only read (engine content allowed). See FMCPParamValidator::ValidateReadableAssetPath. */
+	bool ValidateReadableAssetPathParam(const FString& AssetPath, TOptional<FMCPToolResult>& OutError) const
+	{
+		return ValidateParam(AssetPath, FMCPParamValidator::ValidateReadableAssetPath, OutError);
+	}
+
 	// ===== Class Loading Helpers =====
 
 	/**
