@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 21 novembre 2026, lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
+**Point de reprise : 21 novembre 2026, lot 20 terminé : premier usage réel depuis l'application Claude. Paquets `final58`/`final57` reconstruits (ils dataient du lot 16) ; projet U0.1 `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite` installé ; scénario sphère réussi depuis l'application ; liste d'outils suivie à l'ouverture de l'éditeur (docs/LOT20_RESULTATS.md). Lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,6 +9,23 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 20** (docs/LOT20_RESULTATS.md) :
+  - **Paquets** : `final58` et `final57`, que copie `Install-IntoProject.ps1`, dataient du
+    lot 16. Ils sont reconstruits depuis 3f5f463, et les anciens gardés (`*-avant-lot20`).
+    **Après tout changement du C++ ou du pont, reconstruire ces paquets**
+    (`Scripts\BuildPlugin.ps1`, dossier neuf, puis renommer).
+  - **Modèle** : `Templates/ProjetJeu/CLAUDE.md` est enfin publié (exception au `.gitignore`).
+  - **Projet U0.1** : `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite\U01GrandeCite.uproject`
+    (5.8.4, sans C++, hors du dépôt Hellas, Epic avec Python masqué). Doctor : « Tout est
+    prêt. ». L'éditeur PID 33040 a été laissé ouvert à la fin du lot.
+  - **Essai depuis l'application, vérifié** :
+    - 3 outils éditeur fermé ;
+    - scénario sphère `RÉUSSI`, code 0, 51 s ;
+    - 3 → 29 outils seuls à l'ouverture de l'éditeur.
+
+    **Non observés** : écran d'approbation, progression affichée. L'application garde les
+    anciennes descriptions des outils déjà chargés, et `unreal-epic` ne se reconnecte
+    pas seul.
 - **Lot 19** (docs/LOT19_RESULTATS.md) :
   - **Liste d'outils :** le pont déclare `tools.listChanged` et envoie
     `notifications/tools/list_changed` une fois quand l'éditeur apparaît, une fois quand il
@@ -358,6 +375,12 @@ Les chemins Private ci-dessous sont sous UnrealClaude/Source/UnrealClaude.
 
 ## 8. Prochaine étape exacte recommandée
 
+**Mise à jour lot 20 : les étapes 1 et 2 ci-dessous sont faites** (docs/LOT20_RESULTATS.md).
+Projet U0.1 : `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite`. Ouvrir une session de
+l'application **directement dans ce dossier**, de préférence éditeur déjà ouvert (sinon
+`/mcp` pour `unreal-epic`). La suite est l'étape 3 (U0.1 lui-même). Avant de toucher
+au dépôt Hellas (tickets, `plan_unreal.md`), demander ce qui est autorisé.
+
 **État au 21 novembre 2026 : lots 0 à 19 faits, vérifiés et publiés** (plugin
 `thibcour/UnrealClaude` 1c6b690, pont `thibcour/ue5-mcp-bridge` 1e620b7). Il n'y a pas
 de lot 20 demandé. La suite est le **premier vrai usage** : le prototype « grande cité »
@@ -690,5 +713,21 @@ blocage. Le présent checkpoint et PROGRESSION décrivent l'état courant.
   un `SecurityToken` (serveur de fichiers Android, vu au lot 19). Chercher seulement les
   clés utiles.
 
-**Point de reprise net (21 novembre 2026) : lots 0 à 19 faits et publiés. Le prochain
-travail est le premier vrai usage (U0.1 de Hellas, section 8).**
+### Pièges trouvés au lot 20
+
+- **Paquets compilés oubliés** : `Install-IntoProject.ps1` copie `final58`/`final57`, pas
+  le dépôt. Un lot qui change le C++ ou le pont doit les reconstruire, sinon les
+  nouveaux projets reçoivent l'ancien plugin. Contrôle rapide : présence de
+  `Resources\mcp-bridge\tool-list-watch.js` dans le paquet.
+- **`.gitignore` amont** : la règle `CLAUDE.md` exclut tous les fichiers de ce nom. Le
+  modèle a besoin de l'exception `!Templates/ProjetJeu/CLAUDE.md`.
+- **Application de bureau** :
+  - une session dans un worktree ne peut pas changer de dossier ;
+  - après `list_changed`, les outils déjà chargés gardent leur ancienne description
+    (le pont renvoie la bonne) ;
+  - le serveur http d'Epic ne se reconnecte pas seul.
+- **Fermer un éditeur neuf** : `taskkill /T` sans `/F` ne suffit pas (il attend une
+  réponse). Pour son propre PID seulement, et sans travail à garder : `/T /F`.
+
+**Point de reprise net (21 novembre 2026) : lots 0 à 20 faits. Le prochain travail est
+U0.1 lui-même (section 8, étape 3), dans le projet `HellasUnreal\U01-GrandeCite`.**

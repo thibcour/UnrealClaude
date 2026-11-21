@@ -42,6 +42,15 @@ terminal.
    - `/mcp` (dans le terminal, et dans l'application si elle le propose) montre l'état
      de chaque serveur et son nombre d'outils ;
    - `Scripts\Doctor.ps1 -Project <votre .uproject>` vérifie tout, ligne par ligne.
+5. **Constaté à l'essai réel (lot 20, docs/LOT20_RESULTATS.md)** :
+   - éditeur ouvert après l'application : la liste `unreal` passe seule de 3 à
+     29 outils. Mais l'application garde les **anciennes descriptions** de
+     `unreal_status` et de `unreal_ue` (« éditeur fermé »). Les appels marchent quand même.
+     `unreal_status` et `unreal_get_ue_context {tool:"ue"}` disent l'état réel ;
+   - `unreal-epic` (serveur http d'Epic) **ne se reconnecte pas seul**. Ouvrir l'éditeur
+     **avant** la session, ou relancer la connexion avec `/mcp` ;
+   - une session ouverte dans un worktree ne peut pas être déplacée vers le dossier du
+     projet : ouvrir une session directement dans ce dossier.
 
 ### Durée des appels longs (scénario de jeu)
 
