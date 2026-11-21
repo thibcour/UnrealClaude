@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 21 novembre 2026, lot 20 terminé : premier usage réel depuis l'application Claude. Paquets `final58`/`final57` reconstruits (ils dataient du lot 16) ; projet U0.1 `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite` installé ; scénario sphère réussi depuis l'application ; liste d'outils suivie à l'ouverture de l'éditeur (docs/LOT20_RESULTATS.md). Lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
+**Point de reprise : 21 novembre 2026, lot 21 terminé : les matériaux du moteur sont acceptés quand ils sont seulement lus (parent d'instance, matériau posé, info). Suite C++ : 305 tests attendus (docs/LOT21_RESULTATS.md). Lot 20 terminé : premier usage réel depuis l'application Claude. Paquets `final58`/`final57` reconstruits (ils dataient du lot 16) ; projet U0.1 `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite` installé ; scénario sphère réussi depuis l'application ; liste d'outils suivie à l'ouverture de l'éditeur (docs/LOT20_RESULTATS.md). Lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,6 +9,13 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 21** (docs/LOT21_RESULTATS.md) :
+  - `FMCPParamValidator::ValidateReadableAssetPath` (accepte `/Engine/`, refuse
+    `/Script/`, `..` et les caractères dangereux), à n'employer **que pour un chemin lu**.
+  - Il est appliqué à 4 endroits de `MCPTool_Material.cpp` : le parent, les deux poses de
+    matériau, et l'info. Les chemins écrits gardent `ValidateBlueprintPath`.
+  - Preuves : MCP 13/13 en 5.8.4 ; C++ **305/305** ; compilation 5.7.4 ; pont 325 ;
+    paquets `final58`/`final57` reconstruits. Plugin du projet U0.1 mis à jour.
 - **Lot 20** (docs/LOT20_RESULTATS.md) :
   - **Paquets** : `final58` et `final57`, que copie `Install-IntoProject.ps1`, dataient du
     lot 16. Ils sont reconstruits depuis 3f5f463, et les anciens gardés (`*-avant-lot20`).
@@ -729,5 +736,13 @@ blocage. Le présent checkpoint et PROGRESSION décrivent l'état courant.
 - **Fermer un éditeur neuf** : `taskkill /T` sans `/F` ne suffit pas (il attend une
   réponse). Pour son propre PID seulement, et sans travail à garder : `/T /F`.
 
-**Point de reprise net (21 novembre 2026) : lots 0 à 20 faits. Le prochain travail est
+### Piège trouvé au lot 21
+
+- **`ValidateBlueprintPath` sert de contrôle d'écriture partout**, même pour des
+  matériaux ou des dossiers. Avant de l'appliquer à un chemin qu'on ne fait que lire
+  (un parent, une référence, une inspection), utiliser `ValidateReadableAssetPath`.
+- Le pont du worktree n'a pas de `node_modules`. Pour une session MCP ou Vitest,
+  prendre le pont d'un projet installé de même version (`-BridgeDirectory`).
+
+**Point de reprise net (21 novembre 2026) : lots 0 à 21 faits. Le prochain travail est
 U0.1 lui-même (section 8, étape 3), dans le projet `HellasUnreal\U01-GrandeCite`.**
