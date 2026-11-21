@@ -32,13 +32,19 @@ param(
     # Lot 16 : serveur MCP d'Epic en plus du nôtre (Unreal 5.8 seulement).
     [switch]$WithEpicMcp,
     [ValidateRange(1024, 65535)][int]$Port = 3000,
-    [ValidateRange(1024, 65535)][int]$EpicPort = 8000
+    [ValidateRange(1024, 65535)][int]$EpicPort = 8000,
+    # Lot 19 : avec -WithEpicMcp, les statistiques d'usage d'Epic sont coupées par défaut ;
+    # -KeepEpicAnalytics les laisse comme Epic les livre (actives).
+    [switch]$KeepEpicAnalytics,
+    # Lot 19 : masque l'outil Python d'Epic (execute_tool_script, sans confirmation).
+    [switch]$BlockEpicPython
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'Prerequisites.psm1') -Force
 $utf8 = New-Object Text.UTF8Encoding($false)
-function Say([string]$Status, [string]$Text) { Write-Output ('[{0}] {1}' -f $Status, $Text) }
+$script:Report = New-Object Collections.Generic.List[string]
+function Say([string]$Status, [string]$Text) { $l = '[{0}] {1}' -f $Status, $Text; $script:Report.Add($l); Write-Output $l }
 # Sets keys in one section of an .ini file (created if missing); other lines are kept.
 function Set-IniValues([string]$File, [string]$Section, [hashtable]$Values) {
     $lines = New-Object Collections.Generic.List[string]
@@ -55,6 +61,31 @@ function Set-IniValues([string]$File, [string]$Section, [hashtable]$Values) {
         if (-not $done) { $lines.Insert($end, $line); $end++ }
     }
     [IO.File]::WriteAllLines($File, $lines, $utf8)
+}
+# Lot 19 : ajoute une ligne à la fin d'une section (créée au besoin) ; rien d'autre ne change.
+function Add-IniLine([string]$File, [string]$Section, [string]$Line) {
+    $lines = New-Object Collections.Generic.List[string]
+    if (Test-Path -LiteralPath $File) {
+        Copy-Item -LiteralPath $File -Destination ($File + '.avant-unrealclaude') -Force
+        foreach ($l in [IO.File]::ReadAllLines($File)) { $lines.Add($l) }
+    } else { New-Item -ItemType Directory -Force -Path (Split-Path -Parent $File) | Out-Null }
+    $start = $lines.IndexOf('[' + $Section + ']')
+    if ($start -lt 0) { if ($lines.Count -and $lines[$lines.Count - 1].Trim()) { $lines.Add('') }; $lines.Add('[' + $Section + ']'); $start = $lines.Count - 1 }
+    $end = $start + 1; while ($end -lt $lines.Count -and -not $lines[$end].StartsWith('[')) { $end++ }
+    while ($end -gt $start + 1 -and -not $lines[$end - 1].Trim()) { $end-- }
+    $lines.Insert($end, $Line)
+    [IO.File]::WriteAllLines($File, $lines, $utf8)
+}
+# Lot 19 : vrai si [/Script/ToolsetRegistry.ToolsetRegistrySettings] masque le toolset Python d'Epic.
+function Test-EpicPythonBlocked([string]$File) {
+    if (-not (Test-Path -LiteralPath $File)) { return $false }
+    $in = $false
+    foreach ($l in [IO.File]::ReadAllLines($File)) {
+        $t = $l.Trim()
+        if ($t.StartsWith('[')) { $in = ($t -eq '[/Script/ToolsetRegistry.ToolsetRegistrySettings]'); continue }
+        if ($in -and $t -match '^\+?BlockedNames\s*=\s*(.+)$' -and $Matches[1] -match '(?i)programmatic|execute_tool_script') { return $true }
+    }
+    return $false
 }
 
 try {
@@ -141,7 +172,24 @@ try {
         } else { Say 'OK' 'Plugins Epic ModelContextProtocol et AllToolsets déjà activés' }
         Set-IniValues (Join-Path $projectDir 'Config\DefaultEditorPerProjectUserSettings.ini') '/Script/ModelContextProtocolEngine.ModelContextProtocolSettings' @{ bAutoStartServer = 'True'; ServerPortNumber = $EpicPort }
         Say 'OK' ('Serveur d''Epic : démarrage automatique sur le port ' + $EpicPort + ' (Config\DefaultEditorPerProjectUserSettings.ini)')
-        Say 'ATTENTION' 'Outil Python d''Epic (execute_tool_script) : il s''exécute sans seconde confirmation et peut lire des fichiers. Statistiques d''utilisation Epic actives par défaut (ModelContextProtocol.EnableAnalytics). Voir docs\COMPARAISON_EPIC_MCP.md.'
+        # Lot 19 : statistiques d'usage d'Epic coupées par défaut (variable de console, vraie chez Epic).
+        if ($KeepEpicAnalytics) {
+            Say 'ATTENTION' 'Statistiques d''usage d''Epic laissées ACTIVES (-KeepEpicAnalytics) : ModelContextProtocol.EnableAnalytics vaut vrai chez Epic.'
+        } else {
+            Set-IniValues (Join-Path $projectDir 'Config\DefaultEngine.ini') 'ConsoleVariables' @{ 'ModelContextProtocol.EnableAnalytics' = '0' }
+            Say 'OK' 'Statistiques d''usage d''Epic COUPÉES : ModelContextProtocol.EnableAnalytics=0 (Config\DefaultEngine.ini, [ConsoleVariables] ; -KeepEpicAnalytics pour les garder)'
+        }
+        # Lot 19 : outil Python d'Epic (toolset ProgrammaticToolset, execute_tool_script).
+        $toolsetIni = Join-Path $projectDir 'Config\DefaultEditorPerProjectUserSettings.ini'
+        if (Test-EpicPythonBlocked $toolsetIni) {
+            Say 'OK' 'Outil Python d''Epic déjà masqué (BlockedNames contient ProgrammaticToolset)'
+        } elseif ($BlockEpicPython) {
+            # Ajout d'une ligne : les autres +BlockedNames de l'utilisateur restent tels quels.
+            Add-IniLine $toolsetIni '/Script/ToolsetRegistry.ToolsetRegistrySettings' '+BlockedNames=ProgrammaticToolset'
+            Say 'OK' 'Outil Python d''Epic MASQUÉ : +BlockedNames=ProgrammaticToolset (Config\DefaultEditorPerProjectUserSettings.ini)'
+        } else {
+            Say 'ATTENTION' 'OUTIL PYTHON D''EPIC ACTIF : execute_tool_script s''exécute SANS confirmation, peut modifier la scène et lire des fichiers. Pour le masquer : relancer avec -BlockEpicPython. Voir docs\COMPARAISON_EPIC_MCP.md.'
+        }
         $epic = $true
     }
 
@@ -189,7 +237,12 @@ try {
         Say 'OK' ('.mcp.json : entrée(s) ' + (@($entries.Keys) -join ', ') + ' ajoutée(s)/remplacée(s), autres serveurs conservés (copie : .mcp.json.avant-unrealclaude)')
     }
 
+    # Lot 19 : compte rendu de l'installation écrit dans le projet.
+    $reportFile = Join-Path $projectDir 'Saved\UnrealClaude-installation.txt'
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $reportFile) | Out-Null
+    [IO.File]::WriteAllLines($reportFile, (@('Installation UnrealClaude du ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' (moteur ' + $Engine + ')') + $script:Report), (New-Object Text.UTF8Encoding($true)))
     Write-Output ''
+    Write-Output ('Compte rendu : ' + $reportFile)
     Write-Output ('Installation terminée. Vérifier avec : .\Scripts\Doctor.ps1 -Project "' + $Project + '"')
     exit 0
 } catch {

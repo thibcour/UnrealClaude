@@ -52,6 +52,8 @@ param(
     # Lot 18 : crée les références de CETTE machine quand celles du dossier viennent d'une autre.
     [switch]$AddMachineBaseline,
     [switch]$SkipBench,
+    # Lot 19, essai seulement : fige le jeu (debug softlock) pour vérifier le délai dépassé (code 2).
+    [switch]$TestFreeze,
     [ValidateRange(30, 3600)][int]$TimeoutSeconds = 240
 )
 Set-StrictMode -Version Latest
@@ -77,6 +79,7 @@ if ($UpdateBaseline) { $a += '--update-baseline' }
 if ($AcceptPerformance) { $a += '--accept-performance' }
 if ($AddMachineBaseline) { $a += '--add-machine-baseline' }
 if ($SkipBench) { $a += '--skip-bench' }
+if ($TestFreeze) { $a += '--test-freeze' }
 # Node writes UTF-8: read it as such so accents survive in Windows PowerShell 5.1.
 $previous = [Console]::OutputEncoding
 try {

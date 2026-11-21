@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 20 novembre 2026, lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
+**Point de reprise : 21 novembre 2026, lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,6 +9,24 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 19** (docs/LOT19_RESULTATS.md) :
+  - **Liste d'outils :** le pont déclare `tools.listChanged` et envoie
+    `notifications/tools/list_changed` une fois quand l'éditeur apparaît, une fois quand il
+    disparaît (`tool-list-watch.js`, toutes les 5 s, `MCP_TOOL_LIST_POLL_MS`). Éditeur fermé,
+    il liste `unreal_status`, `unreal_compile_cpp` et `unreal_ue` réduit à
+    `gametest`/`build`/`package` ; les autres domaines répondent « needs the Unreal Editor ».
+  - **Scénario de jeu :** il envoie une progression (lignes du verdict, et toutes les 30 s).
+    Claude Code coupe un appel stdio inactif 30 min ; son délai total par défaut est
+    d'environ 28 h (code.claude.com/docs/en/mcp). Option d'essai `test_freeze` /
+    `--test-freeze` : jeu figé, délai dépassé en code 2, seul l'arbre du processus arrêté.
+  - **Serveur d'Epic :** `Install-IntoProject.ps1 -WithEpicMcp` coupe les statistiques
+    d'Epic (`ModelContextProtocol.EnableAnalytics=0`, `-KeepEpicAnalytics` pour les garder)
+    et avertit si l'outil Python d'Epic est actif (`-BlockEpicPython` le masque).
+    `Doctor.ps1` contrôle les deux points.
+  - **Correction :** Claude Code est présent sur ce PC, dans l'application de bureau
+    (onglet Code). Seule la commande `claude` manque au PATH. La marche à suivre est en tête
+    de docs/BRANCHER_CLAUDE_CODE.md. L'essai réel depuis l'application reste à faire par
+    Claude au début de U0.1.
 - **Lot 18** (docs/LOT18_RESULTATS.md) : le lanceur est en Node dans le pont
   (`game-scenario.js`) ; `RunGameScenario.ps1` et `Scripts\RunGameScenario.mjs` l’appellent,
   le pont aussi (`unreal_ue {domain:"gametest", operation:"scenario"}`, `game-scenario-tool.js`).

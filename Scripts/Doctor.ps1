@@ -25,6 +25,21 @@ function Line([string]$Status, [string]$What, [string]$Detail) {
     if ($Status -ne 'OK') { $script:Problems++ }
     Write-Output ('{0,-9} {1} : {2}' -f $Status, $What, $Detail)
 }
+# Lot 19 : avertissement visible qui ne bloque pas « Tout est prêt ».
+$script:Warnings = 0
+function Warn([string]$What, [string]$Detail) { $script:Warnings++; Write-Output ('{0,-9} {1} : {2}' -f 'ATTENTION', $What, $Detail) }
+# Lot 19 : toutes les valeurs d'une clé dans une section d'un .ini (avec ou sans +), sans écrire.
+function Get-IniValues([string]$File, [string]$Section, [string]$Key) {
+    if (-not (Test-Path -LiteralPath $File)) { return @() }
+    $in = $false; $out = @()
+    foreach ($l in [IO.File]::ReadAllLines($File)) {
+        $t = $l.Trim()
+        if ($t.StartsWith('[')) { $in = ($t -eq ('[' + $Section + ']')); continue }
+        if ($in -and $t -match ('^\+?' + [regex]::Escape($Key) + '\s*=\s*(.*)$')) { $out += $Matches[1].Trim() }
+    }
+    return $out
+}
+function Get-IniValue([string]$File, [string]$Section, [string]$Key) { $v = @(Get-IniValues $File $Section $Key); if ($v.Count) { $v[-1] } else { $null } }
 
 Write-Output 'Diagnostic UnrealClaude pour Claude Code'
 Write-Output '----------------------------------------'
@@ -149,6 +164,13 @@ if ($epicWanted -or $epicUrl) {
     elseif (-not $epicWanted) { Line 'À FAIRE' 'Serveur MCP d''Epic' 'déclaré dans .mcp.json mais le plugin ModelContextProtocol n''est pas activé : Install-IntoProject.ps1 -WithEpicMcp' }
     else {
         Line 'OK' 'Plugin MCP d''Epic' 'ModelContextProtocol activé dans le .uproject'
+        # Lot 19 : statistiques d'usage d'Epic et outil Python d'Epic (sans confirmation).
+        $analytics = Get-IniValue (Join-Path $projectDir 'Config\DefaultEngine.ini') 'ConsoleVariables' 'ModelContextProtocol.EnableAnalytics'
+        if ($analytics -and $analytics -match '^(0|false|False)$') { Line 'OK' 'Statistiques d''Epic' ('coupées (ModelContextProtocol.EnableAnalytics=' + $analytics + ', Config\DefaultEngine.ini)') }
+        else { Line 'À FAIRE' 'Statistiques d''Epic' ('ACTIVES (ModelContextProtocol.EnableAnalytics ' + $(if ($analytics) { '=' + $analytics } else { 'non réglé : vrai chez Epic' }) + ') : Install-IntoProject.ps1 -WithEpicMcp les coupe, ou ajouter ModelContextProtocol.EnableAnalytics=0 sous [ConsoleVariables] de Config\DefaultEngine.ini') }
+        $blocked = @(Get-IniValues (Join-Path $projectDir 'Config\DefaultEditorPerProjectUserSettings.ini') '/Script/ToolsetRegistry.ToolsetRegistrySettings' 'BlockedNames') | Where-Object { $_ -match '(?i)programmatic|execute_tool_script' }
+        if ($blocked) { Line 'OK' 'Outil Python d''Epic' ('masqué (BlockedNames=' + ($blocked -join ',') + ')') }
+        else { Warn 'Outil Python d''Epic' 'ACTIF : execute_tool_script s''exécute SANS confirmation, peut modifier la scène et lire des fichiers (Install-IntoProject.ps1 -WithEpicMcp -BlockEpicPython le masque)' }
         $epicPortNum = if ($epicUrl -match ':(\d+)/') { [int]$Matches[1] } else { 8000 }
         if ($epicPortNum -eq $ourPort) { Line 'À FAIRE' 'Ports' ('les deux serveurs utilisent le port ' + $ourPort + ' : en choisir deux différents') }
         if (@(Get-NetTCPConnection -LocalPort $epicPortNum -State Listen -ErrorAction SilentlyContinue).Count -eq 0) {
@@ -177,5 +199,5 @@ else {
 }
 
 Write-Output '----------------------------------------'
-if ($script:Problems -eq 0) { Write-Output 'Tout est prêt.'; exit 0 }
+if ($script:Problems -eq 0) { Write-Output ('Tout est prêt.' + $(if ($script:Warnings) { ' (' + $script:Warnings + ' avertissement(s) ci-dessus)' } else { '' })); exit 0 }
 Write-Output ('' + $script:Problems + ' point(s) à régler avant de continuer.'); exit 1
