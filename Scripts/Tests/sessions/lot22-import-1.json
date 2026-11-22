@@ -1,0 +1,9 @@
+[
+ {
+  "name": "import_normal",
+  "tool": "unreal_ue",
+  "args": { "domain": "import", "operation": "folder", "params": { "source": "Saved/UnrealClaude/Lot22/import", "destination": "/Game/Lot22Import" } },
+  "expect_contains": ["\"saved\":true", "created"],
+  "keep": true
+ }
+]

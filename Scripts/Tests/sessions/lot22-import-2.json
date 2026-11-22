@@ -1,0 +1,17 @@
+[
+ {
+  "name": "import_enregistrement_refuse",
+  "tool": "unreal_ue",
+  "args": { "domain": "import", "operation": "folder", "params": { "source": "Saved/UnrealClaude/Lot22/import", "destination": "/Game/Lot22Import" } },
+  "expect_error": true,
+  "expect_contains": ["non enregistré", "save_failed", "\"saved\":false"],
+  "keep": true
+ },
+ {
+  "name": "manifeste_pas_avance",
+  "tool": "unreal_ue",
+  "args": { "domain": "import", "operation": "folder", "params": { "source": "Saved/UnrealClaude/Lot22/import", "destination": "/Game/Lot22Import", "dry_run": true } },
+  "expect_contains": "would_be_reimported",
+  "keep": true
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "name": "import_apres_retour_ecriture",
+  "tool": "unreal_ue",
+  "args": { "domain": "import", "operation": "folder", "params": { "source": "Saved/UnrealClaude/Lot22/import", "destination": "/Game/Lot22Import" } },
+  "expect_contains": ["\"saved\":true", "reimported"],
+  "keep": true
+ },
+ {
+  "name": "nettoyage",
+  "tool": "unreal_ue",
+  "args": { "domain": "asset", "operation": "delete", "params": { "asset_path": "/Game/Lot22Import/carre" } },
+  "expect_contains": "\"file_present\":false",
+  "keep": true
+ }
+]

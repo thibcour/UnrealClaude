@@ -45,6 +45,8 @@ private:
 	FMCPToolResult ExecuteDeleteAsset(const TSharedRef<FJsonObject>& Params);
 	FMCPToolResult ExecuteMoveAsset(const TSharedRef<FJsonObject>& Params);
 	FMCPToolResult ExecuteReimportAsset(const TSharedRef<FJsonObject>& Params);
+	// Lot 22: save every modified map and asset of the project, then read each one back.
+	FMCPToolResult ExecuteSaveAll(const TSharedRef<FJsonObject>& Params);
 
 	bool NavigateToProperty(
 		UObject* StartObject,

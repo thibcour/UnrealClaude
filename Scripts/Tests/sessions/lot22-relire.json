@@ -1,0 +1,48 @@
+[
+ {
+  "name": "ouvrir",
+  "tool": "unreal_open_level",
+  "args": {
+   "action": "open",
+   "level_path": "/Game/Maps/Lot22Cite"
+  }
+ },
+ {
+  "name": "instances_apres",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "instances",
+   "params": {}
+  },
+  "keep": true
+ },
+ {
+  "name": "maisons_apres",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "terrain",
+   "operation": "instances",
+   "params": {
+    "name": "Lot22Maisons"
+   }
+  },
+  "expect_contains": [
+   "\"groups\":5",
+   "\"total_instances\":5000"
+  ],
+  "keep": true
+ },
+ {
+  "name": "modifies_apres_ouverture",
+  "tool": "unreal_ue",
+  "args": {
+   "domain": "asset",
+   "operation": "save_all",
+   "params": {
+    "dry_run": true
+   }
+  },
+  "keep": true
+ }
+]

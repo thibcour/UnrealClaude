@@ -18,6 +18,9 @@
 #include "Dom/JsonValue.h"
 #include "HAL/FileManager.h"
 #include "Verification/TextExportCommon.h"
+#include "Verification/InstanceInventory.h"
+#include "FileHelpers.h"
+#include "UObject/UObjectIterator.h"
 
 FMCPToolInfo FMCPTool_Asset::GetInfo() const
 {
@@ -26,7 +29,11 @@ FMCPToolInfo FMCPTool_Asset::GetInfo() const
 	Info.Description = TEXT("Generic asset operations: set properties, save, and query assets in Content Browser");
 
 	Info.Parameters.Add(FMCPToolParameter(TEXT("operation"), TEXT("string"),
-		TEXT("Operation: set_asset_property, save_asset, get_asset_info, list_assets, duplicate, rename, delete, move, reimport"), true));
+		TEXT("Operation: set_asset_property, save_asset, get_asset_info, list_assets, duplicate, rename, delete, move, reimport, save_all (every modified map and asset under path_prefix, read back; dry_run lists them)"), true));
+	Info.Parameters.Add(FMCPToolParameter(TEXT("path_prefix"), TEXT("string"),
+		TEXT("save_all: content folder to save (default /Game/)"), false));
+	Info.Parameters.Add(FMCPToolParameter(TEXT("dry_run"), TEXT("boolean"),
+		TEXT("save_all: only list the modified packages"), false));
 
 	Info.Parameters.Add(FMCPToolParameter(TEXT("asset_path"), TEXT("string"),
 		TEXT("Asset path (e.g., /Game/Characters/MyMesh). For duplicate/rename/move this is the source asset."), false));
@@ -112,10 +119,138 @@ FMCPToolResult FMCPTool_Asset::Execute(const TSharedRef<FJsonObject>& Params)
 	{
 		return ExecuteReimportAsset(Params);
 	}
+	else if (Operation == TEXT("save_all"))
+	{
+		return ExecuteSaveAll(Params);
+	}
 
 	return FMCPToolResult::Error(FString::Printf(
-		TEXT("Unknown operation: %s. Valid: set_asset_property, save_asset, get_asset_info, list_assets, duplicate, rename, delete, move, reimport"),
+		TEXT("Unknown operation: %s. Valid: set_asset_property, save_asset, get_asset_info, list_assets, duplicate, rename, delete, move, reimport, save_all"),
 		*Operation));
+}
+
+// Lot 22: one checkpoint for the whole project. Lists the modified packages under path_prefix
+// (maps, external actors, assets such as landscape layer infos or material instances), saves
+// them, then reads each one back (no longer modified, file on disk). An open map that was never
+// saved is reported and makes the result an error: it needs open_level save_as first.
+FMCPToolResult FMCPTool_Asset::ExecuteSaveAll(const TSharedRef<FJsonObject>& Params)
+{
+	if (!GEditor)
+	{
+		return FMCPToolResult::Error(TEXT("Éditeur indisponible"));
+	}
+	if (GEditor->PlayWorld)
+	{
+		return FMCPToolResult::Error(TEXT("Une partie est en cours : l'arrêter (play_session stop) avant save_all"));
+	}
+
+	FString Prefix = ExtractOptionalString(Params, TEXT("path_prefix"));
+	if (Prefix.IsEmpty())
+	{
+		Prefix = TEXT("/Game/");
+	}
+	TOptional<FMCPToolResult> Error;
+	if (!ValidateBlueprintPathParam(Prefix, Error))
+	{
+		return Error.GetValue();
+	}
+	if (!Prefix.EndsWith(TEXT("/")))
+	{
+		Prefix += TEXT("/");
+	}
+	bool bDry = false;
+	Params->TryGetBoolField(TEXT("dry_run"), bDry);
+
+	// Open map never saved: its package lives in /Temp and has no file.
+	TArray<TSharedPtr<FJsonValue>> Untitled;
+	if (UWorld* World = GEditor->GetEditorWorldContext().World())
+	{
+		UPackage* MapPackage = World->GetOutermost();
+		if (MapPackage && MapPackage->IsDirty() && !FPackageName::DoesPackageExist(MapPackage->GetName()))
+		{
+			Untitled.Add(MakeShared<FJsonValueString>(MapPackage->GetName()));
+		}
+	}
+
+	TArray<UPackage*> Dirty;
+	for (TObjectIterator<UPackage> It; It; ++It)
+	{
+		UPackage* Package = *It;
+		if (!Package || !Package->IsDirty() || Package->HasAnyFlags(RF_Transient) || Package == GetTransientPackage())
+		{
+			continue;
+		}
+		if (UnrealClaudeInstances::IsCheckpointPackage(Package->GetName(), Prefix))
+		{
+			Dirty.Add(Package);
+		}
+	}
+	Dirty.Sort([](const UPackage& A, const UPackage& B) { return A.GetName() < B.GetName(); });
+
+	constexpr int32 MaxListed = 200;
+	TSharedPtr<FJsonObject> Data = MakeShared<FJsonObject>();
+	Data->SetStringField(TEXT("path_prefix"), Prefix);
+	Data->SetBoolField(TEXT("dry_run"), bDry);
+	Data->SetNumberField(TEXT("modified"), Dirty.Num());
+	Data->SetArrayField(TEXT("untitled_maps"), Untitled);
+
+	if (bDry)
+	{
+		TArray<TSharedPtr<FJsonValue>> Listed;
+		for (int32 I = 0; I < Dirty.Num() && I < MaxListed; ++I)
+		{
+			Listed.Add(MakeShared<FJsonValueString>(Dirty[I]->GetName()));
+		}
+		Data->SetArrayField(TEXT("packages"), Listed);
+		return FMCPToolResult::Success(FString::Printf(TEXT("Simulation : %d fichier(s) modifié(s) sous %s%s"),
+			Dirty.Num(), *Prefix, Untitled.Num() ? TEXT(", et une carte jamais enregistrée (open_level save_as)") : TEXT("")), Data);
+	}
+
+	if (Dirty.Num() > 0)
+	{
+		UEditorLoadingAndSavingUtils::SavePackages(Dirty, true);
+	}
+
+	// Read back every package: saved means not modified any more and a file on disk.
+	TArray<TSharedPtr<FJsonValue>> Saved, Failed;
+	for (UPackage* Package : Dirty)
+	{
+		FString File;
+		const bool bOnDisk = FPackageName::DoesPackageExist(Package->GetName(), &File);
+		const bool bClean = !Package->IsDirty();
+		if (bOnDisk && bClean)
+		{
+			if (Saved.Num() < MaxListed)
+			{
+				Saved.Add(MakeShared<FJsonValueString>(Package->GetName()));
+			}
+		}
+		else
+		{
+			TSharedPtr<FJsonObject> Row = MakeShared<FJsonObject>();
+			Row->SetStringField(TEXT("package"), Package->GetName());
+			Row->SetBoolField(TEXT("file_present"), bOnDisk);
+			Row->SetBoolField(TEXT("dirty_after"), !bClean);
+			Failed.Add(MakeShared<FJsonValueObject>(Row));
+		}
+	}
+	const int32 SavedCount = Dirty.Num() - Failed.Num();
+	Data->SetNumberField(TEXT("saved_count"), SavedCount);
+	Data->SetArrayField(TEXT("saved"), Saved);
+	Data->SetArrayField(TEXT("failed"), Failed);
+	Data->SetBoolField(TEXT("complete"), Failed.Num() == 0 && Untitled.Num() == 0);
+
+	if (Failed.Num() > 0 || Untitled.Num() > 0)
+	{
+		FMCPToolResult R = FMCPToolResult::Error(FString::Printf(
+			TEXT("Sauvegarde incomplète : %d enregistré(s), %d échec(s)%s"), SavedCount, Failed.Num(),
+			Untitled.Num() ? TEXT(", carte jamais enregistrée (open_level save_as d'abord)") : TEXT("")));
+		R.Data = Data;
+		return R;
+	}
+	return FMCPToolResult::Success(Dirty.Num() > 0
+		? FString::Printf(TEXT("%d fichier(s) enregistré(s) et relu(s) sous %s"), SavedCount, *Prefix)
+		: FString::Printf(TEXT("Rien à enregistrer sous %s"), *Prefix), Data);
 }
 
 FMCPToolResult FMCPTool_Asset::ExecuteSetAssetProperty(const TSharedRef<FJsonObject>& Params)

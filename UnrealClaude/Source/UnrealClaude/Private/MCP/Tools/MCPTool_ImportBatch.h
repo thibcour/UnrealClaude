@@ -140,6 +140,8 @@ public:
 
 		IAssetTools& Tools = FModuleManager::LoadModuleChecked<FAssetToolsModule>(TEXT("AssetTools")).Get();
 		TArray<TSharedPtr<FJsonValue>> Report; TMap<FString, int32> Count; TArray<UPackage*> ToSave;
+		// Lot 22: files imported in this run, to put their previous manifest entry back if the save fails.
+		TArray<FString> ImportedRels;
 		for (const FString& File : Files)
 		{
 			FString Rel = File; FPaths::MakePathRelativeTo(Rel, *(Source + TEXT("/")));
@@ -177,11 +179,25 @@ public:
 			Row->SetStringField(TEXT("status"), Status); Row->SetArrayField(TEXT("assets"), Assets); if (Applied.Num()) Row->SetArrayField(TEXT("settings_applied"), Applied);
 			auto Entry = MakeShared<FJsonObject>(); Entry->SetStringField(TEXT("sha1"), Hash); Entry->SetStringField(TEXT("settings_hash"), SettingsHash);
 			Entry->SetArrayField(TEXT("assets"), Assets); Entry->SetStringField(TEXT("imported_utc"), FDateTime::UtcNow().ToIso8601());
-			NewFiles->SetObjectField(Rel, Entry);
+			NewFiles->SetObjectField(Rel, Entry); ImportedRels.Add(Rel);
 			Report.Add(MakeShared<FJsonValueObject>(Row)); Count.FindOrAdd(Status)++;
 		}
 		bool bSaved = false;
-		if (!bDry && bSave && ToSave.Num()) bSaved = UEditorLoadingAndSavingUtils::SavePackages(ToSave, true);
+		// Lot 22: the save is read back (package clean, file on disk); a failed save does not advance the manifest.
+		TArray<TSharedPtr<FJsonValue>> SaveFailed;
+		if (!bDry && bSave && ToSave.Num())
+		{
+			UEditorLoadingAndSavingUtils::SavePackages(ToSave, true);
+			for (UPackage* Pkg : ToSave)
+				if (Pkg && (Pkg->IsDirty() || !FPackageName::DoesPackageExist(Pkg->GetName()))) SaveFailed.Add(MakeShared<FJsonValueString>(Pkg->GetName()));
+			bSaved = SaveFailed.IsEmpty();
+			if (!bSaved)
+				for (const FString& Rel : ImportedRels)
+				{
+					const TSharedPtr<FJsonObject>* Old = nullptr;
+					if (PrevFiles && (*PrevFiles)->TryGetObjectField(Rel, Old)) NewFiles->SetObjectField(Rel, *Old); else NewFiles->RemoveField(Rel);
+				}
+		}
 		if (!bDry)
 		{
 			auto Out = MakeShared<FJsonObject>(); Out->SetStringField(TEXT("schema"), TEXT("unrealclaude.import_manifest")); Out->SetNumberField(TEXT("schema_version"), 1);
@@ -193,6 +209,12 @@ public:
 		Data->SetBoolField(TEXT("dry_run"), bDry); Data->SetBoolField(TEXT("saved"), bSaved);
 		const int32 Errors = Count.FindRef(TEXT("error"));
 		FString Summary; for (const auto& C : Count) Summary += FString::Printf(TEXT("%s%s %d"), Summary.IsEmpty() ? TEXT("") : TEXT(", "), *C.Key, C.Value);
+		if (SaveFailed.Num())
+		{
+			Data->SetArrayField(TEXT("save_failed"), SaveFailed);
+			FMCPToolResult R = FMCPToolResult::Error(FString::Printf(TEXT("Import fait mais %d paquet(s) non enregistré(s) (fichier en lecture seule ?) : le manifeste n'a pas avancé pour ces fichiers. %s"), SaveFailed.Num(), *Summary));
+			R.Data = Data; return R;
+		}
 		if (Errors) { FMCPToolResult R = FMCPToolResult::Error(TEXT("Import terminé avec erreur(s) : ") + Summary + TEXT(" (les autres fichiers sont importés)")); R.Data = Data; return R; }
 		return FMCPToolResult::Success((bDry ? TEXT("Simulation : ") : TEXT("Import : ")) + Summary, Data);
 	}
