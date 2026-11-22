@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 21 novembre 2026, lot 21 terminé : les matériaux du moteur sont acceptés quand ils sont seulement lus (parent d'instance, matériau posé, info). Suite C++ : 305 tests attendus (docs/LOT21_RESULTATS.md). Lot 20 terminé : premier usage réel depuis l'application Claude. Paquets `final58`/`final57` reconstruits (ils dataient du lot 16) ; projet U0.1 `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite` installé ; scénario sphère réussi depuis l'application ; liste d'outils suivie à l'ouverture de l'éditeur (docs/LOT20_RESULTATS.md). Lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
+**Point de reprise : 22 novembre 2026, lot 22 terminé : `asset.save_all` (tout enregistrer, relu), `terrain.instances` (compter, empreinte), `scatter` demandé/posé/orientation/`require_exact`. Suite C++ : 308 tests attendus (docs/LOT22_RESULTATS.md). Lot 21 terminé : les matériaux du moteur sont acceptés quand ils sont seulement lus (parent d'instance, matériau posé, info). Suite C++ : 305 tests attendus (docs/LOT21_RESULTATS.md). Lot 20 terminé : premier usage réel depuis l'application Claude. Paquets `final58`/`final57` reconstruits (ils dataient du lot 16) ; projet U0.1 `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite` installé ; scénario sphère réussi depuis l'application ; liste d'outils suivie à l'ouverture de l'éditeur (docs/LOT20_RESULTATS.md). Lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,6 +9,18 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 22** (docs/LOT22_RESULTATS.md), issu de la revue de l'audit GPT-6.1 :
+  - `asset.save_all` enregistre et relit tout fichier modifié sous `/Game/` (cartes, couches
+    `LI_*`, instances de matériau) ; erreur s'il reste un fichier, ou une carte jamais
+    enregistrée. **À appeler avant de fermer l'éditeur.**
+  - `terrain.instances` (lecture seule) : nombre, modèle, étendue et empreinte de chaque
+    groupe d'instances. `scatter` : `target_count`, `placed`, `shortfall`, `yaw`, points
+    `[x,y,yaw]`, `require_exact`.
+  - Preuves : terrain 13,4 km, 5 000 maisons exactes, empreintes identiques après
+    réouverture ; import en lecture seule refusé proprement ; C++ **308/308** ; pont 328.
+  - Restes de l'audit, volontairement différés : mode strict d'`anim.batch`, construction
+    du paquet par MCP, provenance et reprises, revue complète des annotations, chemins de
+    terrain limités au projet. Port réseau à contrôler pendant U0.1.
 - **Lot 21** (docs/LOT21_RESULTATS.md) :
   - `FMCPParamValidator::ValidateReadableAssetPath` (accepte `/Engine/`, refuse
     `/Script/`, `..` et les caractères dangereux), à n'employer **que pour un chemin lu**.
@@ -744,5 +756,18 @@ blocage. Le présent checkpoint et PROGRESSION décrivent l'état courant.
 - Le pont du worktree n'a pas de `node_modules`. Pour une session MCP ou Vitest,
   prendre le pont d'un projet installé de même version (`-BridgeDirectory`).
 
-**Point de reprise net (21 novembre 2026) : lots 0 à 21 faits. Le prochain travail est
+### Pièges trouvés au lot 22
+
+- **`save_level` ne suffit pas** : les couches de terrain (`/Game/Landscape/Layers/LI_*`)
+  et d'autres assets créés par les outils restent en mémoire. Utiliser `asset.save_all`.
+- **Session de 5 000 points** : générée par `Scripts/Tests/sessions/make-lot22.mjs <projet>`
+  (une étape par ligne). Le même script écrit le masque `Saved/UnrealClaude/Lot22/rare.r8`.
+- **Tester un enregistrement refusé** : mettre en lecture seule un fichier de test que l'on
+  a créé soi-même. L'éditeur du lanceur est en `-unattended`, donc aucune fenêtre ne bloque.
+  Remettre le fichier en écriture ensuite.
+- **Jonction `node_modules`** dans le pont du worktree (vers celui du projet U0.1) : elle
+  n'entre pas dans les paquets de BuildPlugin (vérifié). La supprimer avec `rmdir`
+  (jamais `Remove-Item -Recurse`, qui viderait la cible).
+
+**Point de reprise net (22 novembre 2026) : lots 0 à 22 faits. Le prochain travail est
 U0.1 lui-même (section 8, étape 3), dans le projet `HellasUnreal\U01-GrandeCite`.**
