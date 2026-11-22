@@ -35,6 +35,15 @@
   - `gametest` : partie, captures comparées, mesure ;
   - `package` : taille du paquet ;
   - `build` : compilation C++.
+- **Enregistrer** : compiler ou exporter en texte n'enregistre rien. Avant de fermer l'éditeur
+  ou de déclarer une étape finie : `unreal_ue {domain:"asset", operation:"save_all"}`. Il
+  enregistre cartes et assets modifiés (couches de terrain comprises) et répond en échec
+  s'il reste quelque chose. Une carte jamais enregistrée demande d'abord `open_level save_as`.
+- **Compter** : `unreal_ue {domain:"terrain", operation:"instances"}` relit le nombre réel
+  d'instances (maisons, arbres) ; `scatter` donne `placed` et `shortfall`, et accepte
+  `require_exact`.
+- `import.folder` importe sans fenêtre d'autorisation (tâches natives), contrairement aux
+  scripts.
 - Si le serveur d'Epic est branché (`unreal-epic`, Unreal 5.8) : il sert à construire
   et à éditer ; le nôtre sert à vérifier, mesurer et capturer.
 
