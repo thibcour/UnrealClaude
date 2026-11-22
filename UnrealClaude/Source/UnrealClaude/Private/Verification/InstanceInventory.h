@@ -33,6 +33,32 @@ namespace UnrealClaudeInstances
 		return Hash.ToString().ToLower();
 	}
 
+	/**
+	 * Lot 23: same instances within a tolerance (0.5 cm, 0.05 degree, 0.001 scale), whatever the order.
+	 * The fingerprint is an exact match of rounded values: one of thousands of random yaws can sit on a
+	 * rounding edge and flip after a transform (lot 23, 20 000 trees moved by an offset). Compare
+	 * transformed copies with this instead. Returns the number of instances that do not match.
+	 */
+	inline int32 CountMismatches(TArray<FTransform> A, TArray<FTransform> B)
+	{
+		if (A.Num() != B.Num()) return FMath::Max(A.Num(), B.Num());
+		auto ByPlace = [](const FTransform& X, const FTransform& Y)
+		{
+			const FVector P = X.GetLocation(), Q = Y.GetLocation();
+			return P.X != Q.X ? P.X < Q.X : P.Y != Q.Y ? P.Y < Q.Y : P.Z < Q.Z;
+		};
+		A.Sort(ByPlace); B.Sort(ByPlace);
+		int32 Bad = 0;
+		for (int32 I = 0; I < A.Num(); ++I)
+		{
+			const bool bPlace = FVector::DistSquared(A[I].GetLocation(), B[I].GetLocation()) <= 0.25;
+			const bool bTurn = FMath::RadiansToDegrees(A[I].GetRotation().AngularDistance(B[I].GetRotation())) <= 0.05;
+			const bool bSize = (A[I].GetScale3D() - B[I].GetScale3D()).GetAbsMax() <= 0.001;
+			if (!(bPlace && bTurn && bSize)) ++Bad;
+		}
+		return Bad;
+	}
+
 	/** True for a package asset save_all may write: under Prefix (e.g. /Game/), not a temporary or engine package. */
 	inline bool IsCheckpointPackage(const FString& PackageName, const FString& Prefix)
 	{

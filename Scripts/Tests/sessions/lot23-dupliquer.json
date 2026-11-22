@@ -1,0 +1,66 @@
+[
+ { "name": "outils", "tool": "#list_tools" },
+ { "name": "ouvrir", "tool": "unreal_open_level", "args": { "action": "open", "level_path": "/Game/Maps/Lot22Cite" } },
+ {
+  "name": "version_lointaine",
+  "tool": "unreal_ue",
+  "args": { "domain": "actor", "operation": "duplicate", "params": { "actor_name": "Lot22Maisons1", "name": "Lot23MaisonsLoin", "mesh": "/Engine/BasicShapes/Sphere.Sphere" } },
+  "expect_contains": ["\"same_instances_as_source\":true", "\"count\":1000", "/Engine/BasicShapes/Sphere.Sphere", "\"mesh_components_changed\":1"],
+  "keep": true
+ },
+ {
+  "name": "copie_decalee",
+  "tool": "unreal_ue",
+  "args": { "domain": "actor", "operation": "duplicate", "params": { "actor_name": "Lot22Foret", "name": "Lot23ForetDecalee", "offset": { "x": 100000, "y": 0, "z": 0 } } },
+  "expect_contains": ["\"same_instances_as_source\":true", "\"count\":20000"],
+  "keep": true
+ },
+ {
+  "name": "distance_proche",
+  "tool": "unreal_set_property",
+  "args": { "actor_name": "Lot22Maisons1", "property": "Instances.InstanceEndCullDistance", "value": 5000 }
+ },
+ {
+  "name": "distance_loin",
+  "tool": "unreal_set_property",
+  "args": { "actor_name": "Lot23MaisonsLoin", "property": "Instances.InstanceStartCullDistance", "value": 5000 }
+ },
+ {
+  "name": "relire_distances",
+  "tool": "unreal_ue",
+  "args": { "domain": "terrain", "operation": "instances", "params": { "name": "Lot2" } },
+  "expect_contains": ["Lot23MaisonsLoin", "Lot23ForetDecalee", "\"groups\":9"],
+  "keep": true
+ },
+ {
+  "name": "refus_nom_pris",
+  "tool": "unreal_ue",
+  "args": { "domain": "actor", "operation": "duplicate", "params": { "actor_name": "Lot22Maisons2", "name": "Lot23MaisonsLoin" } },
+  "expect_error": true,
+  "expect_contains": "déjà pris"
+ },
+ {
+  "name": "refus_modele_absent",
+  "tool": "unreal_ue",
+  "args": { "domain": "actor", "operation": "duplicate", "params": { "actor_name": "Lot22Maisons2", "mesh": "/Game/NExistePas/SM_Rien" } },
+  "expect_error": true,
+  "expect_contains": "mesh introuvable"
+ },
+ {
+  "name": "refus_acteur_absent",
+  "tool": "unreal_ue",
+  "args": { "domain": "actor", "operation": "duplicate", "params": { "actor_name": "Lot23NExistePas" } },
+  "expect_error": true
+ },
+ {
+  "name": "toujours_9_groupes",
+  "tool": "unreal_ue",
+  "args": { "domain": "terrain", "operation": "instances", "params": { "name": "Lot2" } },
+  "expect_contains": "\"groups\":9"
+ },
+ {
+  "name": "nettoyage",
+  "tool": "unreal_delete_actors",
+  "args": { "actor_names": ["Lot23MaisonsLoin", "Lot23ForetDecalee"] }
+ }
+]

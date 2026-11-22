@@ -31,6 +31,7 @@
 #include "Tools/MCPTool_DataTable.h"
 #include "Tools/MCPTool_ImportBatch.h"
 #include "Tools/MCPTool_Terrain.h"
+#include "Tools/MCPTool_ActorCopy.h"
 #include "Tools/MCPTool_Shaders.h"
 #include "Tools/MCPTool_Diagnostics.h"
 #include "Tools/MCPTool_CaptureBoard.h"
@@ -117,6 +118,7 @@ void FMCPToolRegistry::RegisterBuiltinTools()
 	RegisterTool(MakeShared<FMCPTool_DataTable>());
 	RegisterTool(MakeShared<FMCPTool_ImportBatch>());
 	RegisterTool(MakeShared<FMCPTool_Terrain>());
+	RegisterTool(MakeShared<FMCPTool_ActorCopy>()); // lot 23, domain "actor"
 	RegisterTool(MakeShared<FMCPTool_Shaders>());
 	RegisterTool(MakeShared<FMCPTool_Diagnostics>());
 	RegisterTool(MakeShared<FMCPTool_CaptureBoard>(MakeShared<FCaptureBoardService>(VerificationActivity)));

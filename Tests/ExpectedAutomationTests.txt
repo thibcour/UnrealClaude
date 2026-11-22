@@ -1,4 +1,4 @@
-# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 299 names; lot 16 adds Input.StepValidation and Scene.FormatValidation; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter; lot 21 adds the 5 ValidateReadableAssetPath cases, 305 in all; lot 22 adds Instances.FingerprintOrder, FingerprintRounding and CheckpointPackageFilter, 308 in all). One per line; lines starting with # are ignored.
+# Expected UnrealClaude Automation tests (UE 5.7.4 reference run, 299 names; lot 16 adds Input.StepValidation and Scene.FormatValidation; lot 14 adds ParamHelp.Aliases and ParamHelp.ExplainError; lot 15 adds Performance.Compare, Inputs and Limiter; lot 21 adds the 5 ValidateReadableAssetPath cases, 305 in all; lot 22 adds Instances.FingerprintOrder, FingerprintRounding and CheckpointPackageFilter, 308 in all; lot 23 adds Instances.ToleranceCompare, 309 in all). One per line; lines starting with # are ignored.
 UnrealClaude.Blueprint.BatchPrevalidation
 UnrealClaude.Blueprint.EmptyAndReadonlyDefaults
 UnrealClaude.Blueprint.FailedBatchRestoresSource
@@ -307,3 +307,4 @@ UnrealClaude.LevelPath.Normalize
 UnrealClaude.Instances.FingerprintOrder
 UnrealClaude.Instances.FingerprintRounding
 UnrealClaude.Instances.CheckpointPackageFilter
+UnrealClaude.Instances.ToleranceCompare
