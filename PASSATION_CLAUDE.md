@@ -1,6 +1,6 @@
 # Passation à Claude — fork UnrealClaude
 
-**Point de reprise : 22 novembre 2026, lot 22 terminé : `asset.save_all` (tout enregistrer, relu), `terrain.instances` (compter, empreinte), `scatter` demandé/posé/orientation/`require_exact`. Suite C++ : 308 tests attendus (docs/LOT22_RESULTATS.md). Lot 21 terminé : les matériaux du moteur sont acceptés quand ils sont seulement lus (parent d'instance, matériau posé, info). Suite C++ : 305 tests attendus (docs/LOT21_RESULTATS.md). Lot 20 terminé : premier usage réel depuis l'application Claude. Paquets `final58`/`final57` reconstruits (ils dataient du lot 16) ; projet U0.1 `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite` installé ; scénario sphère réussi depuis l'application ; liste d'outils suivie à l'ouverture de l'éditeur (docs/LOT20_RESULTATS.md). Lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
+**Point de reprise : 22 novembre 2026, lot 23 terminé : le plugin compile regroupé (« unity ») depuis le renommage de `FOnInputAction`, contrôlé par `Scripts\Tests\Test-UnityTogether.ps1` ; `unreal_ue {domain:"actor", operation:"duplicate"}` (outil `actor_copy`). Suite C++ : 309 tests attendus (docs/LOT23_RESULTATS.md). Lot 22 terminé : `asset.save_all` (tout enregistrer, relu), `terrain.instances` (compter, empreinte), `scatter` demandé/posé/orientation/`require_exact`. Suite C++ : 308 tests attendus (docs/LOT22_RESULTATS.md). Lot 21 terminé : les matériaux du moteur sont acceptés quand ils sont seulement lus (parent d'instance, matériau posé, info). Suite C++ : 305 tests attendus (docs/LOT21_RESULTATS.md). Lot 20 terminé : premier usage réel depuis l'application Claude. Paquets `final58`/`final57` reconstruits (ils dataient du lot 16) ; projet U0.1 `C:\Users\thiba\Game\HellasUnreal\U01-GrandeCite` installé ; scénario sphère réussi depuis l'application ; liste d'outils suivie à l'ouverture de l'éditeur (docs/LOT20_RESULTATS.md). Lot 19 terminé : outils visibles même si l’éditeur s’ouvre après Claude (`list_changed`), progression des scénarios longs, statistiques d’Epic coupées et avertissement Python, jeu figé arrêté en code 2 (docs/LOT19_RESULTATS.md). Lot 18 terminé : le test du jeu n’apprend plus rien d’un passage raté, références par machine, rapport toujours écrit (codes 0/1/2), lanceur Node et domaine MCP `gametest` ; `save_as` normalisé, `asset delete` avec seconde tentative (docs/LOT18_RESULTATS.md). Lots 16 et 17 terminés (docs/LOT17_RESULTATS.md, docs/LOT16_RESULTATS.md).**
 Ce document décrit les fichiers effectivement présents et les tests exécutés.
 Il ne faut pas recommencer le projet, réinstaller les prérequis déjà fonctionnels,
 ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout en bout.
@@ -9,6 +9,16 @@ ni confondre du code écrit/compilé avec une fonctionnalité vérifiée de bout
 
 - **Tous les lots 0 à 15 et le portage 5.8.4 sont faits et vérifiés** par de vrais
   essais (détails : docs/PROGRESSION.md, docs/LOT*_RESULTATS.md, PORTAGE_5.8.md).
+- **Lot 23** (docs/LOT23_RESULTATS.md), défauts remontés par la session U0.1 du projet
+  `C:\Users\thiba\Game\HellasUnreal\Hellas` :
+  - `FOnInputAction` (déjà déclaré par UMG) est devenu `FOnClaudeInputAction` dans
+    `SClaudeInputArea.h`. **Avant de publier un changement C++, lancer
+    `Scripts\Tests\Test-UnityTogether.ps1`** en 5.8.4 et 5.7.4 : un seul fichier unity par
+    module, la cible est toujours remise.
+  - Le projet Hellas garde un contournement (`DisableUnityBuildForModules` dans
+    `HellasEditor.Target.cs`), à retirer par sa session une fois le plugin mis à jour.
+  - `actor.duplicate` : copie avec instances, `name`, `offset`, `mesh` ; chaque instance
+    est comparée à la source décalée (`CountMismatches`, tolérance 0,5 cm / 0,05°).
 - **Lot 22** (docs/LOT22_RESULTATS.md), issu de la revue de l'audit GPT-6.1 :
   - `asset.save_all` enregistre et relit tout fichier modifié sous `/Game/` (cartes, couches
     `LI_*`, instances de matériau) ; erreur s'il reste un fichier, ou une carte jamais
@@ -769,5 +779,15 @@ blocage. Le présent checkpoint et PROGRESSION décrivent l'état courant.
   n'entre pas dans les paquets de BuildPlugin (vérifié). La supprimer avec `rmdir`
   (jamais `Remove-Item -Recurse`, qui viderait la cible).
 
-**Point de reprise net (22 novembre 2026) : lots 0 à 22 faits. Le prochain travail est
+### Pièges trouvés au lot 23
+
+- **Le regroupement unity dépend du projet** : un conflit de noms peut passer chez nous
+  et casser ailleurs. D'où le contrôle « un seul fichier par module ».
+- **Copie de fichier = ancienne date** : UBT se croit à jour. Mettre la date à maintenant
+  et vérifier `Compile [x64] Module.UnrealClaude.cpp` dans le journal.
+- **Empreinte d'instances** : c'est une égalité exacte de valeurs arrondies, valable pour
+  des données relues telles quelles. Après une transformation (copie décalée), une
+  orientation au bord d'un arrondi la fait basculer. Comparer alors avec `CountMismatches`.
+
+**Point de reprise net (22 novembre 2026) : lots 0 à 23 faits. Le prochain travail est
 U0.1 lui-même (section 8, étape 3), dans le projet `HellasUnreal\U01-GrandeCite`.**

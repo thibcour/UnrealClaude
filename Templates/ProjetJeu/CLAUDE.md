@@ -42,6 +42,9 @@
 - **Compter** : `unreal_ue {domain:"terrain", operation:"instances"}` relit le nombre réel
   d'instances (maisons, arbres) ; `scatter` donne `placed` et `shortfall`, et accepte
   `require_exact`.
+- **Dupliquer** : `unreal_ue {domain:"actor", operation:"duplicate"}` copie un acteur avec
+  toutes ses instances (`name`, `offset`, `mesh` pour un autre modèle sur les mêmes points)
+  et vérifie la copie.
 - `import.folder` importe sans fenêtre d'autorisation (tâches natives), contrairement aux
   scripts.
 - Si le serveur d'Epic est branché (`unreal-epic`, Unreal 5.8) : il sert à construire
