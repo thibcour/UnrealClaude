@@ -1,0 +1,39 @@
+[
+ { "name": "outils", "tool": "#list_tools", "expect_visible": ["unreal_ue"] },
+ {
+  "name": "commande_sans_personne",
+  "tool": "unreal_ue",
+  "args": { "domain": "console", "operation": "run", "params": { "command": "stat fps" } },
+  "expect_error": true,
+  "keep": true
+ },
+ {
+  "name": "python_bloque",
+  "tool": "unreal_ue",
+  "args": { "domain": "console", "operation": "run", "params": { "command": "py print(1)" } },
+  "expect_error": true,
+  "keep": true
+ },
+ {
+  "name": "quit_bloque",
+  "tool": "unreal_ue",
+  "args": { "domain": "console", "operation": "run", "params": { "command": "quit" } },
+  "expect_error": true,
+  "keep": true
+ },
+ {
+  "name": "rendu_bloque",
+  "tool": "unreal_ue",
+  "args": { "domain": "console", "operation": "run", "params": { "command": "r.ScreenPercentage 50" } },
+  "expect_error": true,
+  "keep": true
+ },
+ {
+  "name": "operation_inconnue",
+  "tool": "unreal_ue",
+  "args": { "domain": "console", "operation": "exec", "params": { "command": "stat fps" } },
+  "expect_error": true,
+  "expect_contains": "Operations: run"
+ },
+ { "name": "editeur_toujours_la", "tool": "unreal_status", "args": {}, "expect_contains": "\"connected\": true" }
+]

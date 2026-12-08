@@ -45,6 +45,10 @@
 - **Dupliquer** : `unreal_ue {domain:"actor", operation:"duplicate"}` copie un acteur avec
   toutes ses instances (`name`, `offset`, `mesh` pour un autre modèle sur les mêmes points)
   et vérifie la copie.
+- **Console** : `unreal_ue {domain:"console", operation:"run", params:{command}}`. Chaque
+  commande ouvre la fenêtre d'autorisation de l'éditeur : elle attend un clic du créateur
+  (5 min au plus) et elle est refusée si personne ne peut répondre. `py`, `quit`, `exit`,
+  `r.*` et `keybind` sont refusés d'office. Ne jamais activer l'approbation automatique.
 - `import.folder` importe sans fenêtre d'autorisation (tâches natives), contrairement aux
   scripts.
 - Si le serveur d'Epic est branché (`unreal-epic`, Unreal 5.8) : il sert à construire
